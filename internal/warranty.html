@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Garansi &amp; Cetak Surat Garansi — Sistem Operasional Pengadaan PT Nusantara Puncak Perkasa</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/internal/internal.css" />
+</head>
+
+<body id="erpWarrantyPage">
+  <div class="erp-shell">
+
+    <div class="erp-sidebar-backdrop" id="erpSidebarBackdrop"></div>
+
+    <aside class="erp-sidebar" id="erpSidebar" aria-label="Navigasi Modul Operasional">
+      <div class="erp-sidebar-brand">
+        <a href="../index.html" class="erp-brand-link" title="Ke Beranda Publik PT NPP">
+          <img src="../assets/logo-npp.webp" alt="PT Nusantara Puncak Perkasa" class="erp-brand-logo" />
+          <div class="erp-brand-meta">
+            <span class="erp-brand-title">NPP ERP Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="erp-sidebar-nav">
+        <div class="erp-nav-group">
+          <span class="erp-nav-group-label">Utama &amp; Eksekutif</span>
+          <a href="index.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="9" rx="1.5" />
+              <rect x="14" y="3" width="7" height="5" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <div class="erp-nav-group">
+          <span class="erp-nav-group-label">Siklus Pengadaan &amp; Stok</span>
+          <a href="orders.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
+              <path d="M10 9H8" />
+            </svg>
+            <span>PO Pelanggan</span>
+            <span class="erp-nav-badge" id="navBadgeOrders">3 Pending</span>
+          </a>
+
+          <a href="inventory.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m7.5 4.27 9 5.15" />
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+            <span>Stok Gudang</span>
+            <span class="erp-nav-badge" id="navBadgeInventory">5 Kritis</span>
+          </a>
+
+          <a href="delivery.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+            <span>Pengiriman</span>
+          </a>
+
+          <a href="warranty.html" class="erp-nav-link erp-nav-link-active">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <span>Garansi &amp; Cetak</span>
+          </a>
+
+          <a href="billing.html" class="erp-nav-link" data-nav-module="billing">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span>Penagihan &amp; Invoice</span>
+            <span class="erp-nav-badge" id="navBadgeBilling">2 Overdue</span>
+          </a>
+        </div>
+
+        <div class="erp-nav-group">
+          <span class="erp-nav-group-label">Keuangan &amp; Tata Kelola</span>
+          <a href="procurement.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <span>OPX &amp; Income</span>
+          </a>
+
+          <a href="archive.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Laporan Pelanggan &amp; Omset</span>
+          </a>
+
+          <a href="users.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Kelola Pengguna</span>
+          </a>
+
+          <a href="master-data.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+            </svg>
+            <span>Master Data</span>
+          </a>
+
+          <a href="cms-web.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>Kelola Web Publik</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="erp-sidebar-footer">
+        <div class="erp-sidebar-user">
+          <span class="erp-sidebar-user-name" id="erpActiveUserName">Raja Daffa</span>
+          <span class="erp-sidebar-user-email" id="erpActiveUserEmail">admin@nusantarapuncakperkasa.co.id</span>
+        </div>
+        <a href="../login.html" class="erp-sidebar-btn" title="Ganti Akun" aria-label="Ganti Akun">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <div class="erp-main">
+      <header class="erp-topbar">
+        <div class="erp-topbar-left">
+          <button type="button" class="erp-mobile-toggle" id="erpMobileMenuBtn" aria-label="Buka Menu Navigasi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="erp-breadcrumb">
+            <span class="erp-breadcrumb-title">Garansi &amp; Cetak Surat Garansi</span>
+          </div>
+        </div>
+
+        <div class="erp-topbar-right">
+          <button type="button" class="erp-theme-toggle" id="erpThemeToggle" aria-label="Beralih Mode Gelap/Terang" title="Beralih Mode Gelap/Terang">
+            <svg class="erp-theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="erp-theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="erp-content">
+
+        <!-- 4 KPI CARDS GARANSI -->
+        <section class="erp-kpi-grid erp-kpi-grid-4" aria-label="Ringkasan Metrik Garansi">
+          <article class="erp-kpi-card">
+            <div class="erp-kpi-top">
+              <span class="erp-kpi-label">Total Sertifikat Garansi</span>
+              <div class="erp-kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+            </div>
+            <div class="erp-kpi-value" id="kpiWarrantyTotal">0 Dokumen</div>
+          </article>
+
+          <article class="erp-kpi-card">
+            <div class="erp-kpi-top">
+              <span class="erp-kpi-label">Masa Garansi Aktif</span>
+              <div class="erp-kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+            </div>
+            <div class="erp-kpi-value" id="kpiWarrantyActive">0 Aktif</div>
+          </article>
+
+          <article class="erp-kpi-card erp-kpi-card-warning">
+            <div class="erp-kpi-top">
+              <span class="erp-kpi-label">Pengajuan Klaim</span>
+              <div class="erp-kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+            </div>
+            <div class="erp-kpi-value" id="kpiWarrantyClaims">0 Klaim</div>
+          </article>
+
+          <article class="erp-kpi-card">
+            <div class="erp-kpi-top">
+              <span class="erp-kpi-label">Klaim Disetujui</span>
+              <div class="erp-kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+            </div>
+            <div class="erp-kpi-value" id="kpiWarrantyApproved">0 Unit</div>
+          </article>
+        </section>
+
+        <!-- BAR NAVIGASI TAB GARANSI + TOMBOL AJUKAN KLAIM -->
+        <div class="erp-section-header">
+          <nav class="erp-tabs-nav" aria-label="Navigasi Sub-Modul Garansi">
+            <button type="button" class="erp-tab-btn erp-tab-btn-active" data-warranty-tab="certificates">
+              <span>Surat Garansi &amp; Segel History</span>
+              <span class="erp-tab-count" id="countTabWarranties">0</span>
+            </button>
+
+            <button type="button" class="erp-tab-btn" data-warranty-tab="claims">
+              <span>Klaim Garansi Pelanggan</span>
+              <span class="erp-tab-count" id="countTabClaims">0</span>
+            </button>
+          </nav>
+
+          <div class="erp-Filter-group">
+            <button type="button" class="btn-erp btn-erp-primary" id="btnOpenWarrantyClaimModal">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Ajukan Klaim Garansi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB A: SURAT GARANSI, HISTORY PT, KODE TAHUN & SEGEL HISTORY
+             ================================================================== -->
+        <section class="erp-section-panel erp-tab-pane tab-pane-active" data-warranty-pane="certificates" aria-label="Daftar Surat Garansi Resmi">
+          <div class="erp-section-header">
+            <div class="erp-section-title-group">
+              <h1 class="section-heading">Daftar Surat Garansi &amp; Tracking Segel</h1>
+            </div>
+          </div>
+
+          <div class="erp-toolbar">
+            <div class="erp-search-box">
+              <svg class="erp-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="warrantySearchInput"
+                class="erp-search-input"
+                placeholder="Cari No. Garansi, History PT, Kode Tahun, No. Segel, atau SKU..." />
+            </div>
+
+            <div class="erp-Filter-group">
+              <select id="warrantyFilterStatus" class="erp-filter-select" aria-label="Filter Status Garansi">
+                <option value="ALL">Semua Status Garansi</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Kedaluwarsa">Kedaluwarsa</option>
+              </select>
+
+              <select id="warrantyPageSize" class="erp-filter-select" aria-label="Jumlah Baris Garansi">
+                <option value="5">5 baris</option>
+                <option value="10">10 baris</option>
+                <option value="20">20 baris</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="erp-table-wrap">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>No. Garansi</th>
+                  <th>Periode (Mulai SJ – Akhir)</th>
+                  <th>History PT &amp; Ref SJ</th>
+                  <th>Produk &amp; SKU</th>
+                  <th>Kode Tahun</th>
+                  <th>Nomor Segel</th>
+                  <th>Status</th>
+                  <th style="min-width: 240px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="warrantyTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="erp-pagination erp-tab-pane tab-pane-active" data-warranty-pane="certificates" id="warrantyPagination"></div>
+
+        <!-- ==================================================================
+             TAB B: KLAIM GARANSI (VALIDASI RENTANG TANGGAL + FOTO KARDUS WAJIB)
+             ================================================================== -->
+        <section class="erp-section-panel erp-tab-pane" data-warranty-pane="claims" aria-label="Daftar Klaim Garansi Pelanggan">
+          <div class="erp-section-header">
+            <div class="erp-section-title-group">
+              <h2 class="section-heading">Riwayat Klaim Garansi &amp; Verifikasi Foto Kardus</h2>
+            </div>
+          </div>
+
+          <div class="erp-toolbar">
+            <div class="erp-search-box">
+              <svg class="erp-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="claimSearchInput"
+                class="erp-search-input"
+                placeholder="Cari ID Klaim, Nama PT, Kode Tahun, No. Segel, atau Keluhan..." />
+            </div>
+
+            <div class="erp-Filter-group">
+              <select id="claimFilterStatus" class="erp-filter-select" aria-label="Filter Status Klaim">
+                <option value="ALL">Semua Status Klaim</option>
+                <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                <option value="Disetujui / Tukar Segel">Disetujui / Tukar Segel</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+
+              <select id="claimPageSize" class="erp-filter-select" aria-label="Jumlah Baris Klaim">
+                <option value="5">5 baris</option>
+                <option value="10">10 baris</option>
+                <option value="20">20 baris</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="erp-table-wrap">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>ID &amp; Tgl Klaim</th>
+                  <th>No. Garansi &amp; History PT</th>
+                  <th>Produk, Tahun &amp; Segel</th>
+                  <th>Keluhan Teknis</th>
+                  <th>Foto Kardus Garansi</th>
+                  <th>Status Klaim</th>
+                  <th style="min-width: 170px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="claimsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="erp-pagination erp-tab-pane" data-warranty-pane="claims" id="claimsPagination"></div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: FORM AJUKAN KLAIM GARANSI -->
+  <div class="erp-modal-overlay" id="modalWarrantyClaim" aria-hidden="true">
+    <div class="erp-modal-card">
+      <div class="erp-modal-header">
+        <h3 class="erp-modal-title">Pengajuan Klaim Garansi Pelanggan</h3>
+        <button type="button" class="erp-modal-close" id="btnCloseClaimModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="formWarrantyClaim">
+        <div class="erp-modal-body">
+          <div class="erp-form-grid">
+            <div class="erp-form-group erp-form-group-full">
+              <label class="erp-label" for="claimWarrantySelect">Pilih Nomor Garansi / Unit Pelanggan *</label>
+              <select id="claimWarrantySelect" class="erp-select" required></select>
+            </div>
+
+            <div class="erp-form-group erp-form-group-full">
+              <div class="erp-notice-box" id="claimRangeValidationInfo">
+                Pilih nomor garansi untuk mengecek rentang masa berlaku (berdasarkan Tanggal Surat Jalan).
+              </div>
+            </div>
+
+            <div class="erp-form-group">
+              <label class="erp-label" for="claimDateInput">Tanggal Pengajuan Klaim *</label>
+              <input type="date" id="claimDateInput" class="erp-input" required />
+            </div>
+
+            <div class="erp-form-group">
+              <label class="erp-label" for="claimNewSealInput">Nomor Segel Pengganti (Opsional)</label>
+              <input type="text" id="claimNewSealInput" class="erp-input" placeholder="Contoh: SGL-RTR-2612-099" />
+            </div>
+
+            <div class="erp-form-group erp-form-group-full">
+              <label class="erp-label" for="claimIssueInput">Deskripsi Keluhan / Kerusakan Teknis *</label>
+              <textarea id="claimIssueInput" class="erp-textarea" rows="2" placeholder="Contoh: Tegangan sel drop di bawah 10.5V saat backup load..." required></textarea>
+            </div>
+
+            <div class="erp-form-group erp-form-group-full">
+              <label class="erp-label" for="claimBoxPhotoInput">Upload Foto Kardus Garansi (WAJIB) *</label>
+              <input type="file" id="claimBoxPhotoInput" class="erp-input" accept="image/*" required />
+              <div class="erp-photo-preview-box erp-hidden" id="claimPhotoPreviewBox">
+                <span class="erp-detail-label" id="claimPhotoFileName">Pratinjau Foto Kardus</span>
+                <img id="claimPhotoPreviewImg" class="erp-photo-preview-img" src="" alt="Pratinjau Foto Kardus Garansi" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="erp-modal-footer">
+          <button type="button" class="btn-erp btn-erp-secondary" id="btnCancelClaimModal">Batal</button>
+          <button type="submit" class="btn-erp btn-erp-primary">Simpan &amp; Verifikasi Klaim</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: TRACKING HISTORY PT, KODE TAHUN & SEGEL HISTORY -->
+  <div class="erp-modal-overlay" id="modalSealHistory" aria-hidden="true">
+    <div class="erp-modal-card">
+      <div class="erp-modal-header">
+        <h3 class="erp-modal-title" id="sealHistoryModalTitle">Tracking History PT &amp; Segel Barang</h3>
+        <button type="button" class="erp-modal-close" id="btnCloseSealHistoryModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="erp-modal-body" id="sealHistoryModalBody"></div>
+      <div class="erp-modal-footer">
+        <button type="button" class="btn-erp btn-erp-primary" id="btnDismissSealHistoryModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PRATINJAU FOTO KARDUS GARANSI -->
+  <div class="erp-modal-overlay" id="modalClaimPhotoPreview" aria-hidden="true">
+    <div class="erp-modal-card">
+      <div class="erp-modal-header">
+        <h3 class="erp-modal-title" id="claimPhotoModalTitle">Bukti Foto Kardus Garansi</h3>
+        <button type="button" class="erp-modal-close" id="btnCloseClaimPhotoModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="erp-modal-body" id="claimPhotoModalBody"></div>
+      <div class="erp-modal-footer">
+        <button type="button" class="btn-erp btn-erp-primary" id="btnDismissClaimPhotoModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../src/internal/app.js"></script>
+</body>
+
+</html>

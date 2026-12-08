@@ -729,6 +729,7 @@ button:active {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-100%, 0, 0);
   }
@@ -1441,6 +1442,7 @@ a.contact-simple-val:hover {
 }
 
 .contact-map-frame {
+  position: relative;
   width: 100%;
   height: 290px;
   border-radius: var(--radius-lg);
@@ -1453,6 +1455,115 @@ a.contact-simple-val:hover {
   height: 100%;
   border: 0;
   display: block;
+  filter: saturate(0.85) contrast(1.03);
+}
+
+.contact-map-pin {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.contact-map-pin-pulse {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-color);
+  opacity: 0.24;
+  animation: contactMapPulse 2.4s ease-out infinite;
+}
+
+.contact-map-pin-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-color);
+  outline: 4px solid var(--bg-page);
+}
+
+@keyframes contactMapPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.35;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.contact-map-dock {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-page);
+}
+
+.contact-map-dock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-map-dock-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-map-dock-sub {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-map-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-color);
+  color: var(--text-inverse);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.contact-map-dock-btn:hover {
+  background-color: var(--bg-dark);
+  color: #ffffff;
 }
 
 @media (max-width: 880px) {
@@ -2032,9 +2143,7 @@ a.contact-simple-val:hover {
 
 .detail-mods-panel,
 .detail-specs-panel {
-  background-color: var(--bg-section-alt);
   border-radius: var(--radius-xl);
-  padding: 40px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -2094,7 +2203,7 @@ a.contact-simple-val:hover {
 .detail-mod-card {
   background-color: var(--bg-page);
   border-radius: 22px;
-  padding: 20px;
+  /* padding: 20px; */
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -2162,7 +2271,7 @@ a.contact-simple-val:hover {
   align-items: center;
   gap: 8px;
   background-color: var(--bg-page);
-  padding: 6px;
+  /* padding: 6px; */
   border-radius: var(--radius-full);
 }
 
@@ -2196,7 +2305,7 @@ a.contact-simple-val:hover {
 .detail-spec-row {
   background-color: var(--bg-page);
   border-radius: 18px;
-  padding: 16px 20px;
+  /* padding: 16px 20px; */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2546,6 +2655,27 @@ a.contact-simple-val:hover {
     height: 230px;
   }
 
+  .contact-map-dock {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 8px 8px 8px 12px;
+    gap: 8px;
+  }
+
+  .contact-map-dock-title {
+    font-size: 0.78rem;
+  }
+
+  .contact-map-dock-sub {
+    font-size: 0.7rem;
+  }
+
+  .contact-map-dock-btn {
+    padding: 7px 12px;
+    font-size: 0.74rem;
+  }
+
   .footer-section {
     padding: 44px 0 24px;
   }
@@ -2774,7 +2904,7 @@ a.contact-simple-val:hover {
 
   .detail-mods-panel,
   .detail-specs-panel {
-    padding: 24px 18px;
+    /* padding: 24px 18px; */
     border-radius: 20px;
     gap: 20px;
   }
@@ -2796,7 +2926,7 @@ a.contact-simple-val:hover {
 
   .detail-mod-card {
     border-radius: 16px;
-    padding: 16px;
+    /* padding: 16px; */
     gap: 10px;
   }
 
@@ -2807,7 +2937,7 @@ a.contact-simple-val:hover {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 6px;
-    padding: 4px;
+    /* padding: 4px; */
     border-radius: var(--radius-full);
     width: 100%;
   }
@@ -2831,7 +2961,7 @@ a.contact-simple-val:hover {
   .detail-spec-row {
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 14px;
+    /* padding: 12px 14px; */
     border-radius: 14px;
     gap: 4px;
   }
@@ -2942,10 +3072,10 @@ a.contact-simple-val:hover {
     font-size: 1.35rem;
   }
 
-  .detail-mods-panel,
+  /* .detail-mods-panel,
   .detail-specs-panel {
     padding: 20px 16px;
-  }
+  } */
 }
 
 /* --- NARROW MOBILE (<= 520px) --- */

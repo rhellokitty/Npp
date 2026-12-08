@@ -3609,6 +3609,149 @@ html[data-theme="dark"] .erp-file-icon-box {
   border-radius: 12px;
 }
 
+/* ==========================================================================
+   CR 28 NOV: GARANSI, FOTO KARDUS, KATEGORI DINAMIS & RENTANG WAKTU LAPORAN
+   ========================================================================== */
+.erp-photo-preview-box {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background-color: var(--erp-bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.erp-photo-preview-img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 10px;
+  object-fit: contain;
+  background-color: var(--erp-bg-subtle);
+}
+
+.erp-claim-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  cursor: pointer;
+  background-color: var(--erp-bg-subtle);
+}
+
+.erp-subcat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.erp-subcat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--erp-bg-page);
+  color: var(--erp-text-strong);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.erp-seal-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.erp-seal-step {
+  background-color: var(--erp-bg-page);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.erp-seal-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.erp-seal-step-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--erp-navy);
+}
+
+.erp-seal-step-meta {
+  font-size: 0.75rem;
+  color: var(--erp-text-muted);
+}
+
+.erp-date-range-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.erp-date-filter-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--erp-bg-page);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.erp-date-filter-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--erp-text-muted);
+  white-space: nowrap;
+}
+
+.erp-date-filter-input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--erp-text-strong);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.erp-form-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.erp-warranty-terms {
+  background-color: #f8fafc;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.erp-warranty-terms ol {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+
+.erp-warranty-terms li {
+  margin-bottom: 4px;
+}
+
 @media screen and (max-width: 1024px) {
   .erp-official-doc {
     padding: 24px 22px;
@@ -3623,12 +3766,33 @@ html[data-theme="dark"] .erp-file-icon-box {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .erp-form-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .erp-date-range-group {
+    width: 100%;
+  }
+
+  .erp-date-filter-field {
+    flex: 1 1 160px;
+    justify-content: space-between;
+  }
+
   .erp-delivery-item-row {
     grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
 @media screen and (max-width: 768px) {
+  .erp-form-spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .erp-date-filter-field {
+    flex: 1 1 100%;
+  }
+
   .erp-rbac-lock-card {
     padding: 28px 18px;
     margin: 12px auto;
@@ -3801,17 +3965,42 @@ html[data-theme="dark"] .erp-file-icon-box {
     print-color-adjust: exact !important;
   }
 
-  .erp-shell,
   .erp-sidebar,
+  .erp-sidebar-backdrop,
   .erp-topbar,
   .erp-role-banner,
   .erp-toolbar,
   .erp-pagination,
+  .erp-page-head,
   .erp-modal-header,
   .erp-modal-footer,
   .erp-doc-actions-bar,
   .no-print {
     display: none !important;
+  }
+
+  .erp-shell {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    background: #ffffff !important;
+  }
+
+  .erp-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .erp-content {
+    padding: 0 !important;
+  }
+
+  .erp-section-panel,
+  .erp-form-card {
+    background: transparent !important;
+    padding: 0 !important;
   }
 
   .erp-modal-overlay {

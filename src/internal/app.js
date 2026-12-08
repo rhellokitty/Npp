@@ -72,7 +72,7 @@
       canAccessBilling: true,
       canManageRoles: false,
       bannerTitle: 'Peran Aktif: Keuangan, Penagihan & Arus Kas',
-      bannerDesc: 'Fokus alur kas: Penerbitan faktur penjualan resmi (DP, Termin, Pelunasan + PPN 11%), rekonsiliasi transfer bank BCA/Mandiri, dan monitoring piutang.',
+      bannerDesc: 'Fokus alur kas: Penerbitan invoice penjualan resmi (DP, Termin, Pelunasan + PPN 11%), rekonsiliasi transfer bank BCA/Mandiri, pencatatan OPX & Income, dan monitoring piutang.',
       restrictionText: 'Akses Finansial & Penagihan • Alur Kas Perusahaan'
     }
   };
@@ -90,7 +90,7 @@
   function createInitialDatabase() {
     return {
       meta: {
-        version: '1.0.0-HLD001',
+        version: '2.0.0-CR28NOV',
         company: 'PT Nusantara Puncak Perkasa',
         npwp: '02.918.445.7-432.000',
         address: 'Jl. Flamboyan Raya, Pondok Timur Indah, Bekasi 17115',
@@ -99,6 +99,16 @@
           { bank: 'Bank Mandiri', accountNo: '156-00-0988234-5', accountName: 'PT Nusantara Puncak Perkasa', branch: 'KCP Bekasi Juanda' }
         ]
       },
+
+      /* --- MANAJEMEN KATEGORI & SUB-KATEGORI PRODUK DINAMIS --- */
+      categories: [
+        { id: 'CAT-01', name: 'Battery', subCategories: ['VRLA AGM', 'Deep Cycle', 'Front Terminal Telecom', 'OPzV Tubular Gel', 'LiFePO4 Rack'] },
+        { id: 'CAT-02', name: 'Solar Panel', subCategories: ['Monocrystalline Half-Cut', 'Bifacial Industrial', 'Polycrystalline Utility'] },
+        { id: 'CAT-03', name: 'Inverter', subCategories: ['Hybrid Solar Inverter', 'On-Grid 3-Phase', 'Off-Grid Pure Sine Wave'] },
+        { id: 'CAT-04', name: 'Genset', subCategories: ['Silent Diesel 10-100 kVA', 'Open Type Heavy Duty', 'ATS / AMF Panel'] },
+        { id: 'CAT-05', name: 'Stabilizer', subCategories: ['Servo 1-Phase', 'Servo 3-Phase Industrial', 'Isolation Transformer'] },
+        { id: 'CAT-06', name: 'UPS', subCategories: ['Online 1-Phase Rack/Tower', 'Online 3-Phase Modular', 'Line Interactive'] }
+      ],
 
       /* --- MASTER PELANGGAN (6 KLIEN B2B RESMI) --- */
       customers: [
@@ -272,10 +282,19 @@
         {
           sku: 'SKU-RTR-12100',
           name: 'Baterai RITAR RA12-100 (12V 100Ah VRLA AGM)',
-          category: 'Baterai RITAR',
+          category: 'Battery',
+          subCategory: 'VRLA AGM',
           brand: 'RITAR',
           unit: 'Unit',
           rack: 'RAK-A01',
+          voltageVolt: 12,
+          capacityAh: 100,
+          powerKva: 1.2,
+          dimLength: 330,
+          dimWidth: 171,
+          dimHeight: 215,
+          warrantyMonths: 12,
+          yearBatchCode: '2026-B11',
           hpp: 2450000,
           sellPrice: 3150000,
           fisik: 64,
@@ -290,10 +309,19 @@
         {
           sku: 'SKU-RTR-12200',
           name: 'Baterai RITAR RA12-200 (12V 200Ah Deep Cycle)',
-          category: 'Baterai RITAR',
+          category: 'Battery',
+          subCategory: 'Deep Cycle',
           brand: 'RITAR',
           unit: 'Unit',
           rack: 'RAK-A01',
+          voltageVolt: 12,
+          capacityAh: 200,
+          powerKva: 2.4,
+          dimLength: 522,
+          dimWidth: 240,
+          dimHeight: 218,
+          warrantyMonths: 12,
+          yearBatchCode: '2026-B11',
           hpp: 4650000,
           sellPrice: 5850000,
           fisik: 22,
@@ -308,10 +336,19 @@
         {
           sku: 'SKU-BSB-FT150',
           name: 'Baterai BSB FT12-150 (12V 150Ah Front Terminal Telecom)',
-          category: 'Baterai BSB',
+          category: 'Battery',
+          subCategory: 'Front Terminal Telecom',
           brand: 'BSB',
           unit: 'Unit',
           rack: 'RAK-A02',
+          voltageVolt: 12,
+          capacityAh: 150,
+          powerKva: 1.8,
+          dimLength: 551,
+          dimWidth: 110,
+          dimHeight: 288,
+          warrantyMonths: 24,
+          yearBatchCode: '2026-B10',
           hpp: 3900000,
           sellPrice: 4950000,
           fisik: 40,
@@ -326,10 +363,19 @@
         {
           sku: 'SKU-BSB-OPZV500',
           name: 'Baterai BSB OPzV 2V 500Ah Tubular Gel Industrial',
-          category: 'Baterai BSB',
+          category: 'Battery',
+          subCategory: 'OPzV Tubular Gel',
           brand: 'BSB',
           unit: 'Cell',
           rack: 'RAK-A02',
+          voltageVolt: 2,
+          capacityAh: 500,
+          powerKva: 1.0,
+          dimLength: 166,
+          dimWidth: 206,
+          dimHeight: 471,
+          warrantyMonths: 36,
+          yearBatchCode: '2026-B10',
           hpp: 4200000,
           sellPrice: 5400000,
           fisik: 28,
@@ -344,10 +390,19 @@
         {
           sku: 'SKU-ABL-MS3K',
           name: 'UPS Ablerex Mars II MS3000RT (3 kVA / 2.7 kW Online)',
-          category: 'UPS Ablerex',
+          category: 'UPS',
+          subCategory: 'Online 1-Phase Rack/Tower',
           brand: 'Ablerex',
           unit: 'Unit',
           rack: 'RAK-B01',
+          voltageVolt: 220,
+          capacityAh: 9,
+          powerKva: 3,
+          dimLength: 440,
+          dimWidth: 650,
+          dimHeight: 88,
+          warrantyMonths: 24,
+          yearBatchCode: '2026-U11',
           hpp: 11200000,
           sellPrice: 14500000,
           fisik: 15,
@@ -362,10 +417,19 @@
         {
           sku: 'SKU-ABL-MS10K',
           name: 'UPS Ablerex Mars II MS10000RT (10 kVA Online Rack/Tower)',
-          category: 'UPS Ablerex',
+          category: 'UPS',
+          subCategory: 'Online 1-Phase Rack/Tower',
           brand: 'Ablerex',
           unit: 'Unit',
           rack: 'RAK-B01',
+          voltageVolt: 220,
+          capacityAh: 9,
+          powerKva: 10,
+          dimLength: 440,
+          dimWidth: 680,
+          dimHeight: 132,
+          warrantyMonths: 24,
+          yearBatchCode: '2026-U11',
           hpp: 28500000,
           sellPrice: 36800000,
           fisik: 7,
@@ -380,10 +444,19 @@
         {
           sku: 'SKU-ABL-ARS30K',
           name: 'UPS Ablerex Ares 30 kVA 3-Phase Online Transformerless',
-          category: 'UPS Ablerex',
+          category: 'UPS',
+          subCategory: 'Online 3-Phase Modular',
           brand: 'Ablerex',
           unit: 'Unit',
           rack: 'RAK-B02',
+          voltageVolt: 380,
+          capacityAh: 65,
+          powerKva: 30,
+          dimLength: 440,
+          dimWidth: 850,
+          dimHeight: 1200,
+          warrantyMonths: 24,
+          yearBatchCode: '2026-U10',
           hpp: 86000000,
           sellPrice: 112000000,
           fisik: 3,
@@ -399,9 +472,18 @@
           sku: 'SKU-AVR-30KVA',
           name: 'Servo Voltage Stabilizer 3-Phase 30 kVA Heavy Industrial',
           category: 'Stabilizer',
+          subCategory: 'Servo 3-Phase Industrial',
           brand: 'Matsuyama-NPP',
           unit: 'Unit',
           rack: 'RAK-C01',
+          voltageVolt: 380,
+          capacityAh: 45,
+          powerKva: 30,
+          dimLength: 520,
+          dimWidth: 640,
+          dimHeight: 1150,
+          warrantyMonths: 12,
+          yearBatchCode: '2026-S11',
           hpp: 24000000,
           sellPrice: 31500000,
           fisik: 9,
@@ -416,10 +498,19 @@
         {
           sku: 'SKU-INV-10KW',
           name: 'Hybrid Solar Inverter 10 kW 48V Pure Sine Wave Industrial',
-          category: 'Inverter & Solar',
+          category: 'Inverter',
+          subCategory: 'Hybrid Solar Inverter',
           brand: 'NPP SolarCore',
           unit: 'Unit',
           rack: 'RAK-D01',
+          voltageVolt: 48,
+          capacityAh: 200,
+          powerKva: 10,
+          dimLength: 460,
+          dimWidth: 620,
+          dimHeight: 210,
+          warrantyMonths: 24,
+          yearBatchCode: '2026-I11',
           hpp: 21500000,
           sellPrice: 28000000,
           fisik: 11,
@@ -434,10 +525,19 @@
         {
           sku: 'SKU-SLR-550W',
           name: 'Solar Panel Monocrystalline 550Wp Half-Cut Tier-1',
-          category: 'Inverter & Solar',
+          category: 'Solar Panel',
+          subCategory: 'Monocrystalline Half-Cut',
           brand: 'NPP SolarCore',
           unit: 'Panel',
           rack: 'RAK-D01',
+          voltageVolt: 49,
+          capacityAh: 13,
+          powerKva: 0.55,
+          dimLength: 2278,
+          dimWidth: 1134,
+          dimHeight: 35,
+          warrantyMonths: 60,
+          yearBatchCode: '2026-P11',
           hpp: 1950000,
           sellPrice: 2650000,
           fisik: 85,
@@ -448,6 +548,34 @@
           minStok: 30,
           supplierId: 'SUP-005',
           lastAudit: '2026-11-01'
+        }
+      ],
+
+      /* --- RIWAYAT PENAMBAHAN STOK LANGSUNG DARI MASTER PRODUK --- */
+      stockPurchases: [
+        {
+          id: 'STK-202611-0002',
+          date: '2026-11-05',
+          sku: 'SKU-RTR-12100',
+          skuName: 'Baterai RITAR RA12-100 (12V 100Ah VRLA AGM)',
+          qty: 20,
+          supplierName: 'Ritar Power International Ltd',
+          buyPrice: 2450000,
+          yearBatchCode: '2026-B11',
+          notes: 'Pembelian buffer stok Q4 langsung via Master Produk',
+          officer: 'Raja Daffa'
+        },
+        {
+          id: 'STK-202611-0001',
+          date: '2026-11-02',
+          sku: 'SKU-ABL-MS10K',
+          skuName: 'UPS Ablerex Mars II MS10000RT (10 kVA Online Rack/Tower)',
+          qty: 4,
+          supplierName: 'Ablerex Electronics Co., Ltd',
+          buyPrice: 28500000,
+          yearBatchCode: '2026-U11',
+          notes: 'Restock proyek ekspansi rack DC Pulogadung',
+          officer: 'Tim Operasional & Logistik'
         }
       ],
 
@@ -848,8 +976,8 @@
           address: 'Kawasan Industri Pulogadung Blok J-14, Jakarta Timur',
           recipientPic: 'Bpk. Hendra Wijaya',
           items: [
-            { sku: 'SKU-RTR-12100', name: 'Baterai RITAR RA12-100 (12V 100Ah VRLA AGM)', qty: 16, unit: 'Unit', serialRange: 'RTR100-2611-001 s/d 016' },
-            { sku: 'SKU-ABL-MS3K', name: 'UPS Ablerex Mars II MS3000RT (3 kVA Online)', qty: 2, unit: 'Unit', serialRange: 'ABL3K-99201, ABL3K-99202' }
+            { sku: 'SKU-RTR-12100', name: 'Baterai RITAR RA12-100 (12V 100Ah VRLA AGM)', qty: 16, unit: 'Unit', yearCode: '2026', sealNumber: 'SGL-RTR-2611-001 s/d 016', serialRange: 'RTR100-2611-001 s/d 016' },
+            { sku: 'SKU-ABL-MS3K', name: 'UPS Ablerex Mars II MS3000RT (3 kVA Online)', qty: 2, unit: 'Unit', yearCode: '2026', sealNumber: 'SGL-ABL-2611-001, 002', serialRange: 'ABL3K-99201, ABL3K-99202' }
           ]
         },
         {
@@ -866,8 +994,8 @@
           address: 'Sovereign Plaza / Hub Fulfillment Bizzy Sunter',
           recipientPic: 'Bpk. Dimas Anggara',
           items: [
-            { sku: 'SKU-ABL-MS10K', name: 'UPS Ablerex Mars II MS10000RT (10 kVA Online)', qty: 3, unit: 'Unit', serialRange: 'ABL10K-88101 s/d 88103' },
-            { sku: 'SKU-BSB-FT150', name: 'Baterai BSB FT12-150 (12V 150Ah Front Terminal)', qty: 16, unit: 'Unit', serialRange: 'BSB150-4401 s/d 4416' }
+            { sku: 'SKU-ABL-MS10K', name: 'UPS Ablerex Mars II MS10000RT (10 kVA Online)', qty: 3, unit: 'Unit', yearCode: '2026', sealNumber: 'SGL-ABL-10K-88101 s/d 103', serialRange: 'ABL10K-88101 s/d 88103' },
+            { sku: 'SKU-BSB-FT150', name: 'Baterai BSB FT12-150 (12V 150Ah Front Terminal)', qty: 16, unit: 'Unit', yearCode: '2026', sealNumber: 'SGL-BSB-4401 s/d 4416', serialRange: 'BSB150-4401 s/d 4416' }
           ]
         }
       ],
@@ -951,13 +1079,193 @@
         }
       ],
 
-      /* --- ARSIP DOKUMEN DIGITAL --- */
+      /* --- MANAJEMEN GARANSI & SEGEL HISTORY (PATOKAN TANGGAL SURAT JALAN) --- */
+      warranties: [
+        {
+          id: 'GAR-202611-0001',
+          refDeliveryId: 'SJ-202611-0008',
+          orderId: 'SO-202611-0010',
+          customerId: 'CUST-001',
+          customerName: 'PT. Daya Pustaka Indonesia',
+          sku: 'SKU-RTR-12100',
+          productName: 'Baterai RITAR RA12-100 (12V 100Ah VRLA AGM)',
+          qty: 16,
+          unit: 'Unit',
+          yearCode: '2026',
+          sealNumber: 'SGL-RTR-2611-001 s/d 016',
+          startDate: '2026-11-05',
+          endDate: '2027-11-05',
+          durationMonths: 12,
+          sealHistory: [
+            { date: '2026-11-05', event: 'Penerbitan Surat Jalan SJ-202611-0008', customerName: 'PT. Daya Pustaka Indonesia', yearCode: '2026', sealNumber: 'SGL-RTR-2611-001 s/d 016', note: 'Garansi resmi aktif terhitung dari tanggal Surat Jalan.' }
+          ]
+        },
+        {
+          id: 'GAR-202611-0002',
+          refDeliveryId: 'SJ-202611-0008',
+          orderId: 'SO-202611-0010',
+          customerId: 'CUST-001',
+          customerName: 'PT. Daya Pustaka Indonesia',
+          sku: 'SKU-ABL-MS3K',
+          productName: 'UPS Ablerex Mars II MS3000RT (3 kVA Online)',
+          qty: 2,
+          unit: 'Unit',
+          yearCode: '2026',
+          sealNumber: 'SGL-ABL-2611-001, 002',
+          startDate: '2026-11-05',
+          endDate: '2028-11-05',
+          durationMonths: 24,
+          sealHistory: [
+            { date: '2026-11-05', event: 'Penerbitan Surat Jalan SJ-202611-0008', customerName: 'PT. Daya Pustaka Indonesia', yearCode: '2026', sealNumber: 'SGL-ABL-2611-001, 002', note: 'Unit tersegel QC Gudang NPP Bekasi.' }
+          ]
+        },
+        {
+          id: 'GAR-202611-0003',
+          refDeliveryId: 'SJ-202611-0007',
+          orderId: 'SO-202611-0007',
+          customerId: 'CUST-006',
+          customerName: 'PT. Bizzy Commerce Indonesia',
+          sku: 'SKU-ABL-MS10K',
+          productName: 'UPS Ablerex Mars II MS10000RT (10 kVA Online)',
+          qty: 3,
+          unit: 'Unit',
+          yearCode: '2026',
+          sealNumber: 'SGL-ABL-10K-88101 s/d 103',
+          startDate: '2026-11-04',
+          endDate: '2028-11-04',
+          durationMonths: 24,
+          sealHistory: [
+            { date: '2026-11-04', event: 'Penerbitan Surat Jalan SJ-202611-0007', customerName: 'PT. Bizzy Commerce Indonesia', yearCode: '2026', sealNumber: 'SGL-ABL-10K-88101 s/d 103', note: 'Instalasi & segel aktif di Hub Fulfillment Bizzy.' }
+          ]
+        },
+        {
+          id: 'GAR-202611-0004',
+          refDeliveryId: 'SJ-202611-0007',
+          orderId: 'SO-202611-0007',
+          customerId: 'CUST-006',
+          customerName: 'PT. Bizzy Commerce Indonesia',
+          sku: 'SKU-BSB-FT150',
+          productName: 'Baterai BSB FT12-150 (12V 150Ah Front Terminal)',
+          qty: 16,
+          unit: 'Unit',
+          yearCode: '2026',
+          sealNumber: 'SGL-BSB-4401 s/d 4416',
+          startDate: '2026-11-04',
+          endDate: '2028-11-04',
+          durationMonths: 24,
+          sealHistory: [
+            { date: '2026-11-04', event: 'Penerbitan Surat Jalan SJ-202611-0007', customerName: 'PT. Bizzy Commerce Indonesia', yearCode: '2026', sealNumber: 'SGL-BSB-4401 s/d 4416', note: 'Garansi resmi 24 bulan aktif per tanggal Surat Jalan.' }
+          ]
+        },
+        {
+          id: 'GAR-202509-0001',
+          refDeliveryId: 'SJ-202509-0004',
+          orderId: 'SO-202509-0004',
+          customerId: 'CUST-004',
+          customerName: 'PT. Sumber Abadi Indonesia',
+          sku: 'SKU-AVR-30KVA',
+          productName: 'Servo Voltage Stabilizer 3-Phase 30 kVA Heavy Industrial',
+          qty: 1,
+          unit: 'Unit',
+          yearCode: '2025',
+          sealNumber: 'SGL-AVR-2509-009',
+          startDate: '2025-09-10',
+          endDate: '2026-09-10',
+          durationMonths: 12,
+          sealHistory: [
+            { date: '2025-09-10', event: 'Penerbitan Surat Jalan SJ-202509-0004', customerName: 'PT. Sumber Abadi Indonesia', yearCode: '2025', sealNumber: 'SGL-AVR-2509-009', note: 'Unit terpasang di plant Jababeka II.' }
+          ]
+        }
+      ],
+
+      /* --- RIWAYAT KLAIM GARANSI PELANGGAN (DENGAN BUKTI FOTO KARDUS) --- */
+      warrantyClaims: [
+        {
+          id: 'KLM-202611-0001',
+          warrantyId: 'GAR-202611-0001',
+          customerName: 'PT. Daya Pustaka Indonesia',
+          sku: 'SKU-RTR-12100',
+          productName: 'Baterai RITAR RA12-100 (12V 100Ah VRLA AGM)',
+          yearCode: '2026',
+          sealNumber: 'SGL-RTR-2611-001 s/d 016',
+          newSealNumber: 'SGL-RTR-2611-016-R1',
+          claimDate: '2026-11-25',
+          startDate: '2026-11-05',
+          endDate: '2027-11-05',
+          issueDesc: '1 unit baterai mengalami drop tegangan di bawah 10.6V saat uji beban mingguan.',
+          boxPhotoName: 'Foto-Kardus-Segel-RTR100.svg',
+          boxPhotoDataUrl: 'data:image/svg+xml;utf8,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width%3D%22480%22 height%3D%22280%22 viewBox%3D%220 0 480 280%22%3E%3Crect width%3D%22480%22 height%3D%22280%22 fill%3D%22%23f1f5f9%22/%3E%3Crect x%3D%2260%22 y%3D%2235%22 width%3D%22360%22 height%3D%22210%22 rx%3D%2214%22 fill%3D%22%23d9b98c%22/%3E%3Crect x%3D%2288%22 y%3D%2262%22 width%3D%22180%22 height%3D%2266%22 rx%3D%226%22 fill%3D%22%23ffffff%22/%3E%3Ctext x%3D%22102%22 y%3D%2290%22 font-family%3D%22Arial%22 font-size%3D%2214%22 font-weight%3D%22bold%22 fill%3D%22%230a1b33%22%3ERITAR RA12-100%3C/text%3E%3Ctext x%3D%22102%22 y%3D%22112%22 font-family%3D%22monospace%22 font-size%3D%2212%22 fill%3D%22%23475569%22%3ETHN 2026 | SGL-RTR-2611-016%3C/text%3E%3Crect x%3D%22290%22 y%3D%2268%22 width%3D%22100%22 height%3D%2240%22 rx%3D%226%22 fill%3D%22%230c4a96%22/%3E%3Ctext x%3D%22305%22 y%3D%2293%22 font-family%3D%22Arial%22 font-size%3D%2212%22 font-weight%3D%22bold%22 fill%3D%22%23ffffff%22%3ESEGEL UTUH%3C/text%3E%3Ctext x%3D%2290%22 y%3D%22170%22 font-family%3D%22Arial%22 font-size%3D%2213%22 font-weight%3D%22bold%22 fill%3D%22%23452c14%22%3EBUKTI KARDUS &amp; LABEL GARANSI PT NPP%3C/text%3E%3C/svg%3E',
+          status: 'Disetujui / Tukar Segel'
+        }
+      ],
+
+      /* --- DATA OPX (OPERATIONAL EXPENDITURE) --- */
+      opxRecords: [
+        {
+          id: 'OPX-202611-0004',
+          date: '2026-11-06',
+          category: 'Logistik & Armada',
+          description: 'BBM & E-Toll Armada Blindvan Pengiriman Rute Jakarta Timur – Cikarang',
+          amount: 1250000,
+          proofNote: 'Struk SPBU Pertamina & Rekap E-Toll Mandiri',
+          createdBy: 'Siti Rahmawati'
+        },
+        {
+          id: 'OPX-202611-0003',
+          date: '2026-11-05',
+          category: 'Operasional Gudang',
+          description: 'Pembelian Pallet Kayu Export, Stretch Film & Bubblewrap Packing UPS',
+          amount: 2850000,
+          proofNote: 'Kwitansi Toko Kemasan Bekasi #INV-PK-882',
+          createdBy: 'Siti Rahmawati'
+        },
+        {
+          id: 'OPX-202611-0002',
+          date: '2026-11-03',
+          category: 'Utilitas & Kantor',
+          description: 'Tagihan Listrik Gudang & AC Ruang Presisi Baterai (Controlled Humidity)',
+          amount: 4650000,
+          proofNote: 'Token/Tagihan PLN Industri No. Pel 53810029182',
+          createdBy: 'Dewi Lestari'
+        },
+        {
+          id: 'OPX-202611-0001',
+          date: '2026-11-01',
+          category: 'Gaji & Tunjangan',
+          description: 'Uang Lembur Tim Teknis Uji Beban QC & Bongkar Muat Kontainer',
+          amount: 3400000,
+          proofNote: 'Slip Rekap Absensi QC Gudang Minggu 1',
+          createdBy: 'Siti Rahmawati'
+        }
+      ],
+
+      /* --- DATA PEMASUKAN MANUAL (DI LUAR INVOICE PO LUNAS) --- */
+      manualIncomes: [
+        {
+          id: 'INC-202611-0002',
+          date: '2026-11-06',
+          description: 'Jasa Instalasi, Setting Parameter & Commissioning UPS On-Site Pulogadung',
+          amount: 6500000,
+          account: 'BCA 521-098-7741',
+          createdBy: 'Siti Rahmawati'
+        },
+        {
+          id: 'INC-202611-0001',
+          date: '2026-11-02',
+          description: 'Jasa Preventive Maintenance & Load Test Bank Baterai Triwulan',
+          amount: 4200000,
+          account: 'Mandiri 156-00-0988234-5',
+          createdBy: 'Siti Rahmawati'
+        }
+      ],
+
+      /* --- ARSIP DOKUMEN INTERNAL --- */
       archives: [
         { id: 'ARC-2026-011', docType: 'PO Asli Pelanggan', docNumber: 'PO/JASTEL/XI/2026/089', refId: 'SO-202611-0012', partner: 'PT. Jasnita Telekomindo Tbk', date: '2026-11-06', fileName: 'PO-Jasnita-089-Signed.pdf', uploadedBy: 'Nadia Pramesti' },
         { id: 'ARC-2026-010', docType: 'PO Asli Pelanggan', docNumber: 'PO-MSTEEL/ELC/2026/412', refId: 'SO-202611-0011', partner: 'PT. The Master Steel Mfc', date: '2026-11-05', fileName: 'PO-MasterSteel-412-Stempel.pdf', uploadedBy: 'Nadia Pramesti' },
-        { id: 'ARC-2026-009', docType: 'Surat Jalan & BAST', docNumber: 'SJ-202611-0008', refId: 'SO-202611-0010', partner: 'PT. Daya Pustaka Indonesia', date: '2026-11-05', fileName: 'BAST-SJ-202611-0008-Signed.pdf', uploadedBy: 'Budi Santoso' },
-        { id: 'ARC-2026-008', docType: 'Invoice & Faktur Pajak', docNumber: 'INV-202611-0005', refId: 'SO-202611-0007', partner: 'PT. Bizzy Commerce Indonesia', date: '2026-11-04', fileName: 'INV-202611-0005-eFaktur.pdf', uploadedBy: 'Siti Rahmawati' },
-        { id: 'ARC-2026-007', docType: 'Surat Jalan & BAST', docNumber: 'SJ-202611-0007', refId: 'SO-202611-0007', partner: 'PT. Bizzy Commerce Indonesia', date: '2026-11-04', fileName: 'BAST-SJ-202611-0007-Signed.pdf', uploadedBy: 'Budi Santoso' }
+        { id: 'ARC-2026-009', docType: 'Surat Jalan', docNumber: 'SJ-202611-0008', refId: 'SO-202611-0010', partner: 'PT. Daya Pustaka Indonesia', date: '2026-11-05', fileName: 'SJ-202611-0008-Signed.pdf', uploadedBy: 'Budi Santoso' },
+        { id: 'ARC-2026-008', docType: 'Invoice Resmi', docNumber: 'INV-202611-0005', refId: 'SO-202611-0007', partner: 'PT. Bizzy Commerce Indonesia', date: '2026-11-04', fileName: 'INV-202611-0005.pdf', uploadedBy: 'Siti Rahmawati' },
+        { id: 'ARC-2026-007', docType: 'Surat Garansi', docNumber: 'GAR-202611-0003', refId: 'SJ-202611-0007', partner: 'PT. Bizzy Commerce Indonesia', date: '2026-11-04', fileName: 'GAR-202611-0003.pdf', uploadedBy: 'Budi Santoso' }
       ],
 
       /* --- LOG AUDIT TRAIL SISTEM --- */
@@ -1009,7 +1317,7 @@
       var raw = localStorage.getItem(STORAGE_KEY_DB);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed && parsed.meta && parsed.meta.version === '1.0.0-HLD001' && Array.isArray(parsed.orders)) {
+        if (parsed && parsed.meta && parsed.meta.version === '2.0.0-CR28NOV' && Array.isArray(parsed.orders)) {
           if (!Array.isArray(parsed.users) || !parsed.users.length || !parsed.users[0].title) {
             parsed.users = createInitialDatabase().users;
             saveDatabase(parsed);
@@ -1840,16 +2148,11 @@
       }
 
       // 3. Antrean Approval
-      var pendingSO = db.orders.filter(function (o) { return o.statusApproval === 'Menunggu Persetujuan'; }).length;
-      var pendingPO = db.procurements.filter(function (p) {
-        return p.statusApproval === 'Menunggu Persetujuan' || p.statusApproval === 'Diajukan';
-      }).length;
-      var totalPendingApproval = pendingSO + pendingPO;
-
+      var pendingSO = (db.orders || []).filter(function (o) { return o.statusApproval === 'Menunggu Persetujuan'; }).length;
       var kpiApprovalVal = document.getElementById('kpiApprovalVal');
       var kpiApprovalSub = document.getElementById('kpiApprovalSub');
-      if (kpiApprovalVal) kpiApprovalVal.textContent = totalPendingApproval + ' Dokumen';
-      if (kpiApprovalSub) kpiApprovalSub.textContent = pendingSO + ' PO Klien • ' + pendingPO + ' PO Prinsipal';
+      if (kpiApprovalVal) kpiApprovalVal.textContent = pendingSO + ' Dokumen';
+      if (kpiApprovalSub) kpiApprovalSub.textContent = pendingSO + ' PO Pelanggan Menunggu Otorisasi';
 
       // 4. Alert Stok Kritis
       var criticalSkus = db.inventory.filter(function (item) {
@@ -2293,6 +2596,7 @@
      8. NORMALISASI DATA TAHAP 2 (5 DIMENSI PO & FIELD MASTER DATA)
      ========================================================================== */
   function derivePaymentStatus(order) {
+    if (String(order.paymentTerm || '').toLowerCase() === 'lunas') return 'Lunas';
     if (order.statusPembayaran) return order.statusPembayaran;
     var bill = String(order.statusPenagihan || '');
     if (bill === 'Lunas') return 'Lunas';
@@ -2303,8 +2607,36 @@
     return 'Belum Dibayar';
   }
 
+  function addMonthsToDateStr(dateStr, months) {
+    if (!dateStr) return '';
+    var parts = String(dateStr).split('-');
+    var dt = parts.length === 3 ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) : new Date(dateStr);
+    if (isNaN(dt.getTime())) return '';
+    dt.setMonth(dt.getMonth() + (Number(months) || 12));
+    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+  }
+
+  function computeWarrantyStatus(warranty) {
+    var today = new Date().toISOString().split('T')[0];
+    if (warranty.endDate && today > warranty.endDate) return 'Kedaluwarsa';
+    return 'Aktif';
+  }
+
   function ensureDataSchema(db) {
     if (!db) return;
+
+    // 0. Pastikan Manajemen Kategori & Sub-Kategori dinamis selalu ada
+    if (!Array.isArray(db.categories) || db.categories.length === 0) {
+      db.categories = [
+        { id: 'CAT-01', name: 'Battery', subCategories: ['VRLA AGM', 'Deep Cycle', 'Front Terminal Telecom', 'OPzV Tubular Gel', 'LiFePO4 Rack'] },
+        { id: 'CAT-02', name: 'Solar Panel', subCategories: ['Monocrystalline Half-Cut', 'Bifacial Industrial', 'Polycrystalline Utility'] },
+        { id: 'CAT-03', name: 'Inverter', subCategories: ['Hybrid Solar Inverter', 'On-Grid 3-Phase', 'Off-Grid Pure Sine Wave'] },
+        { id: 'CAT-04', name: 'Genset', subCategories: ['Silent Diesel 10-100 kVA', 'Open Type Heavy Duty', 'ATS / AMF Panel'] },
+        { id: 'CAT-05', name: 'Stabilizer', subCategories: ['Servo 1-Phase', 'Servo 3-Phase Industrial', 'Isolation Transformer'] },
+        { id: 'CAT-06', name: 'UPS', subCategories: ['Online 1-Phase Rack/Tower', 'Online 3-Phase Modular', 'Line Interactive'] }
+      ];
+    }
 
     // 1. Pastikan setiap PO Pelanggan memiliki 5 dimensi eksplisit termasuk statusPembayaran
     if (Array.isArray(db.orders)) {
@@ -2329,31 +2661,69 @@
       });
     }
 
-    // 3. Pastikan setiap SKU memiliki status Publikasi Web & sinkronisasi katalog db.products
+    // 3. Pastikan setiap SKU memiliki spesifikasi angka & sub-kategori lengkap + sinkron db.products
     if (Array.isArray(db.inventory)) {
       db.inventory.forEach(function (item) {
-        if (!item.webPublished) {
-          item.webPublished = 'Tayang di Katalog';
+        if (!item.webPublished) item.webPublished = 'Tayang di Katalog';
+        if (item.category === 'Baterai RITAR' || item.category === 'Baterai BSB') item.category = 'Battery';
+        if (item.category === 'UPS Ablerex') item.category = 'UPS';
+        if (item.category === 'Inverter & Solar') {
+          item.category = (item.sku || '').indexOf('SLR') !== -1 ? 'Solar Panel' : 'Inverter';
         }
+        if (!item.subCategory) item.subCategory = '-';
+        if (item.voltageVolt == null) item.voltageVolt = 12;
+        if (item.capacityAh == null) item.capacityAh = 100;
+        if (item.powerKva == null) item.powerKva = 1.2;
+        if (item.dimLength == null) item.dimLength = 440;
+        if (item.dimWidth == null) item.dimWidth = 220;
+        if (item.dimHeight == null) item.dimHeight = 220;
+        if (item.warrantyMonths == null) item.warrantyMonths = 12;
       });
-      if (!Array.isArray(db.products) || db.products.length === 0) {
-        db.products = db.inventory.map(function (it) {
-          return {
-            sku: it.sku,
-            name: it.name,
-            category: it.category || 'Industrial Power',
-            unit: it.unit || 'Unit',
-            price: Number(it.price != null ? it.price : it.sellPrice) || 0,
-            sellPrice: Number(it.sellPrice != null ? it.sellPrice : it.price) || 0,
-            cost: Number(it.cost != null ? it.cost : it.hpp) || 0,
-            hpp: Number(it.hpp != null ? it.hpp : it.cost) || 0,
-            minStock: Number(it.minStok != null ? it.minStok : it.minStock) || 0,
-            rack: it.rack || it.location || 'RAK-A01',
-            webPublished: it.webPublished
-          };
-        });
-      }
+      db.products = db.inventory.map(function (it) {
+        return {
+          sku: it.sku,
+          name: it.name,
+          category: it.category || 'Battery',
+          subCategory: it.subCategory || '-',
+          unit: it.unit || 'Unit',
+          voltageVolt: Number(it.voltageVolt) || 0,
+          capacityAh: Number(it.capacityAh) || 0,
+          powerKva: Number(it.powerKva) || 0,
+          dimLength: Number(it.dimLength) || 0,
+          dimWidth: Number(it.dimWidth) || 0,
+          dimHeight: Number(it.dimHeight) || 0,
+          warrantyMonths: Number(it.warrantyMonths) || 12,
+          price: Number(it.price != null ? it.price : it.sellPrice) || 0,
+          sellPrice: Number(it.sellPrice != null ? it.sellPrice : it.price) || 0,
+          cost: Number(it.cost != null ? it.cost : it.hpp) || 0,
+          hpp: Number(it.hpp != null ? it.hpp : it.cost) || 0,
+          minStock: Number(it.minStok != null ? it.minStok : it.minStock) || 0,
+          rack: it.rack || it.location || 'RAK-A01',
+          webPublished: it.webPublished
+        };
+      });
     }
+
+    // 4. Pastikan struktur Garansi, Klaim, Pembelian Stok, OPX & Income tersedia
+    if (!Array.isArray(db.stockPurchases)) db.stockPurchases = [];
+    if (!Array.isArray(db.warranties)) db.warranties = [];
+    if (!Array.isArray(db.warrantyClaims)) db.warrantyClaims = [];
+    if (!Array.isArray(db.opxRecords)) db.opxRecords = [];
+    if (!Array.isArray(db.manualIncomes)) db.manualIncomes = [];
+
+    db.warranties.forEach(function (w) {
+      w.status = computeWarrantyStatus(w);
+      if (!Array.isArray(w.sealHistory)) {
+        w.sealHistory = [{
+          date: w.startDate,
+          event: 'Penerbitan Surat Jalan ' + (w.refDeliveryId || '-'),
+          customerName: w.customerName,
+          yearCode: w.yearCode || '-',
+          sealNumber: w.sealNumber || '-',
+          note: 'Segel awal terpasang'
+        }];
+      }
+    });
 
     // 4. Pastikan setiap Rak memiliki keterangan lengkap
     if (Array.isArray(db.racks)) {
@@ -3270,6 +3640,7 @@
     customersTable: null,
     suppliersTable: null,
     productsTable: null,
+    categoriesTable: null,
     racksTable: null,
 
     init: function () {
@@ -3277,20 +3648,48 @@
 
       var self = this;
       ensureDataSchema(window.NPP_ERP_DATA);
+      this.populateProductCategoryFilter();
       this.updateTabCounts();
       this.bindTabSwitching();
       this.initCustomersTable();
       this.initSuppliersTable();
       this.initProductsTable();
+      this.initCategoriesTable();
       this.initRacksTable();
       this.bindMasterModals();
+      this.bindStockPurchaseModal();
+      this.bindCategoryModal();
+
+      // Dukung deep link hash #products atau #categories
+      if (window.location.hash === '#products') {
+        var prodTabBtn = document.querySelector('[data-master-tab="products"]');
+        if (prodTabBtn) prodTabBtn.click();
+      } else if (window.location.hash === '#categories') {
+        var catTabBtn = document.querySelector('[data-master-tab="categories"]');
+        if (catTabBtn) catTabBtn.click();
+      }
 
       RoleManager.onChange(function () {
         if (self.customersTable) self.customersTable.render();
         if (self.suppliersTable) self.suppliersTable.render();
         if (self.productsTable) self.productsTable.render();
+        if (self.categoriesTable) self.categoriesTable.render();
         if (self.racksTable) self.racksTable.render();
       });
+    },
+
+    populateProductCategoryFilter: function () {
+      var sel = document.getElementById('filterMasterProdCategory');
+      if (!sel) return;
+      var db = window.NPP_ERP_DATA;
+      var currentVal = sel.value || 'ALL';
+      sel.innerHTML = '<option value="ALL">Semua Kategori</option>' +
+        (db.categories || []).map(function (cat) {
+          return '<option value="' + escapeHtml(cat.name) + '">' + escapeHtml(cat.name) + '</option>';
+        }).join('');
+      if (currentVal && Array.prototype.some.call(sel.options, function (o) { return o.value === currentVal; })) {
+        sel.value = currentVal;
+      }
     },
 
     updateTabCounts: function () {
@@ -3298,12 +3697,14 @@
       var elC = document.getElementById('countTabCustomers');
       var elS = document.getElementById('countTabSuppliers');
       var elP = document.getElementById('countTabProducts');
+      var elCat = document.getElementById('countTabCategories');
       var elR = document.getElementById('countTabRacks');
 
-      if (elC) elC.textContent = db.customers.length;
-      if (elS) elS.textContent = db.suppliers.length;
-      if (elP) elP.textContent = db.inventory.length;
-      if (elR) elR.textContent = db.racks.length;
+      if (elC) elC.textContent = (db.customers || []).length;
+      if (elS) elS.textContent = (db.suppliers || []).length;
+      if (elP) elP.textContent = (db.inventory || []).length;
+      if (elCat) elCat.textContent = (db.categories || []).length;
+      if (elR) elR.textContent = (db.racks || []).length;
     },
 
     bindTabSwitching: function () {
@@ -3407,22 +3808,24 @@
     },
 
     initProductsTable: function () {
+      var self = this;
       this.productsTable = new TableEngine({
         tbodyId: 'masterProductsTbody',
         paginationId: 'masterProductsPagination',
         searchInputId: 'masterProductsSearch',
         pageSizeSelectId: 'masterProductsPageSize',
         defaultPageSize: 5,
-        colSpan: 7,
+        colSpan: 8,
         getData: function () {
           return window.NPP_ERP_DATA.inventory;
         },
         searchFn: function (p, q) {
           return (
-            p.sku.toLowerCase().indexOf(q) !== -1 ||
-            p.name.toLowerCase().indexOf(q) !== -1 ||
-            p.category.toLowerCase().indexOf(q) !== -1 ||
-            p.rack.toLowerCase().indexOf(q) !== -1
+            (p.sku || '').toLowerCase().indexOf(q) !== -1 ||
+            (p.name || '').toLowerCase().indexOf(q) !== -1 ||
+            (p.category || '').toLowerCase().indexOf(q) !== -1 ||
+            (p.subCategory || '').toLowerCase().indexOf(q) !== -1 ||
+            (p.rack || '').toLowerCase().indexOf(q) !== -1
           );
         },
         filters: [
@@ -3433,20 +3836,336 @@
         ],
         renderRow: function (p) {
           var pubStat = p.webPublished || 'Tayang di Katalog';
+          var dimStr = (p.dimLength || 0) + ' × ' + (p.dimWidth || 0) + ' × ' + (p.dimHeight || 0) + ' mm';
+          var specStr = (p.voltageVolt || 0) + 'V • ' + (p.capacityAh || 0) + 'Ah • ' + (p.powerKva || 0) + ' KVA';
+          var stokBadge = (p.tersedia || 0) <= (p.minStok || 0) ? 'badge-warning' : 'badge-success';
+
           return (
             '<tr>' +
-            '<td><span class="cell-code">' + escapeHtml(p.sku) + '</span></td>' +
-            '<td><span class="cell-client">' + escapeHtml(p.name) + '</span></td>' +
-            '<td>' + escapeHtml(p.category) + '</td>' +
-            '<td><strong>' + escapeHtml(p.unit) + '</strong></td>' +
-            '<td class="col-financial"><span class="cell-money">' + formatMoneyRBAC(p.sellPrice, false) + '</span></td>' +
-            '<td><strong>' + p.minStok + ' ' + escapeHtml(p.unit) + '</strong></td>' +
-            '<td>' + renderStatusBadge(pubStat) + '</td>' +
+            '<td><span class="cell-code">' + escapeHtml(p.sku) + '</span><span class="cell-subtext">' + escapeHtml(p.rack || 'RAK-A01') + '</span></td>' +
+            '<td><span class="cell-client">' + escapeHtml(p.name) + '</span><span class="cell-subtext">Dimensi: ' + escapeHtml(dimStr) + '</span></td>' +
+            '<td><strong>' + escapeHtml(p.category) + '</strong><span class="cell-subtext">' + escapeHtml(p.subCategory || '-') + '</span></td>' +
+            '<td><span class="cell-code">' + escapeHtml(specStr) + '</span></td>' +
+            '<td><span class="badge-status ' + stokBadge + '">' + (p.tersedia || 0) + ' / ' + (p.fisik || 0) + ' ' + escapeHtml(p.unit) + '</span><span class="cell-subtext">Min: ' + (p.minStok || 0) + '</span></td>' +
+            '<td class="col-financial"><span class="cell-money">' + formatMoneyRBAC(p.sellPrice, false) + '</span><span class="cell-subtext">Beli: ' + formatMoneyRBAC(p.hpp, true) + '</span></td>' +
+            '<td><span class="badge-status badge-info">Garansi ' + (p.warrantyMonths || 12) + ' Bln</span><span class="cell-subtext">' + escapeHtml(pubStat) + '</span></td>' +
+            '<td><div class="erp-action-btns"><button type="button" class="btn-erp btn-erp-primary btn-erp-sm" data-add-stock-sku="' + escapeHtml(p.sku) + '">+ Tambah Stok</button></div></td>' +
             '</tr>'
           );
+        },
+        onAfterRender: function () {
+          var tbody = document.getElementById('masterProductsTbody');
+          if (!tbody) return;
+          tbody.querySelectorAll('[data-add-stock-sku]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.openStockPurchaseModal(btn.getAttribute('data-add-stock-sku'));
+            });
+          });
         }
       });
       this.productsTable.render();
+    },
+
+    initCategoriesTable: function () {
+      var self = this;
+      if (!document.getElementById('masterCategoriesTbody')) return;
+      this.categoriesTable = new TableEngine({
+        tbodyId: 'masterCategoriesTbody',
+        paginationId: 'masterCategoriesPagination',
+        searchInputId: 'masterCategoriesSearch',
+        pageSizeSelectId: 'masterCategoriesPageSize',
+        defaultPageSize: 10,
+        colSpan: 5,
+        getData: function () {
+          return window.NPP_ERP_DATA.categories || [];
+        },
+        searchFn: function (cat, q) {
+          var subs = (cat.subCategories || []).join(' ').toLowerCase();
+          return (
+            (cat.id || '').toLowerCase().indexOf(q) !== -1 ||
+            (cat.name || '').toLowerCase().indexOf(q) !== -1 ||
+            subs.indexOf(q) !== -1
+          );
+        },
+        renderRow: function (cat) {
+          var db = window.NPP_ERP_DATA;
+          var skuCount = (db.inventory || []).filter(function (i) { return i.category === cat.name; }).length;
+          var chipsHtml = (cat.subCategories || []).map(function (sub) {
+            return '<span class="erp-subcat-chip">' + escapeHtml(sub) + '</span>';
+          }).join('');
+
+          return (
+            '<tr>' +
+            '<td><span class="cell-code">' + escapeHtml(cat.id) + '</span></td>' +
+            '<td><span class="cell-client">' + escapeHtml(cat.name) + '</span></td>' +
+            '<td><div class="erp-subcat-list">' + (chipsHtml || '<span class="cell-subtext">-</span>') + '</div></td>' +
+            '<td><strong>' + skuCount + ' SKU</strong></td>' +
+            '<td><div class="erp-action-btns">' +
+              '<button type="button" class="btn-erp btn-erp-secondary btn-erp-sm" data-edit-cat="' + escapeHtml(cat.id) + '">Edit</button>' +
+              '<button type="button" class="btn-erp btn-erp-danger btn-erp-sm" data-del-cat="' + escapeHtml(cat.id) + '">Hapus</button>' +
+            '</div></td>' +
+            '</tr>'
+          );
+        },
+        onAfterRender: function () {
+          var tbody = document.getElementById('masterCategoriesTbody');
+          if (!tbody) return;
+          tbody.querySelectorAll('[data-edit-cat]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.openCategoryModal(btn.getAttribute('data-edit-cat'));
+            });
+          });
+          tbody.querySelectorAll('[data-del-cat]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.deleteCategory(btn.getAttribute('data-del-cat'));
+            });
+          });
+        }
+      });
+      this.categoriesTable.render();
+    },
+
+    bindStockPurchaseModal: function () {
+      var self = this;
+      var openBtn = document.getElementById('btnOpenStockPurchaseModal');
+      var modal = document.getElementById('modalAddStockPurchase');
+      var closeBtn = document.getElementById('btnCloseStockPurchaseModal');
+      var cancelBtn = document.getElementById('btnCancelStockPurchaseModal');
+      var form = document.getElementById('formStockPurchase');
+      var skuSel = document.getElementById('stkPurchaseSku');
+      var costInp = document.getElementById('stkPurchaseCost');
+      if (!modal) return;
+
+      var closeModal = function () { modal.classList.remove('modal-open'); };
+      if (openBtn) {
+        openBtn.addEventListener('click', function () {
+          self.openStockPurchaseModal('');
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+      if (skuSel) {
+        skuSel.addEventListener('change', function () {
+          var item = (window.NPP_ERP_DATA.inventory || []).find(function (i) { return i.sku === skuSel.value; });
+          if (item && costInp) costInp.value = item.hpp || 0;
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var db = window.NPP_ERP_DATA;
+          var sku = skuSel.value;
+          var qty = parseInt(document.getElementById('stkPurchaseQty').value, 10) || 0;
+          var supplierName = document.getElementById('stkPurchaseSupplier').value;
+          var buyPrice = Number(document.getElementById('stkPurchaseCost').value) || 0;
+          var yearCode = (document.getElementById('stkPurchaseYearCode').value || '').trim();
+          var dateVal = document.getElementById('stkPurchaseDate').value || new Date().toISOString().split('T')[0];
+          var notesVal = (document.getElementById('stkPurchaseNotes').value || '').trim();
+
+          var invItem = (db.inventory || []).find(function (i) { return i.sku === sku; });
+          if (!invItem || qty <= 0) {
+            showToast('Pilih produk yang valid dan masukkan qty > 0.');
+            return;
+          }
+
+          invItem.fisik = (Number(invItem.fisik) || 0) + qty;
+          invItem.layak = Math.max(0, invItem.fisik - (Number(invItem.tertahan) || 0));
+          invItem.tersedia = Math.max(0, invItem.layak - (Number(invItem.reservasi) || 0));
+          if (buyPrice > 0) invItem.hpp = buyPrice;
+          if (yearCode) invItem.yearBatchCode = yearCode;
+          invItem.lastAudit = dateVal;
+
+          var purchaseId = 'STK-' + dateVal.replace(/-/g, '').slice(0, 6) + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+          db.stockPurchases = db.stockPurchases || [];
+          db.stockPurchases.unshift({
+            id: purchaseId,
+            date: dateVal,
+            sku: sku,
+            skuName: invItem.name,
+            qty: qty,
+            supplierName: supplierName,
+            buyPrice: buyPrice,
+            yearBatchCode: yearCode,
+            notes: notesVal || 'Pembelian stok langsung dari Master Produk',
+            officer: RoleManager.getCurrentRoleConfig().userName
+          });
+
+          db.stockLedger = db.stockLedger || [];
+          db.stockLedger.unshift({
+            id: 'MUT-' + String(Math.floor(Math.random() * 9000) + 1000),
+            date: dateVal + ' 09:00',
+            sku: sku,
+            skuName: invItem.name,
+            type: 'MASUK',
+            qty: qty,
+            refDoc: purchaseId,
+            pic: RoleManager.getCurrentRoleConfig().userName,
+            finalPhysical: invItem.fisik,
+            note: 'Tambah stok / pembelian dari ' + supplierName + ' (Batch ' + yearCode + ') @ ' + formatRupiah(buyPrice)
+          });
+
+          ensureDataSchema(db);
+          saveDatabase(db);
+          addAuditLog('STOCK_PURCHASE_MASTER', purchaseId, 'Menambah stok +' + qty + ' ' + invItem.unit + ' SKU ' + sku + ' dari ' + supplierName + ' (Kode Tahun: ' + yearCode + ')');
+          RoleManager.updateSidebarCounters();
+          self.updateTabCounts();
+          if (self.productsTable) self.productsTable.render();
+          closeModal();
+          showToast('Stok ' + sku + ' bertambah +' + qty + ' ' + invItem.unit + ' berhasil dicatat!');
+        });
+      }
+    },
+
+    openStockPurchaseModal: function (preSku) {
+      var modal = document.getElementById('modalAddStockPurchase');
+      if (!modal) return;
+      var db = window.NPP_ERP_DATA;
+      var skuSel = document.getElementById('stkPurchaseSku');
+      var supSel = document.getElementById('stkPurchaseSupplier');
+      var costInp = document.getElementById('stkPurchaseCost');
+      var qtyInp = document.getElementById('stkPurchaseQty');
+      var yearInp = document.getElementById('stkPurchaseYearCode');
+      var dateInp = document.getElementById('stkPurchaseDate');
+
+      if (skuSel) {
+        skuSel.innerHTML = (db.inventory || []).map(function (item) {
+          return '<option value="' + escapeHtml(item.sku) + '">' + escapeHtml(item.sku + ' — ' + item.name + ' (Tersedia: ' + item.tersedia + ')') + '</option>';
+        }).join('');
+        if (preSku) skuSel.value = preSku;
+        var chosen = (db.inventory || []).find(function (i) { return i.sku === skuSel.value; });
+        if (chosen && costInp) costInp.value = chosen.hpp || 0;
+      }
+
+      if (supSel) {
+        supSel.innerHTML = (db.suppliers || []).map(function (s) {
+          return '<option value="' + escapeHtml(s.name) + '">' + escapeHtml(s.name) + '</option>';
+        }).join('');
+      }
+
+      if (qtyInp) qtyInp.value = 10;
+      if (yearInp) yearInp.value = new Date().getFullYear() + '-B' + String(new Date().getMonth() + 1).padStart(2, '0');
+      if (dateInp) dateInp.value = new Date().toISOString().split('T')[0];
+
+      modal.classList.add('modal-open');
+    },
+
+    bindCategoryModal: function () {
+      var self = this;
+      var openBtn = document.getElementById('btnOpenAddCategoryModal');
+      var modal = document.getElementById('modalCategoryForm');
+      var closeBtn = document.getElementById('btnCloseCategoryModal');
+      var cancelBtn = document.getElementById('btnCancelCategoryModal');
+      var form = document.getElementById('formCategoryMaster');
+      if (!modal) return;
+
+      var closeModal = function () { modal.classList.remove('modal-open'); };
+      if (openBtn) {
+        openBtn.addEventListener('click', function () {
+          self.openCategoryModal('');
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var db = window.NPP_ERP_DATA;
+          db.categories = db.categories || [];
+          var editId = (document.getElementById('catEditId').value || '').trim();
+          var catName = (document.getElementById('catNameInput').value || '').trim();
+          var subRaw = (document.getElementById('catSubCategoriesInput').value || '').trim();
+          var subs = subRaw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+
+          if (!catName) {
+            showToast('Nama kategori utama wajib diisi.');
+            return;
+          }
+
+          if (editId) {
+            var existing = db.categories.find(function (c) { return c.id === editId; });
+            if (existing) {
+              var oldName = existing.name;
+              existing.name = catName;
+              existing.subCategories = subs;
+              if (oldName !== catName) {
+                (db.inventory || []).forEach(function (it) {
+                  if (it.category === oldName) it.category = catName;
+                });
+              }
+              addAuditLog('UPDATE_CATEGORY', existing.id, 'Memperbarui kategori ' + catName + ' (' + subs.length + ' sub-kategori)');
+              showToast('Kategori ' + catName + ' berhasil diperbarui!');
+            }
+          } else {
+            var nextNum = db.categories.length + 1;
+            var newId = 'CAT-' + (nextNum < 10 ? '0' + nextNum : nextNum);
+            db.categories.push({ id: newId, name: catName, subCategories: subs });
+            addAuditLog('ADD_CATEGORY', newId, 'Menambah kategori baru: ' + catName + ' (' + subs.length + ' sub-kategori)');
+            showToast('Kategori baru ' + catName + ' berhasil ditambahkan!');
+          }
+
+          ensureDataSchema(db);
+          saveDatabase(db);
+          self.populateProductCategoryFilter();
+          self.updateTabCounts();
+          if (self.categoriesTable) self.categoriesTable.render();
+          if (self.productsTable) self.productsTable.render();
+          closeModal();
+        });
+      }
+    },
+
+    openCategoryModal: function (catId) {
+      var modal = document.getElementById('modalCategoryForm');
+      if (!modal) return;
+      var title = document.getElementById('categoryModalTitle');
+      var idInp = document.getElementById('catEditId');
+      var nameInp = document.getElementById('catNameInput');
+      var subsInp = document.getElementById('catSubCategoriesInput');
+      var db = window.NPP_ERP_DATA;
+
+      if (catId) {
+        var cat = (db.categories || []).find(function (c) { return c.id === catId; });
+        if (cat) {
+          if (title) title.textContent = 'Edit Kategori — ' + cat.name;
+          if (idInp) idInp.value = cat.id;
+          if (nameInp) nameInp.value = cat.name;
+          if (subsInp) subsInp.value = (cat.subCategories || []).join(', ');
+        }
+      } else {
+        if (title) title.textContent = 'Tambah Kategori & Sub-Kategori';
+        if (idInp) idInp.value = '';
+        if (nameInp) nameInp.value = '';
+        if (subsInp) subsInp.value = '';
+      }
+      modal.classList.add('modal-open');
+    },
+
+    deleteCategory: function (catId) {
+      var db = window.NPP_ERP_DATA;
+      var cat = (db.categories || []).find(function (c) { return c.id === catId; });
+      if (!cat) return;
+      var self = this;
+      showConfirmAlert({
+        type: 'danger',
+        title: 'Hapus Kategori ' + cat.name,
+        message: 'Apakah Anda yakin ingin menghapus kategori "' + cat.name + '" beserta daftar sub-kategorinya?',
+        confirmText: 'Hapus Kategori',
+        confirmClass: 'btn-erp-danger',
+        onConfirm: function () {
+          db.categories = (db.categories || []).filter(function (c) { return c.id !== catId; });
+          saveDatabase(db);
+          addAuditLog('DELETE_CATEGORY', catId, 'Menghapus kategori produk: ' + cat.name);
+          self.populateProductCategoryFilter();
+          self.updateTabCounts();
+          if (self.categoriesTable) self.categoriesTable.render();
+          showToast('Kategori ' + cat.name + ' telah dihapus.');
+        }
+      });
     },
 
     initRacksTable: function () {
@@ -3673,6 +4392,7 @@
 
       var self = this;
       ensureDataSchema(window.NPP_ERP_DATA);
+      this.populateCategoryFilter();
       this.renderFormulaAggregates();
       this.syncGrButtonRBAC();
       this.bindTabSwitching();
@@ -3688,6 +4408,16 @@
         if (self.ledgerTable) self.ledgerTable.render();
         if (self.receiptsTable) self.receiptsTable.render();
       });
+    },
+
+    populateCategoryFilter: function () {
+      var sel = document.getElementById('invFilterCategory');
+      if (!sel) return;
+      var db = window.NPP_ERP_DATA;
+      sel.innerHTML = '<option value="ALL">Semua Kategori Produk</option>' +
+        (db.categories || []).map(function (c) {
+          return '<option value="' + escapeHtml(c.name) + '">' + escapeHtml(c.name) + '</option>';
+        }).join('');
     },
 
     getSkuStockStatus: function (item) {
@@ -4199,788 +4929,397 @@
   };
 
   /* ==========================================================================
-     12. PROCUREMENT CONTROLLER (KHUSUS HALAMAN internal/procurement.html — TUGAS 3.2)
+     12. OPX & INCOME CONTROLLER (MENGGANTIKAN PENGADAAN SUPPLIER — internal/procurement.html)
      ========================================================================== */
-  var ProcurementController = {
-    shortageTable: null,
-    poTable: null,
-    poLineCounter: 0,
+  var OpxIncomeController = {
+    opxTable: null,
+    incomeTable: null,
 
     init: function () {
-      if (!document.getElementById('erpProcurementPage')) return;
+      if (!document.getElementById('erpOpxIncomePage')) return;
 
       var self = this;
       ensureDataSchema(window.NPP_ERP_DATA);
-      this.renderProcurementKPIs();
-      this.syncProcurementRBAC();
+      this.syncRBAC();
+      this.renderKPIs();
       this.bindTabSwitching();
-      this.initShortageTable();
-      this.initPoSupplierTable();
-      this.bindCreatePoModal();
-      this.bindPoDetailModal();
+      this.initOpxTable();
+      this.initIncomeTable();
+      this.bindModals();
 
       RoleManager.onChange(function () {
-        self.renderProcurementKPIs();
-        self.syncProcurementRBAC();
-        if (self.shortageTable) self.shortageTable.render();
-        if (self.poTable) self.poTable.render();
+        self.syncRBAC();
+        self.renderKPIs();
+        if (self.opxTable) self.opxTable.render();
+        if (self.incomeTable) self.incomeTable.render();
       });
     },
 
-    computeShortageItems: function () {
+    syncRBAC: function () {
+      var roleCfg = RoleManager.getCurrentRoleConfig();
+      var lockCard = document.getElementById('opxRbacLockCard');
+      var mainContent = document.getElementById('opxMainContent');
+      var canAccess = Boolean(roleCfg.canAccessBilling);
+      if (lockCard) lockCard.classList.toggle('erp-hidden', canAccess);
+      if (mainContent) mainContent.classList.toggle('erp-hidden', !canAccess);
+    },
+
+    getCombinedIncomeList: function () {
       var db = window.NPP_ERP_DATA;
-      var results = [];
-
-      db.inventory.forEach(function (skuObj) {
-        // Hitung total kebutuhan dari PO Pelanggan yang masih Menunggu Pengadaan
-        var backorderOrders = db.orders.filter(function (o) {
-          return o.statusPemenuhan === 'Menunggu Pengadaan' &&
-            (o.items || []).some(function (it) { return it.sku === skuObj.sku; });
-        });
-
-        var backorderQty = 0;
-        var refOrderIds = [];
-        backorderOrders.forEach(function (o) {
-          refOrderIds.push(o.id);
-          (o.items || []).forEach(function (it) {
-            if (it.sku === skuObj.sku) backorderQty += Number(it.qty) || 0;
-          });
-        });
-
-        var isBelowRop = skuObj.tersedia <= skuObj.minStok;
-        if (isBelowRop || backorderQty > 0) {
-          var deficitRop = Math.max(0, (skuObj.minStok * 2) - skuObj.tersedia);
-          var recommendedQty = Math.max(deficitRop, backorderQty + skuObj.minStok - skuObj.tersedia, 10);
-          var sup = db.suppliers.find(function (s) { return s.id === skuObj.supplierId; }) || db.suppliers[0];
-
-          results.push({
-            sku: skuObj.sku,
-            name: skuObj.name,
-            category: skuObj.category,
-            unit: skuObj.unit,
-            rack: skuObj.rack,
-            tersedia: skuObj.tersedia,
-            minStok: skuObj.minStok,
-            backorderQty: backorderQty,
-            refOrderId: refOrderIds[0] || 'SO-202611-0011',
-            recommendedQty: recommendedQty,
-            hpp: skuObj.hpp,
-            supplierId: sup ? sup.id : 'SUP-001',
-            supplierName: sup ? sup.name : 'Ritar Power International Ltd',
-            leadTimeDays: sup ? sup.leadTimeDays : 14,
-            priority: skuObj.tersedia <= 0 || backorderQty > 0 ? 'Kritis (Backorder SO)' : 'Segera Restock (ROP)'
-          });
-        }
+      var autoIncomes = (db.invoices || []).filter(function (inv) {
+        return String(inv.status || '').toLowerCase() === 'lunas';
+      }).map(function (inv) {
+        return {
+          id: 'AUT-' + inv.id,
+          date: inv.invoiceDate || '-',
+          source: 'Invoice Lunas',
+          refNo: inv.id,
+          description: (inv.customerName || '-') + ' (' + (inv.orderId || '-') + ')',
+          amount: Number(inv.total) || 0,
+          account: inv.bankRef || inv.bankAccount || 'BCA 521-098-7741',
+          isManual: false
+        };
       });
 
-      return results;
+      var manualList = (db.manualIncomes || []).map(function (m) {
+        return {
+          id: m.id,
+          date: m.date || '-',
+          source: 'Input Manual',
+          refNo: m.id,
+          description: m.description || '-',
+          amount: Number(m.amount) || 0,
+          account: m.account || 'BCA 521-098-7741',
+          isManual: true
+        };
+      });
+
+      return autoIncomes.concat(manualList).sort(function (a, b) {
+        return String(b.date).localeCompare(String(a.date));
+      });
     },
 
-    renderProcurementKPIs: function () {
+    renderKPIs: function () {
       var db = window.NPP_ERP_DATA;
       var roleCfg = RoleManager.getCurrentRoleConfig();
-      var shortages = this.computeShortageItems();
+      var opxList = db.opxRecords || [];
+      var incomeList = this.getCombinedIncomeList();
+      var paidInvoices = (db.invoices || []).filter(function (i) {
+        return String(i.status || '').toLowerCase() === 'lunas';
+      });
 
-      var activePos = db.procurements.filter(function (p) {
-        return p.statusReceiving !== 'Diterima Penuh' && p.statusApproval !== 'Ditolak';
-      }).length;
+      var totalIncome = incomeList.reduce(function (sum, it) { return sum + (Number(it.amount) || 0); }, 0);
+      var totalOpx = opxList.reduce(function (sum, it) { return sum + (Number(it.amount) || 0); }, 0);
+      var netBalance = totalIncome - totalOpx;
 
-      var pendingApprovePos = db.procurements.filter(function (p) {
-        return p.statusApproval === 'Diajukan' || p.statusApproval === 'Menunggu Persetujuan';
-      }).length;
+      var elInc = document.getElementById('kpiTotalIncomeVal');
+      var elOpx = document.getElementById('kpiTotalOpxVal');
+      var elNet = document.getElementById('kpiNetBalanceVal');
+      var elPaid = document.getElementById('kpiPaidInvoiceCount');
+      var cOpx = document.getElementById('countTabOpx');
+      var cInc = document.getElementById('countTabIncome');
 
-      var totalPoValue = db.procurements.reduce(function (acc, p) { return acc + (p.total || p.totalHpp || 0); }, 0);
-      var totalPoUnits = db.procurements.reduce(function (acc, p) {
-        var q = (p.items || []).reduce(function (s, i) { return s + (Number(i.qty) || 0); }, 0);
-        return acc + q;
-      }, 0);
-
-      var elShortVal = document.getElementById('procKpiShortageVal');
-      var elShortSub = document.getElementById('procKpiShortageSub');
-      if (elShortVal) elShortVal.textContent = shortages.length + ' SKU Perlu Beli';
-      if (elShortSub) elShortSub.textContent = 'Stok di bawah ROP / Backorder PO Klien';
-
-      var elActVal = document.getElementById('procKpiActiveVal');
-      var elActSub = document.getElementById('procKpiActiveSub');
-      if (elActVal) elActVal.textContent = activePos + ' PO Berjalan';
-      if (elActSub) elActSub.textContent = 'Dari total ' + db.procurements.length + ' dokumen PO Prinsipal';
-
-      var elAppVal = document.getElementById('procKpiPendingVal');
-      var elAppSub = document.getElementById('procKpiPendingSub');
-      if (elAppVal) elAppVal.textContent = pendingApprovePos + ' Menunggu Otorisasi';
-      if (elAppSub) elAppSub.textContent = 'Perlu persetujuan Super Admin';
-
-      var elValLabel = document.getElementById('procKpiValueLabel');
-      var elValAmount = document.getElementById('procKpiValueAmount');
-      var elValSub = document.getElementById('procKpiValueSub');
-
-      if (!roleCfg.canViewHPP) {
-        if (elValLabel) elValLabel.textContent = 'Total Kuantitas Pengadaan';
-        if (elValAmount) elValAmount.textContent = totalPoUnits + ' Unit / Cell';
-        if (elValSub) elValSub.textContent = 'Mode RBAC: Nilai HPP Pembelian disembunyikan';
-      } else {
-        if (elValLabel) elValLabel.textContent = 'Total Nilai PO Supplier';
-        if (elValAmount) elValAmount.textContent = formatRupiah(totalPoValue);
-        if (elValSub) elValSub.textContent = 'Akumulasi pengadaan ke prinsipal (+PPN 11%)';
-      }
-
-      var cShort = document.getElementById('countTabShortage');
-      var cPo = document.getElementById('countTabPoList');
-      if (cShort) cShort.textContent = shortages.length;
-      if (cPo) cPo.textContent = db.procurements.length;
-    },
-
-    syncProcurementRBAC: function () {
-      var roleCfg = RoleManager.getCurrentRoleConfig();
-      var canCreatePo = roleCfg.code === 'Operasional' || roleCfg.code === 'Super Admin' || roleCfg.code === 'Purchasing' || roleCfg.code === 'Administrator';
-      var btnCreate = document.getElementById('btnOpenCreatePoModal');
-
-      if (btnCreate) {
-        btnCreate.disabled = !canCreatePo;
-        btnCreate.title = canCreatePo
-          ? 'Terbitkan PO Baru ke Prinsipal / Pabrikan'
-          : 'Hanya peran Operasional atau Super Admin yang dapat menerbitkan PO Supplier baru';
-      }
+      if (elInc) elInc.textContent = roleCfg.canViewPrice ? formatRupiah(totalIncome) : 'Terproteksi';
+      if (elOpx) elOpx.textContent = roleCfg.canViewPrice ? formatRupiah(totalOpx) : 'Terproteksi';
+      if (elNet) elNet.textContent = roleCfg.canViewPrice ? formatRupiah(netBalance) : 'Terproteksi';
+      if (elPaid) elPaid.textContent = paidInvoices.length + ' Invoice';
+      if (cOpx) cOpx.textContent = opxList.length;
+      if (cInc) cInc.textContent = incomeList.length;
     },
 
     bindTabSwitching: function () {
-      var tabBtns = document.querySelectorAll('[data-proc-tab]');
-      var tabPanes = document.querySelectorAll('[data-proc-pane]');
-
+      var tabBtns = document.querySelectorAll('[data-fin-tab]');
+      var tabPanes = document.querySelectorAll('[data-fin-pane]');
       tabBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var target = btn.getAttribute('data-proc-tab');
+          var target = btn.getAttribute('data-fin-tab');
           tabBtns.forEach(function (b) {
-            b.classList.toggle('erp-tab-btn-active', b.getAttribute('data-proc-tab') === target);
+            b.classList.toggle('erp-tab-btn-active', b.getAttribute('data-fin-tab') === target);
           });
           tabPanes.forEach(function (p) {
-            p.classList.toggle('tab-pane-active', p.getAttribute('data-proc-pane') === target);
+            p.classList.toggle('tab-pane-active', p.getAttribute('data-fin-pane') === target);
           });
         });
       });
     },
 
-    initShortageTable: function () {
+    initOpxTable: function () {
       var self = this;
-      this.shortageTable = new TableEngine({
-        tbodyId: 'procShortageTbody',
-        paginationId: 'procShortagePagination',
-        searchInputId: 'procShortageSearch',
-        pageSizeSelectId: 'procShortagePageSize',
+      this.opxTable = new TableEngine({
+        tbodyId: 'opxTableBody',
+        paginationId: 'opxPagination',
+        searchInputId: 'opxSearchInput',
+        pageSizeSelectId: 'opxPageSize',
         defaultPageSize: 5,
-        colSpan: 9,
+        colSpan: 7,
         getData: function () {
-          return self.computeShortageItems();
-        },
-        searchFn: function (item, q) {
-          return (
-            item.sku.toLowerCase().indexOf(q) !== -1 ||
-            item.name.toLowerCase().indexOf(q) !== -1 ||
-            item.supplierName.toLowerCase().indexOf(q) !== -1 ||
-            item.refOrderId.toLowerCase().indexOf(q) !== -1
-          );
+          return window.NPP_ERP_DATA.opxRecords || [];
         },
         filters: [
           {
-            selectId: 'procShortageCategory',
+            selectId: 'opxCategoryFilter',
             match: function (item, val) { return item.category === val; }
           }
         ],
+        searchFn: function (item, q) {
+          return (
+            (item.id || '').toLowerCase().indexOf(q) !== -1 ||
+            (item.category || '').toLowerCase().indexOf(q) !== -1 ||
+            (item.description || '').toLowerCase().indexOf(q) !== -1 ||
+            (item.proofNote || '').toLowerCase().indexOf(q) !== -1 ||
+            (item.createdBy || '').toLowerCase().indexOf(q) !== -1
+          );
+        },
         renderRow: function (item) {
-          var roleCfg = RoleManager.getCurrentRoleConfig();
-          var canCreatePo = roleCfg.code === 'Operasional' || roleCfg.code === 'Super Admin' || roleCfg.code === 'Purchasing' || roleCfg.code === 'Administrator';
-
           return (
             '<tr>' +
-            '<td><span class="cell-code">' + escapeHtml(item.sku) + '</span></td>' +
-            '<td><span class="cell-client">' + escapeHtml(item.name) + '</span></td>' +
-            '<td><span class="cell-stock-available">' + item.tersedia + ' ' + escapeHtml(item.unit) + '</span></td>' +
-            '<td><strong>' + item.minStok + ' ' + escapeHtml(item.unit) + '</strong></td>' +
-            '<td>' +
-            (item.backorderQty > 0
-              ? '<span class="badge-status badge-danger">' + item.backorderQty + ' ' + escapeHtml(item.unit) + '</span>'
-              : '0 (Buffer)') +
-            '</td>' +
-            '<td><strong class="qty-change-plus">+' + item.recommendedQty + ' ' + escapeHtml(item.unit) + '</strong></td>' +
-            '<td class="col-financial"><span class="cell-money">' + formatMoneyRBAC(item.hpp, true) + '</span></td>' +
-            '<td>' + renderStatusBadge(item.priority) + '</td>' +
-            '<td>' +
-            '<button type="button" class="btn-erp btn-erp-primary btn-erp-sm" data-quick-po-sku="' + escapeHtml(item.sku) + '" ' +
-            (canCreatePo ? '' : 'disabled title="Khusus Operasional & Super Admin"') + '>' +
-            'Buat PO Supplier' +
-            '</button>' +
-            '</td>' +
+            '<td>' + escapeHtml(item.date || '-') + '</td>' +
+            '<td><span class="badge-status badge-warning">' + escapeHtml(item.category || 'Lainnya') + '</span></td>' +
+            '<td><span class="cell-client">' + escapeHtml(item.description || '-') + '</span><span class="cell-subtext">' + escapeHtml(item.id) + '</span></td>' +
+            '<td class="col-financial"><span class="cell-money">' + formatMoneyRBAC(item.amount, false) + '</span></td>' +
+            '<td><span class="cell-subtext">' + escapeHtml(item.proofNote || '-') + '</span></td>' +
+            '<td>' + escapeHtml(item.createdBy || '-') + '</td>' +
+            '<td><div class="erp-action-btns"><button type="button" class="btn-erp btn-erp-danger btn-erp-sm" data-del-opx="' + escapeHtml(item.id) + '">Hapus</button></div></td>' +
             '</tr>'
           );
         },
         onAfterRender: function () {
-          var tbody = document.getElementById('procShortageTbody');
+          var tbody = document.getElementById('opxTableBody');
           if (!tbody) return;
-
-          tbody.querySelectorAll('[data-quick-po-sku]').forEach(function (btn) {
+          tbody.querySelectorAll('[data-del-opx]').forEach(function (btn) {
             btn.addEventListener('click', function () {
-              if (btn.disabled) return;
-              var skuCode = btn.getAttribute('data-quick-po-sku');
-              self.openCreatePoModalWithPreselect(skuCode);
+              self.deleteOpx(btn.getAttribute('data-del-opx'));
             });
           });
         }
       });
-      this.shortageTable.render();
+      this.opxTable.render();
     },
 
-    initPoSupplierTable: function () {
+    initIncomeTable: function () {
       var self = this;
-      this.poTable = new TableEngine({
-        tbodyId: 'procPoTbody',
-        paginationId: 'procPoPagination',
-        searchInputId: 'procPoSearch',
-        pageSizeSelectId: 'procPoPageSize',
+      this.incomeTable = new TableEngine({
+        tbodyId: 'incomeTableBody',
+        paginationId: 'incomePagination',
+        searchInputId: 'incomeSearchInput',
+        pageSizeSelectId: 'incomePageSize',
         defaultPageSize: 5,
-        colSpan: 8,
+        colSpan: 7,
         getData: function () {
-          return window.NPP_ERP_DATA.procurements;
-        },
-        searchFn: function (po, q) {
-          var itemMatch = (po.items || []).some(function (it) {
-            return it.sku.toLowerCase().indexOf(q) !== -1 || it.name.toLowerCase().indexOf(q) !== -1;
-          });
-          return (
-            po.id.toLowerCase().indexOf(q) !== -1 ||
-            po.supplierName.toLowerCase().indexOf(q) !== -1 ||
-            (po.refOrderId || '').toLowerCase().indexOf(q) !== -1 ||
-            itemMatch
-          );
+          return self.getCombinedIncomeList();
         },
         filters: [
           {
-            selectId: 'procFilterApproval',
-            match: function (po, val) { return po.statusApproval === val; }
-          },
-          {
-            selectId: 'procFilterReceiving',
-            match: function (po, val) { return po.statusReceiving === val; }
+            selectId: 'incomeSourceFilter',
+            match: function (item, val) { return item.source === val; }
           }
         ],
-        renderRow: function (po) {
-          var roleCfg = RoleManager.getCurrentRoleConfig();
-          var canApprove = roleCfg.canApprove && (po.statusApproval === 'Diajukan' || po.statusApproval === 'Draft');
-          var totalUnits = (po.items || []).reduce(function (s, i) { return s + (Number(i.qty) || 0); }, 0);
-
-          var actionBtns =
-            '<div class="erp-action-btns">' +
-            '<a href="procurement-detail.html?id=' + encodeURIComponent(po.id) + '" class="btn-erp btn-erp-secondary btn-erp-sm">Detail PO</a>' +
-            (canApprove
-              ? '<button type="button" class="btn-erp btn-erp-success btn-erp-sm" data-approve-po="' + po.id + '">Setujui</button>' +
-                '<button type="button" class="btn-erp btn-erp-danger btn-erp-sm" data-reject-po="' + po.id + '">Tolak</button>'
-              : '') +
-            '</div>';
+        searchFn: function (item, q) {
+          return (
+            (item.refNo || '').toLowerCase().indexOf(q) !== -1 ||
+            (item.source || '').toLowerCase().indexOf(q) !== -1 ||
+            (item.description || '').toLowerCase().indexOf(q) !== -1 ||
+            (item.account || '').toLowerCase().indexOf(q) !== -1
+          );
+        },
+        renderRow: function (item) {
+          var badgeCls = item.isManual ? 'badge-info' : 'badge-success';
+          var actionCell = item.isManual
+            ? '<button type="button" class="btn-erp btn-erp-danger btn-erp-sm" data-del-inc="' + escapeHtml(item.id) + '">Hapus</button>'
+            : '<a href="billing-print.html?id=' + encodeURIComponent(item.refNo) + '" class="btn-erp btn-erp-secondary btn-erp-sm">Lihat Invoice</a>';
 
           return (
             '<tr>' +
-            '<td><span class="cell-code">' + escapeHtml(po.id) + '</span></td>' +
-            '<td><span class="cell-client">' + escapeHtml(po.supplierName) + '</span></td>' +
-            '<td><span class="cell-code">' + escapeHtml(po.refOrderId || 'Restock Gudang') + '</span></td>' +
-            '<td>' + escapeHtml(po.orderDate) + '</td>' +
-            '<td class="col-financial"><span class="cell-money">' + formatMoneyRBAC(po.total || po.totalHpp, true) + '</span></td>' +
-            '<td>' + renderStatusBadge(po.statusApproval) + '</td>' +
-            '<td>' + renderStatusBadge(po.statusReceiving) + '</td>' +
-            '<td>' + actionBtns + '</td>' +
+            '<td>' + escapeHtml(item.date || '-') + '</td>' +
+            '<td><span class="badge-status ' + badgeCls + '">' + escapeHtml(item.source) + '</span></td>' +
+            '<td><span class="cell-code">' + escapeHtml(item.refNo) + '</span></td>' +
+            '<td><span class="cell-client">' + escapeHtml(item.description) + '</span></td>' +
+            '<td class="col-financial"><span class="cell-money">' + formatMoneyRBAC(item.amount, false) + '</span></td>' +
+            '<td>' + escapeHtml(item.account || '-') + '</td>' +
+            '<td><div class="erp-action-btns">' + actionCell + '</div></td>' +
             '</tr>'
           );
         },
         onAfterRender: function () {
-          var tbody = document.getElementById('procPoTbody');
+          var tbody = document.getElementById('incomeTableBody');
           if (!tbody) return;
-
-          tbody.querySelectorAll('[data-view-po]').forEach(function (btn) {
+          tbody.querySelectorAll('[data-del-inc]').forEach(function (btn) {
             btn.addEventListener('click', function () {
-              self.openPoDetailModal(btn.getAttribute('data-view-po'));
-            });
-          });
-
-          tbody.querySelectorAll('[data-approve-po]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              self.handlePoApproval(btn.getAttribute('data-approve-po'), 'Disetujui');
-            });
-          });
-
-          tbody.querySelectorAll('[data-reject-po]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              self.handlePoApproval(btn.getAttribute('data-reject-po'), 'Ditolak');
+              self.deleteManualIncome(btn.getAttribute('data-del-inc'));
             });
           });
         }
       });
-      this.poTable.render();
+      this.incomeTable.render();
     },
 
-    handlePoApproval: function (poId, decision) {
-      var roleCfg = RoleManager.getCurrentRoleConfig();
-      if (!roleCfg.canApprove) {
-        showToast('Akses ditolak: Hanya Super Admin yang dapat mengotorisasi PO Supplier.');
-        return;
+    bindModals: function () {
+      var self = this;
+
+      // Modal Add OPX
+      var opxModal = document.getElementById('modalAddOpx');
+      var opxOpenBtn = document.getElementById('btnOpenAddOpxModal');
+      var opxCloseBtn = document.getElementById('btnCloseOpxModal');
+      var opxCancelBtn = document.getElementById('btnCancelOpxModal');
+      var opxForm = document.getElementById('formAddOpx');
+
+      if (opxModal) {
+        var closeOpx = function () { opxModal.classList.remove('modal-open'); };
+        if (opxOpenBtn) {
+          opxOpenBtn.addEventListener('click', function () {
+            var dInp = document.getElementById('opxDateInput');
+            if (dInp) dInp.value = new Date().toISOString().split('T')[0];
+            opxModal.classList.add('modal-open');
+          });
+        }
+        if (opxCloseBtn) opxCloseBtn.addEventListener('click', closeOpx);
+        if (opxCancelBtn) opxCancelBtn.addEventListener('click', closeOpx);
+        opxModal.addEventListener('click', function (e) { if (e.target === opxModal) closeOpx(); });
+
+        if (opxForm) {
+          opxForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var db = window.NPP_ERP_DATA;
+            var dateVal = document.getElementById('opxDateInput').value || new Date().toISOString().split('T')[0];
+            var catVal = document.getElementById('opxCategoryInput').value;
+            var descVal = (document.getElementById('opxDescInput').value || '').trim();
+            var amtVal = Number(document.getElementById('opxAmountInput').value) || 0;
+            var proofVal = (document.getElementById('opxProofInput').value || '').trim();
+
+            if (!descVal || amtVal <= 0) {
+              showToast('Keterangan dan nominal OPX wajib diisi.');
+              return;
+            }
+
+            var newId = 'OPX-' + dateVal.replace(/-/g, '').slice(0, 6) + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+            db.opxRecords = db.opxRecords || [];
+            db.opxRecords.unshift({
+              id: newId,
+              date: dateVal,
+              category: catVal,
+              description: descVal,
+              amount: amtVal,
+              proofNote: proofVal || '-',
+              createdBy: RoleManager.getCurrentRoleConfig().userName
+            });
+
+            saveDatabase(db);
+            addAuditLog('ADD_OPX', newId, 'Mencatat OPX ' + catVal + ' senilai ' + formatRupiah(amtVal) + ' (' + descVal + ')');
+            self.renderKPIs();
+            if (self.opxTable) self.opxTable.render();
+            opxForm.reset();
+            closeOpx();
+            showToast('Catatan OPX ' + newId + ' berhasil disimpan!');
+          });
+        }
       }
 
-      var db = window.NPP_ERP_DATA;
-      var po = db.procurements.find(function (p) { return p.id === poId; });
-      if (!po) return;
+      // Modal Add Manual Income
+      var incModal = document.getElementById('modalAddManualIncome');
+      var incOpenBtn = document.getElementById('btnOpenAddIncomeModal');
+      var incCloseBtn = document.getElementById('btnCloseIncomeModal');
+      var incCancelBtn = document.getElementById('btnCancelIncomeModal');
+      var incForm = document.getElementById('formAddManualIncome');
 
+      if (incModal) {
+        var closeInc = function () { incModal.classList.remove('modal-open'); };
+        if (incOpenBtn) {
+          incOpenBtn.addEventListener('click', function () {
+            var dInp = document.getElementById('incDateInput');
+            if (dInp) dInp.value = new Date().toISOString().split('T')[0];
+            incModal.classList.add('modal-open');
+          });
+        }
+        if (incCloseBtn) incCloseBtn.addEventListener('click', closeInc);
+        if (incCancelBtn) incCancelBtn.addEventListener('click', closeInc);
+        incModal.addEventListener('click', function (e) { if (e.target === incModal) closeInc(); });
+
+        if (incForm) {
+          incForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var db = window.NPP_ERP_DATA;
+            var dateVal = document.getElementById('incDateInput').value || new Date().toISOString().split('T')[0];
+            var amtVal = Number(document.getElementById('incAmountInput').value) || 0;
+            var descVal = (document.getElementById('incDescInput').value || '').trim();
+            var accVal = document.getElementById('incAccountInput').value;
+
+            if (!descVal || amtVal <= 0) {
+              showToast('Keterangan dan nominal pemasukan wajib diisi.');
+              return;
+            }
+
+            var newId = 'INC-' + dateVal.replace(/-/g, '').slice(0, 6) + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+            db.manualIncomes = db.manualIncomes || [];
+            db.manualIncomes.unshift({
+              id: newId,
+              date: dateVal,
+              description: descVal,
+              amount: amtVal,
+              account: accVal,
+              createdBy: RoleManager.getCurrentRoleConfig().userName
+            });
+
+            saveDatabase(db);
+            addAuditLog('ADD_INCOME_MANUAL', newId, 'Menambah pemasukan manual senilai ' + formatRupiah(amtVal) + ' (' + descVal + ')');
+            self.renderKPIs();
+            if (self.incomeTable) self.incomeTable.render();
+            incForm.reset();
+            closeInc();
+            showToast('Pemasukan manual ' + newId + ' berhasil disimpan!');
+
+            // Pindah ke tab Income agar user langsung melihat hasil input
+            var incTabBtn = document.querySelector('[data-fin-tab="income"]');
+            if (incTabBtn) incTabBtn.click();
+          });
+        }
+      }
+    },
+
+    deleteOpx: function (opxId) {
+      var db = window.NPP_ERP_DATA;
+      var target = (db.opxRecords || []).find(function (o) { return o.id === opxId; });
+      if (!target) return;
       var self = this;
-      var isApprove = decision === 'Disetujui';
       showConfirmAlert({
-        type: isApprove ? 'success' : 'danger',
-        title: isApprove ? 'Setujui PO Supplier ' + po.id : 'Tolak PO Supplier ' + po.id,
-        message: isApprove
-          ? 'Otorisasi PO Supplier ' + po.supplierName + ' senilai ' + formatMoneyRBAC(po.total || po.totalHpp, true) + '? Pesanan pembelian akan diteruskan ke pemasok.'
-          : 'Tolak pengajuan PO Supplier ' + po.supplierName + '? Status pengadaan akan ditangguhkan.',
-        confirmText: isApprove ? 'Setujui PO' : 'Tolak PO',
-        confirmClass: isApprove ? 'btn-erp-success' : 'btn-erp-danger',
+        type: 'danger',
+        title: 'Hapus Catatan OPX',
+        message: 'Hapus catatan pengeluaran "' + target.description + '" (' + formatRupiah(target.amount) + ')?',
+        confirmText: 'Hapus',
+        confirmClass: 'btn-erp-danger',
         onConfirm: function () {
-          po.statusApproval = decision;
+          db.opxRecords = (db.opxRecords || []).filter(function (o) { return o.id !== opxId; });
           saveDatabase(db);
-          addAuditLog(
-            decision === 'Disetujui' ? 'APPROVE_PO_SUPPLIER' : 'REJECT_PO_SUPPLIER',
-            po.id,
-            'Mengubah status otorisasi PO Supplier ' + po.id + ' (' + po.supplierName + ') menjadi: ' + decision
-          );
-
-          self.renderProcurementKPIs();
-          if (self.poTable) self.poTable.render();
-          showToast('Status PO Supplier ' + po.id + ' berhasil diperbarui menjadi: ' + decision, isApprove ? 'success' : 'info');
+          addAuditLog('DELETE_OPX', opxId, 'Menghapus catatan OPX: ' + target.description);
+          self.renderKPIs();
+          if (self.opxTable) self.opxTable.render();
+          showToast('Catatan OPX berhasil dihapus.');
         }
       });
     },
 
-    bindCreatePoModal: function () {
+    deleteManualIncome: function (incId) {
+      var db = window.NPP_ERP_DATA;
+      var target = (db.manualIncomes || []).find(function (m) { return m.id === incId; });
+      if (!target) return;
       var self = this;
-      var modal = document.getElementById('createPoSupplierModal');
-      var openBtn = document.getElementById('btnOpenCreatePoModal');
-      var closeBtn = document.getElementById('closeCreatePoModal');
-      var cancelBtn = document.getElementById('cancelCreatePoBtn');
-      var supSelect = document.getElementById('poSupplierSelect');
-      var addRowBtn = document.getElementById('btnAddPoLineItem');
-      var form = document.getElementById('createPoSupplierForm');
-
-      if (!modal) return;
-      var closeModal = function () { modal.classList.remove('modal-open'); };
-
-      if (openBtn) {
-        openBtn.addEventListener('click', function () {
-          var roleCfg = RoleManager.getCurrentRoleConfig();
-          if (roleCfg.code !== 'Operasional' && roleCfg.code !== 'Super Admin' && roleCfg.code !== 'Purchasing' && roleCfg.code !== 'Administrator') {
-            showToast('Akses ditolak: Hanya peran Operasional atau Super Admin yang dapat menerbitkan PO Supplier.');
-            return;
-          }
-          self.openCreatePoModalWithPreselect(null);
-        });
-      }
-
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
-
-      if (supSelect) {
-        supSelect.addEventListener('change', function () {
-          self.syncSupplierEtaHint();
-        });
-      }
-
-      if (addRowBtn) {
-        addRowBtn.addEventListener('click', function () {
-          self.addPoLineItemRow(null);
-        });
-      }
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          self.submitCreatePoForm();
-        });
-      }
-    },
-
-    syncSupplierEtaHint: function () {
-      var db = window.NPP_ERP_DATA;
-      var supSelect = document.getElementById('poSupplierSelect');
-      var etaInput = document.getElementById('poEtaDateInput');
-      var hintEl = document.getElementById('poSupplierLeadTimeHint');
-      if (!supSelect) return;
-
-      var sup = db.suppliers.find(function (s) { return s.id === supSelect.value; });
-      if (sup) {
-        if (hintEl) {
-          hintEl.textContent = 'Asal: ' + sup.origin + ' • Lead Time: ' + sup.leadTimeDays + ' Hari • Rekening: ' + (sup.bankAccount || sup.paymentTerm);
-        }
-        if (etaInput) {
-          var d = new Date('2026-11-06T12:00:00');
-          d.setDate(d.getDate() + (Number(sup.leadTimeDays) || 14));
-          var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-          etaInput.value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-        }
-      }
-    },
-
-    openCreatePoModalWithPreselect: function (skuCode) {
-      var db = window.NPP_ERP_DATA;
-      var modal = document.getElementById('createPoSupplierModal');
-      var supSelect = document.getElementById('poSupplierSelect');
-      var refSelect = document.getElementById('poRefOrderSelect');
-      var container = document.getElementById('poLineItemsContainer');
-      var notesInput = document.getElementById('poNotesInput');
-
-      if (!modal) return;
-
-      if (supSelect) {
-        supSelect.innerHTML = db.suppliers.map(function (s) {
-          return '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + ' (Lead Time ' + s.leadTimeDays + ' Hari)</option>';
-        }).join('');
-      }
-
-      if (refSelect) {
-        var soOpts = ['<option value="Restock Safety Stock">Tanpa Ref SO (Restock Safety Stock Gudang)</option>'];
-        db.orders.forEach(function (o) {
-          soOpts.push('<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.id) + ' — ' + escapeHtml(o.customerName) + ' (' + escapeHtml(o.statusPemenuhan) + ')</option>');
-        });
-        refSelect.innerHTML = soOpts.join('');
-      }
-
-      var shortageItem = null;
-      if (skuCode) {
-        var shortages = this.computeShortageItems();
-        shortageItem = shortages.find(function (sh) { return sh.sku === skuCode; });
-      }
-
-      if (shortageItem && supSelect) {
-        supSelect.value = shortageItem.supplierId;
-      }
-      if (shortageItem && refSelect && shortageItem.refOrderId) {
-        refSelect.value = shortageItem.refOrderId;
-      }
-      if (notesInput) {
-        notesInput.value = shortageItem
-          ? 'Pemenuhan cepat antrean shortage ' + shortageItem.sku + ' (' + shortageItem.priority + ').'
-          : '';
-      }
-
-      this.syncSupplierEtaHint();
-
-      if (container) {
-        container.innerHTML = '';
-        this.poLineCounter = 0;
-        this.addPoLineItemRow(shortageItem);
-      }
-
-      modal.classList.add('modal-open');
-    },
-
-    addPoLineItemRow: function (presetItem) {
-      var self = this;
-      var db = window.NPP_ERP_DATA;
-      var container = document.getElementById('poLineItemsContainer');
-      if (!container) return;
-
-      this.poLineCounter += 1;
-      var defaultSku = presetItem
-        ? db.inventory.find(function (i) { return i.sku === presetItem.sku; })
-        : db.inventory[0];
-
-      var skuOpts = db.inventory.map(function (item) {
-        var selectedAttr = (defaultSku && item.sku === defaultSku.sku) ? ' selected' : '';
-        return (
-          '<option value="' + escapeHtml(item.sku) + '"' + selectedAttr + '>' +
-          escapeHtml(item.sku) + ' — ' + escapeHtml(item.name) + ' (Stok ATP: ' + item.tersedia + ' ' + escapeHtml(item.unit) + ')' +
-          '</option>'
-        );
-      }).join('');
-
-      var initQty = presetItem ? presetItem.recommendedQty : 12;
-      var initHpp = defaultSku ? defaultSku.hpp : 2500000;
-
-      var rowEl = document.createElement('div');
-      rowEl.className = 'erp-line-item-row';
-      rowEl.innerHTML =
-        '<div class="erp-line-item-col">' +
-        '<span class="erp-line-item-sublabel">Pilih SKU Produk Industri</span>' +
-        '<select class="erp-select po-row-sku" aria-label="Pilih SKU PO Supplier">' + skuOpts + '</select>' +
-        '</div>' +
-        '<div class="erp-line-item-col">' +
-        '<span class="erp-line-item-sublabel">Qty Beli</span>' +
-        '<input type="number" class="erp-input po-row-qty" min="1" value="' + initQty + '" required />' +
-        '</div>' +
-        '<div class="erp-line-item-col">' +
-        '<span class="erp-line-item-sublabel">Harga Beli / HPP (Rp)</span>' +
-        '<input type="number" class="erp-input po-row-hpp" min="0" step="1000" value="' + initHpp + '" required />' +
-        '</div>' +
-        '<div class="erp-line-item-col">' +
-        '<span class="erp-line-item-sublabel">Subtotal HPP</span>' +
-        '<div class="erp-line-item-subtotal po-row-subtotal">Rp 0</div>' +
-        '</div>' +
-        '<div class="erp-line-item-col">' +
-        '<span class="erp-line-item-sublabel">Hapus</span>' +
-        '<button type="button" class="btn-erp btn-erp-danger btn-erp-sm po-row-remove">Hapus</button>' +
-        '</div>';
-
-      container.appendChild(rowEl);
-
-      var skuSel = rowEl.querySelector('.po-row-sku');
-      var qtyInp = rowEl.querySelector('.po-row-qty');
-      var hppInp = rowEl.querySelector('.po-row-hpp');
-      var remBtn = rowEl.querySelector('.po-row-remove');
-
-      skuSel.addEventListener('change', function () {
-        var found = db.inventory.find(function (i) { return i.sku === skuSel.value; });
-        if (found) hppInp.value = found.hpp;
-        self.recalculatePoTotals();
-      });
-
-      qtyInp.addEventListener('input', function () { self.recalculatePoTotals(); });
-      hppInp.addEventListener('input', function () { self.recalculatePoTotals(); });
-
-      remBtn.addEventListener('click', function () {
-        var all = container.querySelectorAll('.erp-line-item-row');
-        if (all.length <= 1) {
-          showToast('Minimal harus terdapat 1 baris SKU dalam PO Supplier.');
-          return;
-        }
-        showConfirmAlert({
-          type: 'warning',
-          title: 'Hapus Baris SKU',
-          message: 'Apakah Anda yakin ingin menghapus baris SKU ini dari PO Supplier?',
-          confirmText: 'Hapus Baris',
-          confirmClass: 'btn-erp-danger',
-          onConfirm: function () {
-            rowEl.remove();
-            self.recalculatePoTotals();
-            showToast('Baris SKU telah dihapus.');
-          }
-        });
-      });
-
-      this.recalculatePoTotals();
-    },
-
-    recalculatePoTotals: function () {
-      var container = document.getElementById('poLineItemsContainer');
-      if (!container) return;
-
-      var dpp = 0;
-      var rows = container.querySelectorAll('.erp-line-item-row');
-      rows.forEach(function (row) {
-        var qty = Math.max(1, parseInt(row.querySelector('.po-row-qty').value, 10) || 0);
-        var hpp = Math.max(0, parseFloat(row.querySelector('.po-row-hpp').value) || 0);
-        var sub = qty * hpp;
-        dpp += sub;
-
-        var subEl = row.querySelector('.po-row-subtotal');
-        if (subEl) subEl.textContent = formatRupiah(sub);
-      });
-
-      var ppn = Math.round(dpp * 0.11);
-      var total = dpp + ppn;
-
-      var elDpp = document.getElementById('poCalcDpp');
-      var elPpn = document.getElementById('poCalcPpn');
-      var elGrand = document.getElementById('poCalcGrandTotal');
-
-      if (elDpp) elDpp.textContent = formatRupiah(dpp);
-      if (elPpn) elPpn.textContent = formatRupiah(ppn);
-      if (elGrand) elGrand.textContent = formatRupiah(total);
-    },
-
-    submitCreatePoForm: function () {
-      var db = window.NPP_ERP_DATA;
-      var supId = document.getElementById('poSupplierSelect').value;
-      var sup = db.suppliers.find(function (s) { return s.id === supId; }) || db.suppliers[0];
-      var refOrderId = document.getElementById('poRefOrderSelect').value || 'Restock Safety Stock';
-      var etaDate = document.getElementById('poEtaDateInput').value || '2026-11-20';
-      var approvalMode = document.getElementById('poInitialStatusSelect').value || 'Diajukan';
-      var notes = document.getElementById('poNotesInput').value.trim();
-
-      var container = document.getElementById('poLineItemsContainer');
-      var rows = container ? container.querySelectorAll('.erp-line-item-row') : [];
-      if (!rows || rows.length === 0) return;
-
-      var items = [];
-      var dpp = 0;
-
-      rows.forEach(function (row) {
-        var skuCode = row.querySelector('.po-row-sku').value;
-        var qty = Math.max(1, parseInt(row.querySelector('.po-row-qty').value, 10) || 1);
-        var hpp = Math.max(0, parseFloat(row.querySelector('.po-row-hpp').value) || 0);
-        var skuObj = db.inventory.find(function (i) { return i.sku === skuCode; });
-
-        if (skuObj) {
-          items.push({
-            sku: skuObj.sku,
-            name: skuObj.name,
-            qty: qty,
-            unit: skuObj.unit,
-            hpp: hpp
-          });
-          dpp += qty * hpp;
+      showConfirmAlert({
+        type: 'danger',
+        title: 'Hapus Pemasukan Manual',
+        message: 'Hapus pemasukan "' + target.description + '" (' + formatRupiah(target.amount) + ')?',
+        confirmText: 'Hapus',
+        confirmClass: 'btn-erp-danger',
+        onConfirm: function () {
+          db.manualIncomes = (db.manualIncomes || []).filter(function (m) { return m.id !== incId; });
+          saveDatabase(db);
+          addAuditLog('DELETE_INCOME_MANUAL', incId, 'Menghapus income manual: ' + target.description);
+          self.renderKPIs();
+          if (self.incomeTable) self.incomeTable.render();
+          showToast('Pemasukan manual berhasil dihapus.');
         }
       });
-
-      var ppn = Math.round(dpp * 0.11);
-      var total = dpp + ppn;
-
-      var pad4 = function (n) {
-        var s = String(n);
-        while (s.length < 4) s = '0' + s;
-        return s;
-      };
-      var newPoId = 'PO-202611-' + pad4(db.procurements.length + 2);
-
-      var newPo = {
-        id: newPoId,
-        supplierId: sup.id,
-        supplierName: sup.name,
-        refOrderId: refOrderId,
-        orderDate: '2026-11-06',
-        etaDate: etaDate,
-        statusApproval: approvalMode,
-        statusReceiving: 'Menunggu',
-        items: items,
-        totalHpp: dpp,
-        dpp: dpp,
-        ppn: ppn,
-        total: total,
-        notes: notes || ('Pengadaan resmi ke ' + sup.name + ' (' + refOrderId + ').')
-      };
-
-      db.procurements.unshift(newPo);
-      saveDatabase(db);
-      addAuditLog(
-        'CREATE_PO_SUPPLIER',
-        newPoId,
-        'Menerbitkan PO Supplier ' + newPoId + ' ke ' + sup.name + ' senilai ' + formatRupiah(total) + ' (' + approvalMode + ')'
-      );
-
-      this.renderProcurementKPIs();
-      if (this.shortageTable) this.shortageTable.render();
-      if (this.poTable) {
-        this.poTable.currentPage = 1;
-        this.poTable.render();
-      }
-
-      var modal = document.getElementById('createPoSupplierModal');
-      if (modal) modal.classList.remove('modal-open');
-
-      // Pindah otomatis ke Tab Daftar PO Supplier agar user langsung melihat PO yang baru dibuat
-      var poTabBtn = document.querySelector('[data-proc-tab="po-list"]');
-      if (poTabBtn) poTabBtn.click();
-
-      showToast('PO Supplier ' + newPoId + ' (' + sup.name + ') berhasil diterbitkan!');
-    },
-
-    bindPoDetailModal: function () {
-      var modal = document.getElementById('poSupplierDetailModal');
-      var closeBtn = document.getElementById('closePoDetailModal');
-      var closeFooterBtn = document.getElementById('closePoDetailFooterBtn');
-
-      var closeModal = function () {
-        if (modal) modal.classList.remove('modal-open');
-      };
-
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (closeFooterBtn) closeFooterBtn.addEventListener('click', closeModal);
-      if (modal) {
-        modal.addEventListener('click', function (e) {
-          if (e.target === modal) closeModal();
-        });
-      }
-    },
-
-    openPoDetailModal: function (poId) {
-      var modal = document.getElementById('poSupplierDetailModal');
-      if (!modal) {
-        window.location.href = 'procurement-detail.html?id=' + encodeURIComponent(poId);
-        return;
-      }
-      var body = document.getElementById('poSupplierDetailBody');
-      var title = document.getElementById('poSupplierDetailTitle');
-      var approveBtn = document.getElementById('modalApprovePoBtn');
-      var rejectBtn = document.getElementById('modalRejectPoBtn');
-      if (!modal || !body) return;
-
-      var db = window.NPP_ERP_DATA;
-      var po = db.procurements.find(function (p) { return p.id === poId; });
-      if (!po) return;
-
-      var roleCfg = RoleManager.getCurrentRoleConfig();
-      if (title) title.textContent = 'Detail PO Supplier — ' + po.id;
-
-      var rowsHtml = (po.items || []).map(function (it, idx) {
-        var sub = (Number(it.qty) || 0) * (Number(it.hpp) || 0);
-        return (
-          '<tr>' +
-          '<td>' + (idx + 1) + '</td>' +
-          '<td><span class="cell-code">' + escapeHtml(it.sku) + '</span></td>' +
-          '<td><strong>' + escapeHtml(it.name) + '</strong></td>' +
-          '<td><strong>' + it.qty + '</strong> ' + escapeHtml(it.unit) + '</td>' +
-          '<td class="col-financial">' + formatMoneyRBAC(it.hpp, true) + '</td>' +
-          '<td class="col-financial"><strong>' + formatMoneyRBAC(sub, true) + '</strong></td>' +
-          '</tr>'
-        );
-      }).join('');
-
-      body.innerHTML =
-        '<div class="erp-form-grid modal-grid-spaced">' +
-        '<div class="erp-kpi-card">' +
-        '<span class="erp-kpi-label">Prinsipal / Vendor Pabrikan</span>' +
-        '<div class="modal-card-title-strong">' + escapeHtml(po.supplierName) + '</div>' +
-        '<span class="cell-subtext">ID Supplier: ' + escapeHtml(po.supplierId) + ' • Ref SO: ' + escapeHtml(po.refOrderId || '-') + '</span>' +
-        '</div>' +
-        '<div class="erp-kpi-card">' +
-        '<span class="erp-kpi-label">Jadwal Pengadaan & Status Dokumen</span>' +
-        '<div class="modal-card-title-strong">Estimasi Tiba: ' + escapeHtml(po.etaDate) + '</div>' +
-        '<span class="cell-subtext">Tanggal Terbit PO: ' + escapeHtml(po.orderDate) + '</span>' +
-        '<div class="erp-Filter-group">' + renderStatusBadge(po.statusApproval) + renderStatusBadge(po.statusReceiving) + '</div>' +
-        '</div>' +
-        '</div>' +
-        '<div class="erp-table-wrap modal-table-spaced">' +
-        '<table class="erp-table">' +
-        '<thead><tr><th>No</th><th>Kode SKU</th><th>Spesifikasi Unit Industri</th><th>Qty Pembelian</th><th class="col-financial">HPP Satuan</th><th class="col-financial">Subtotal HPP</th></tr></thead>' +
-        '<tbody>' + rowsHtml + '</tbody>' +
-        '</table>' +
-        '</div>' +
-        '<div class="erp-form-grid">' +
-        '<div class="erp-kpi-card">' +
-        '<span class="erp-kpi-label">Catatan Pengadaan & Alokasi Gudang</span>' +
-        '<p class="modal-notes-text">' + escapeHtml(po.notes || '-') + '</p>' +
-        '</div>' +
-        '<div class="erp-kpi-card col-financial">' +
-        '<span class="erp-kpi-label">Ringkasan Nilai Pembelian Prinsipal (PPN 11%)</span>' +
-        '<div class="modal-summary-row"><span>DPP Pembelian:</span><strong>' + formatMoneyRBAC(po.dpp || po.totalHpp, true) + '</strong></div>' +
-        '<div class="modal-summary-row"><span>PPN 11%:</span><strong>' + formatMoneyRBAC(po.ppn || 0, true) + '</strong></div>' +
-        '<div class="modal-summary-total"><span>Total PO Supplier:</span><strong>' + formatMoneyRBAC(po.total || po.totalHpp, true) + '</strong></div>' +
-        '</div>' +
-        '</div>';
-
-      var self = this;
-      var canDecide = roleCfg.canApprove && (po.statusApproval === 'Diajukan' || po.statusApproval === 'Draft');
-
-      if (approveBtn) {
-        approveBtn.classList.toggle('erp-hidden', !canDecide);
-        approveBtn.onclick = function () {
-          self.handlePoApproval(po.id, 'Disetujui');
-          modal.classList.remove('modal-open');
-        };
-      }
-      if (rejectBtn) {
-        rejectBtn.classList.toggle('erp-hidden', !canDecide);
-        rejectBtn.onclick = function () {
-          self.handlePoApproval(po.id, 'Ditolak');
-          modal.classList.remove('modal-open');
-        };
-      }
-
-      modal.classList.add('modal-open');
     }
   };
+  var ProcurementController = OpxIncomeController;
 
   /* ==========================================================================
      13. DELIVERY CONTROLLER (KHUSUS HALAMAN internal/delivery.html — TUGAS 4.1)
@@ -5997,7 +6336,7 @@
       var arcCount = db.archives.length + 1;
       db.archives.unshift({
         id: 'ARC-' + d.getFullYear() + '-' + (arcCount < 10 ? '00' + arcCount : (arcCount < 100 ? '0' + arcCount : '' + arcCount)),
-        docType: 'Invoice & Faktur Pajak',
+        docType: 'Invoice Resmi',
         docNumber: newInvId,
         refId: order.id,
         partner: order.customerName,
@@ -6185,7 +6524,7 @@
         '      </div>' +
         '    </div>' +
         '    <div class="erp-doc-title-block">' +
-        '      <div class="erp-doc-title">FAKTUR PENJUALAN</div>' +
+        '      <div class="erp-doc-title">INVOICE PENJUALAN</div>' +
         '      <div class="erp-doc-number">' + escapeHtml(inv.id) + '</div>' +
         '      <div class="cell-subtext">Tanggal Terbit: ' + escapeHtml(inv.invoiceDate) + '</div>' +
         '    </div>' +
@@ -6566,6 +6905,7 @@ var OrderCreatePageController = {
           var ppn = Math.round(dpp * 0.11);
           var grand = dpp + ppn;
           var newId = 'SO-' + new Date().getFullYear() + String(new Date().getMonth() + 1).padStart(2, '0') + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+          var isInstantLunas = String(topVal || '').toLowerCase() === 'lunas';
 
           var newOrder = {
             id: newId,
@@ -6577,11 +6917,12 @@ var OrderCreatePageController = {
             deliveryTarget: delivDate,
             paymentTerm: topVal,
             salesPic: 'Nadia Pramesti (Sales B2B)',
+            statusOrder: 'Dikonfirmasi',
             statusApproval: 'Menunggu Persetujuan',
             statusPemenuhan: hasShortage ? 'Menunggu Pengadaan' : 'Stok Direservasi',
             statusPengiriman: 'Belum Dikirim',
-            statusPenagihan: 'Belum Ditagih',
-            statusPembayaran: 'Belum Dibayar',
+            statusPenagihan: isInstantLunas ? 'Lunas' : 'Belum Ditagih',
+            statusPembayaran: isInstantLunas ? 'Lunas' : 'Belum Dibayar',
             notes: notesVal,
             poFileName: currentFile ? currentFile.name : null,
             poFileSize: currentFile ? currentFile.size : null,
@@ -6593,9 +6934,31 @@ var OrderCreatePageController = {
           };
 
           db.orders.unshift(newOrder);
-          addAuditLog('SO-CREATE', newId, 'Menerbitkan pesanan pelanggan baru: ' + newId + ' (' + newOrder.customerName + ') senilai ' + formatRupiah(grand));
+
+          if (isInstantLunas) {
+            var invLunasId = 'INV-' + new Date().getFullYear() + String(new Date().getMonth() + 1).padStart(2, '0') + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+            db.invoices = db.invoices || [];
+            db.invoices.unshift({
+              id: invLunasId,
+              orderId: newId,
+              clientPoNumber: clientPo,
+              customerName: newOrder.customerName,
+              invoiceDate: poDate || new Date().toISOString().split('T')[0],
+              dueDate: poDate || new Date().toISOString().split('T')[0],
+              billingType: 'Pelunasan Langsung (Lunas TOP)',
+              dpp: dpp,
+              ppn: ppn,
+              total: grand,
+              paidAmount: grand,
+              status: 'Lunas',
+              bankRef: 'BCA 521-098-7741',
+              items: items
+            });
+          }
+
+          addAuditLog('SO-CREATE', newId, 'Menerbitkan pesanan pelanggan baru: ' + newId + ' (' + newOrder.customerName + ') senilai ' + formatRupiah(grand) + (isInstantLunas ? ' • TOP: Lunas' : ''));
           saveDatabase(db);
-          showToast('Pesanan ' + newId + ' berhasil diterbitkan!');
+          showToast('Pesanan ' + newId + ' berhasil diterbitkan!' + (isInstantLunas ? ' Status pembayaran otomatis diset Lunas.' : ''));
           setTimeout(function () {
             window.location.href = 'orders.html';
           }, 200);
@@ -6819,9 +7182,32 @@ var OrderCreatePageController = {
     init: function () {
       var form = document.getElementById('formCreateProductPage');
       if (!form) return;
+      ensureDataSchema(window.NPP_ERP_DATA);
       var db = window.NPP_ERP_DATA;
 
+      var catSel = document.getElementById('inpProdCategory');
+      var subCatSel = document.getElementById('inpProdSubCategory');
       var rackSel = document.getElementById('inpProdRack');
+
+      var populateSubCats = function (catName) {
+        if (!subCatSel) return;
+        var found = (db.categories || []).find(function (c) { return c.name === catName; });
+        var subs = (found && found.subCategories && found.subCategories.length) ? found.subCategories : ['Standar Industri'];
+        subCatSel.innerHTML = subs.map(function (s) {
+          return '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>';
+        }).join('');
+      };
+
+      if (catSel) {
+        catSel.innerHTML = (db.categories || []).map(function (c) {
+          return '<option value="' + escapeHtml(c.name) + '">' + escapeHtml(c.name) + '</option>';
+        }).join('');
+        populateSubCats(catSel.value);
+        catSel.addEventListener('change', function () {
+          populateSubCats(catSel.value);
+        });
+      }
+
       if (rackSel) {
         var rackList = db.racks || db.warehouseRacks || [];
         rackSel.innerHTML = rackList.map(function (r) {
@@ -6833,39 +7219,39 @@ var OrderCreatePageController = {
         e.preventDefault();
         var sku = document.getElementById('inpProdSku').value.trim().toUpperCase();
         var name = document.getElementById('inpProdName').value.trim();
-        var cat = document.getElementById('inpProdCategory').value;
+        var cat = catSel ? catSel.value : 'Battery';
+        var subCat = subCatSel ? subCatSel.value : '-';
         var unit = document.getElementById('inpProdUnit').value;
         var rack = document.getElementById('inpProdRack').value;
+        var warrantyMonths = parseInt((document.getElementById('inpProdWarrantyMonths') || {}).value, 10) || 12;
+        var volt = parseFloat((document.getElementById('inpProdVolt') || {}).value) || 0;
+        var ah = parseFloat((document.getElementById('inpProdAh') || {}).value) || 0;
+        var kva = parseFloat((document.getElementById('inpProdKva') || {}).value) || 0;
+        var dimP = parseInt((document.getElementById('inpProdDimP') || {}).value, 10) || 0;
+        var dimL = parseInt((document.getElementById('inpProdDimL') || {}).value, 10) || 0;
+        var dimT = parseInt((document.getElementById('inpProdDimT') || {}).value, 10) || 0;
         var minStock = parseInt(document.getElementById('inpProdMinStock').value, 10) || 0;
         var initStock = parseInt(document.getElementById('inpProdInitialStock').value, 10) || 0;
         var price = parseInt(document.getElementById('inpProdPriceB2B').value, 10) || 0;
         var cost = parseInt(document.getElementById('inpProdCost').value, 10) || 0;
         var isWeb = document.getElementById('inpProdWebSync').value === 'true';
 
-        var newProd = {
-          sku: sku,
-          name: name,
-          category: cat,
-          brand: document.getElementById('inpProdBrand').value,
-          unit: unit,
-          price: price,
-          hpp: cost,
-          cost: cost,
-          minStock: minStock,
-          rack: rack,
-          publishedWeb: isWeb,
-          webPublished: isWeb
-        };
-
-        db.products = db.products || [];
-        db.products.unshift(newProd);
-
         db.inventory = db.inventory || [];
         db.inventory.unshift({
           sku: sku,
           name: name,
           category: cat,
+          subCategory: subCat,
+          brand: document.getElementById('inpProdBrand').value,
           unit: unit,
+          voltageVolt: volt,
+          capacityAh: ah,
+          powerKva: kva,
+          dimLength: dimP,
+          dimWidth: dimL,
+          dimHeight: dimT,
+          warrantyMonths: warrantyMonths,
+          yearBatchCode: new Date().getFullYear() + '-B01',
           sellPrice: price,
           price: price,
           hpp: cost,
@@ -6886,7 +7272,8 @@ var OrderCreatePageController = {
           reserved: 0
         });
 
-        addAuditLog('MASTER-PRODUCT', sku, 'Menambah master SKU produk: ' + sku + ' — ' + name);
+        ensureDataSchema(db);
+        addAuditLog('MASTER-PRODUCT', sku, 'Menambah master SKU produk: ' + sku + ' (' + cat + ' / ' + subCat + ', ' + volt + 'V ' + ah + 'Ah ' + kva + 'KVA)');
         saveDatabase(db);
         showToast('SKU Produk ' + sku + ' berhasil ditambahkan!');
         setTimeout(function () {
@@ -7419,7 +7806,7 @@ var OrderCreatePageController = {
           var ord = (db.orders || []).find(function (o) { return o.id === ordId; });
           if (!tbody) return;
           if (!ord) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:16px;">Silakan pilih SO terlebih dahulu.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:16px;">Silakan pilih SO terlebih dahulu.</td></tr>';
             if (destArea) destArea.value = '';
             return;
           }
@@ -7427,16 +7814,20 @@ var OrderCreatePageController = {
           var cust = (db.customers || []).find(function (c) { return c.id === ord.customerId; }) || {};
           if (destArea) destArea.value = cust.address || 'Kawasan Industri, Gudang Penerima';
 
+          var curYear = String(new Date().getFullYear());
           tbody.innerHTML = (ord.items || []).map(function (it, idx) {
             var inv = (db.inventory || []).find(function (i) { return i.sku === it.sku; }) || {};
             var res = inv.reservasi !== undefined ? inv.reservasi : (inv.reserved || 0);
+            var defSeal = 'SGL-' + it.sku.replace(/[^A-Z0-9]/g, '').slice(-4) + '-' + curYear.slice(-2) + String(idx + 1).padStart(2, '0');
             return (
               '<tr>' +
               '<td data-label="Pilih Kirim" style="text-align:center;"><input type="checkbox" class="deliv-item-check" checked /></td>' +
               '<td class="cell-row-full cell-row-top" data-label="Deskripsi SKU Barang"><strong class="deliv-sku">' + escapeHtml(it.sku) + '</strong><br><span class="cell-subtext">' + escapeHtml(it.name) + '</span></td>' +
               '<td data-label="Qty Dipesan" style="text-align:center;">' + it.qty + '</td>' +
               '<td data-label="Stok Reservasi" style="text-align:center; font-weight:600; color:var(--erp-navy);">' + res + '</td>' +
-              '<td class="cell-row-full cell-row-bottom" data-label="Qty Dikirim Sekarang"><input type="number" class="erp-input deliv-qty-send" min="1" max="' + it.qty + '" value="' + Math.min(it.qty, Math.max(1, res)) + '" style="text-align:center;" required /></td>' +
+              '<td class="cell-row-bottom" data-label="Qty Kirim"><input type="number" class="erp-input deliv-qty-send" min="1" max="' + it.qty + '" value="' + Math.min(it.qty, Math.max(1, res)) + '" style="text-align:center;" required /></td>' +
+              '<td data-label="Kode Tahun"><input type="text" class="erp-input deliv-year-code" value="' + escapeHtml(curYear) + '" placeholder="2026" required /></td>' +
+              '<td data-label="Nomor Segel"><input type="text" class="erp-input deliv-seal-number" value="' + escapeHtml(defSeal) + '" placeholder="SGL-XXXX" required /></td>' +
               '<td data-label="Satuan" style="text-align:center;">' + escapeHtml(it.unit || 'Unit') + '</td>' +
               '</tr>'
             );
@@ -7473,6 +7864,8 @@ var OrderCreatePageController = {
             if (check && check.checked) {
               var sku = tr.querySelector('.deliv-sku').textContent.trim();
               var qty = parseInt(tr.querySelector('.deliv-qty-send').value, 10) || 0;
+              var yearCode = (tr.querySelector('.deliv-year-code').value || '').trim() || String(new Date().getFullYear());
+              var sealNumber = (tr.querySelector('.deliv-seal-number').value || '').trim() || ('SGL-' + sku.slice(-4));
               var prod = (db.products || []).find(function (p) { return p.sku === sku; }) || {};
 
               var inv = (db.inventory || []).find(function (i) { return i.sku === sku; });
@@ -7505,7 +7898,10 @@ var OrderCreatePageController = {
                 sku: sku,
                 name: prod.name || sku,
                 qty: qty,
-                unit: prod.unit || 'Unit'
+                unit: prod.unit || 'Unit',
+                yearCode: yearCode,
+                sealNumber: sealNumber,
+                warrantyMonths: prod.warrantyMonths || 12
               });
             }
           });
@@ -7536,10 +7932,45 @@ var OrderCreatePageController = {
           db.deliveries = db.deliveries || [];
           db.deliveries.unshift(newDelivery);
 
+          // Otomatis terbitkan Surat Garansi & catat Segel History (mulai dari Tanggal Surat Jalan)
+          db.warranties = db.warranties || [];
+          sentItems.forEach(function (item, idx) {
+            var wId = 'GAR-' + delivDate.replace(/-/g, '').slice(0, 6) + '-' + String(Math.floor(Math.random() * 9000) + 1000) + (sentItems.length > 1 ? '-' + (idx + 1) : '');
+            var durMonths = Number(item.warrantyMonths) || 12;
+            var endDate = addMonthsToDateStr(delivDate, durMonths);
+            db.warranties.unshift({
+              id: wId,
+              refDeliveryId: sjId,
+              orderId: ord.id,
+              customerId: ord.customerId || '',
+              customerName: ord.customerName,
+              sku: item.sku,
+              productName: item.name,
+              qty: item.qty,
+              unit: item.unit,
+              yearCode: item.yearCode,
+              sealNumber: item.sealNumber,
+              startDate: delivDate,
+              endDate: endDate,
+              durationMonths: durMonths,
+              status: 'Aktif',
+              sealHistory: [
+                {
+                  date: delivDate,
+                  event: 'Penerbitan Surat Jalan ' + sjId,
+                  customerName: ord.customerName,
+                  yearCode: item.yearCode,
+                  sealNumber: item.sealNumber,
+                  note: 'Garansi ' + durMonths + ' bulan aktif otomatis terhitung dari tanggal Surat Jalan.'
+                }
+              ]
+            });
+          });
+
           ord.statusPengiriman = 'Terkirim Sebagian';
-          addAuditLog('DELIVERY-CREATE', sjId, 'Menerbitkan Surat Jalan ' + sjId + ' untuk ' + ord.customerName + ' armada ' + plate);
+          addAuditLog('DELIVERY-CREATE', sjId, 'Menerbitkan Surat Jalan ' + sjId + ' + Surat Garansi otomatis untuk ' + ord.customerName + ' (armada ' + plate + ')');
           saveDatabase(db);
-          showToast('Surat Jalan ' + sjId + ' berhasil diterbitkan & stok fisik terpotong!');
+          showToast('Surat Jalan ' + sjId + ' & Surat Garansi otomatis berhasil diterbitkan!');
           setTimeout(function () {
             window.location.href = 'delivery.html';
           }, 200);
@@ -7642,7 +8073,7 @@ var OrderCreatePageController = {
           '<td><strong>' + escapeHtml(it.sku) + '</strong></td>' +
           '<td>' + escapeHtml(it.name) + '</td>' +
           '<td style="text-align:center; font-weight:700;">' + it.qty + ' ' + escapeHtml(it.unit || 'Unit') + '</td>' +
-          '<td>Kondisi Baru, Segel Utuh & Bebas Cacat</td>' +
+          '<td>Thn: <strong>' + escapeHtml(it.yearCode || '-') + '</strong> • Segel: <span class="cell-code">' + escapeHtml(it.sealNumber || '-') + '</span></td>' +
           '</tr>'
         );
       }).join('');
@@ -7807,9 +8238,9 @@ var OrderCreatePageController = {
           db.invoices.unshift(newInv);
 
           ord.statusPenagihan = (ratio === 1) ? 'Invoice Terbit' : 'Ditagih Sebagian';
-          addAuditLog('INVOICE-CREATE', invId, 'Menerbitkan faktur komersial ' + invId + ' (' + bType + ') untuk ' + ord.customerName + ' senilai ' + formatRupiah(total));
+          addAuditLog('INVOICE-CREATE', invId, 'Menerbitkan invoice komersial ' + invId + ' (' + bType + ') untuk ' + ord.customerName + ' senilai ' + formatRupiah(total));
           saveDatabase(db);
-          showToast('Faktur Penjualan ' + invId + ' berhasil diterbitkan!');
+          showToast('Invoice Penjualan ' + invId + ' berhasil diterbitkan!');
           setTimeout(function () {
             window.location.href = 'billing.html';
           }, 200);
@@ -7835,7 +8266,7 @@ var OrderCreatePageController = {
       var form = document.getElementById('formRecordPaymentPage');
 
       if (!inv) {
-        showToast('Faktur tagihan tidak ditemukan.');
+        showToast('Dokumen invoice tagihan tidak ditemukan.');
         return;
       }
 
@@ -7898,7 +8329,7 @@ var OrderCreatePageController = {
 
       var inv = (db.invoices || []).find(function (i) { return i.id === invId; });
       if (!inv) {
-        container.innerHTML = '<p>Dokumen Faktur Penjualan tidak ditemukan.</p><a href="billing.html" class="btn-erp btn-erp-primary">Kembali</a>';
+        container.innerHTML = '<p>Dokumen Invoice Penjualan tidak ditemukan.</p><a href="billing.html" class="btn-erp btn-erp-primary">Kembali</a>';
         return;
       }
 
@@ -7931,7 +8362,7 @@ var OrderCreatePageController = {
         '      </div>' +
         '    </div>' +
         '    <div class="erp-doc-title-block">' +
-        '      <div class="erp-doc-title">FAKTUR PENJUALAN</div>' +
+        '      <div class="erp-doc-title">INVOICE PENJUALAN</div>' +
         '      <div class="erp-doc-number">' + escapeHtml(inv.id) + '</div>' +
         '      <div class="cell-subtext">Tanggal Terbit: ' + escapeHtml(inv.invoiceDate) + '</div>' +
         '    </div>' +
@@ -7992,280 +8423,736 @@ var OrderCreatePageController = {
   };
 
   /* ==========================================================================
-     14B. KONTROLER MODUL ARSIP DOKUMEN DIGITAL & AUDIT TRAIL (HLD BAGIAN 9)
+     14B. LAPORAN PELANGGAN & OMSET CONTROLLER (MENGGANTIKAN ARSIP & AUDIT — internal/archive.html)
      ========================================================================== */
-  var ArchiveController = {
+  var CustomerRevenueController = {
+    table: null,
+
     init: function () {
-      if (!document.getElementById('erpArchivePage')) return;
+      if (!document.getElementById('erpRevenueReportPage')) return;
       ensureDataSchema(window.NPP_ERP_DATA);
-      this.bindTabSwitching();
-      this.updateCounts();
-      this.initArchiveTable();
-      this.initAuditTable();
-      this.bindPreviewModal();
+      var self = this;
+
+      this.populateCustomerFilter();
+      this.initRevenueTable();
+      this.bindFilterActions();
+      this.updateRevenueKPIs();
+
+      RoleManager.onChange(function () {
+        self.updateRevenueKPIs();
+        if (self.table) self.table.render();
+      });
     },
 
-    updateCounts: function () {
+    populateCustomerFilter: function () {
+      var sel = document.getElementById('revCustomerFilter');
+      if (!sel) return;
       var db = window.NPP_ERP_DATA;
-      var archives = db.archives || [];
-      var auditLogs = db.auditLogs || [];
+      var names = {};
+      (db.customers || []).forEach(function (c) { if (c.name) names[c.name] = true; });
+      (db.orders || []).forEach(function (o) { if (o.customerName) names[o.customerName] = true; });
+      sel.innerHTML = '<option value="ALL">Semua Pelanggan B2B</option>' +
+        Object.keys(names).sort().map(function (n) {
+          return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>';
+        }).join('');
+    },
 
-      var elA = document.getElementById('countTabArchives');
-      var elL = document.getElementById('countTabAuditLogs');
-      if (elA) elA.textContent = archives.length;
-      if (elL) elL.textContent = auditLogs.length;
+    getFilteredOrders: function () {
+      var db = window.NPP_ERP_DATA;
+      var searchVal = ((document.getElementById('revSearchInput') || {}).value || '').trim().toLowerCase();
+      var startDate = (document.getElementById('revStartDate') || {}).value || '';
+      var endDate = (document.getElementById('revEndDate') || {}).value || '';
+      var custFilter = (document.getElementById('revCustomerFilter') || {}).value || 'ALL';
 
-      var kpiTotal = document.getElementById('kpiTotalArchives');
-      var kpiPo = document.getElementById('kpiPoArchives');
-      var kpiBast = document.getElementById('kpiBastArchives');
-      var kpiLogs = document.getElementById('kpiTotalAuditLogs');
+      return (db.orders || []).filter(function (o) {
+        var oDate = o.orderDate || o.poDate || '';
+        if (startDate && oDate && oDate < startDate) return false;
+        if (endDate && oDate && oDate > endDate) return false;
+        if (custFilter && custFilter !== 'ALL' && o.customerName !== custFilter) return false;
+        if (searchVal) {
+          var hay = [o.id, o.clientPoNumber, o.customerName, o.statusOrder, o.paymentTerm].join(' ').toLowerCase();
+          if (hay.indexOf(searchVal) === -1) return false;
+        }
+        return true;
+      });
+    },
 
-      if (kpiTotal) kpiTotal.textContent = archives.length + ' Dokumen';
-      if (kpiPo) {
-        var poCount = archives.filter(function (a) {
-          return (a.docType || '').indexOf('PO') !== -1;
-        }).length;
-        kpiPo.textContent = poCount + ' Berkas';
+    updateRevenueKPIs: function () {
+      var roleCfg = RoleManager.getCurrentRoleConfig();
+      var filtered = this.getFilteredOrders();
+      var totalOmset = filtered.reduce(function (s, o) { return s + (Number(o.total) || 0); }, 0);
+      var totalDpp = filtered.reduce(function (s, o) { return s + (Number(o.dpp) || 0); }, 0);
+      var uniqueCusts = {};
+      filtered.forEach(function (o) { if (o.customerName) uniqueCusts[o.customerName] = true; });
+
+      var elOmset = document.getElementById('kpiRevTotalOmset');
+      var elDpp = document.getElementById('kpiRevTotalDpp');
+      var elCount = document.getElementById('kpiRevTotalOrders');
+      var elCust = document.getElementById('kpiRevActiveCustomers');
+
+      if (elOmset) elOmset.textContent = roleCfg.canViewPrice ? formatRupiah(totalOmset) : 'Terproteksi';
+      if (elDpp) elDpp.textContent = roleCfg.canViewPrice ? formatRupiah(totalDpp) : 'Terproteksi';
+      if (elCount) elCount.textContent = filtered.length + ' Transaksi';
+      if (elCust) elCust.textContent = Object.keys(uniqueCusts).length + ' PT';
+    },
+
+    initRevenueTable: function () {
+      var self = this;
+      this.table = new TableEngine({
+        tbodyId: 'revenueTableBody',
+        paginationId: 'revenuePagination',
+        searchInputId: 'revSearchInput',
+        pageSizeSelectId: 'revPageSize',
+        defaultPageSize: 10,
+        colSpan: 9,
+        getData: function () {
+          return self.getFilteredOrders();
+        },
+        renderRow: function (o) {
+          var oDate = o.orderDate || o.poDate || '-';
+          var payStat = derivePaymentStatus(o);
+          return (
+            '<tr>' +
+            '<td>' + escapeHtml(oDate) + '</td>' +
+            '<td><span class="cell-code">' + escapeHtml(o.id) + '</span></td>' +
+            '<td><span class="cell-code">' + escapeHtml(o.clientPoNumber || '-') + '</span></td>' +
+            '<td><span class="cell-client">' + escapeHtml(o.customerName || '-') + '</span></td>' +
+            '<td>' + renderStatusBadge(o.statusOrder || o.statusApproval) + '</td>' +
+            '<td>' + renderStatusBadge(payStat) + '</td>' +
+            '<td class="col-financial"><span class="cell-money">' + formatMoneyRBAC(o.dpp, false) + '</span></td>' +
+            '<td class="col-financial"><span class="cell-money">' + formatMoneyRBAC(o.total, false) + '</span></td>' +
+            '<td class="no-print"><div class="erp-action-btns"><a href="orders-detail.html?id=' + encodeURIComponent(o.id) + '" class="btn-erp btn-erp-secondary btn-erp-sm">Detail SO</a></div></td>' +
+            '</tr>'
+          );
+        }
+      });
+      this.table.render();
+    },
+
+    bindFilterActions: function () {
+      var self = this;
+      var triggerRefresh = function () {
+        self.updateRevenueKPIs();
+        if (self.table) {
+          self.table.currentPage = 1;
+          self.table.render();
+        }
+      };
+
+      var startInp = document.getElementById('revStartDate');
+      var endInp = document.getElementById('revEndDate');
+      var custSel = document.getElementById('revCustomerFilter');
+      var searchInp = document.getElementById('revSearchInput');
+      var resetBtn = document.getElementById('btnResetRevFilters');
+      var exportBtn = document.getElementById('btnExportRevenueCsv');
+      var printBtn = document.getElementById('btnPrintRevenueReport');
+
+      if (startInp) startInp.addEventListener('change', triggerRefresh);
+      if (endInp) endInp.addEventListener('change', triggerRefresh);
+      if (custSel) custSel.addEventListener('change', triggerRefresh);
+      if (searchInp) searchInp.addEventListener('input', function () { self.updateRevenueKPIs(); });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (startInp) startInp.value = '';
+          if (endInp) endInp.value = '';
+          if (custSel) custSel.value = 'ALL';
+          if (searchInp) searchInp.value = '';
+          triggerRefresh();
+          showToast('Filter laporan direset ke seluruh data.');
+        });
       }
-      if (kpiBast) {
-        var bastCount = archives.filter(function (a) {
-          return (a.docType || '').indexOf('Surat Jalan') !== -1 || (a.docType || '').indexOf('BAST') !== -1;
-        }).length;
-        kpiBast.textContent = bastCount + ' Berkas';
+
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          self.exportCsv();
+        });
       }
-      if (kpiLogs) kpiLogs.textContent = auditLogs.length + ' Catatan';
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    },
+
+    exportCsv: function () {
+      var rows = this.getFilteredOrders();
+      if (!rows.length) {
+        showToast('Tidak ada data transaksi pada filter saat ini untuk diekspor.');
+        return;
+      }
+      var headers = ['Tanggal PO', 'No. SO', 'No. PO Klien', 'Nama Pelanggan', 'TOP', 'Status Order', 'Status Pembayaran', 'DPP', 'PPN 11%', 'Total Omset'];
+      var csvLines = [headers.join(',')];
+      rows.forEach(function (o) {
+        var esc = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+        csvLines.push([
+          esc(o.orderDate || o.poDate || '-'),
+          esc(o.id),
+          esc(o.clientPoNumber || '-'),
+          esc(o.customerName || '-'),
+          esc(o.paymentTerm || '-'),
+          esc(o.statusOrder || o.statusApproval || '-'),
+          esc(derivePaymentStatus(o)),
+          o.dpp || 0,
+          o.ppn || 0,
+          o.total || 0
+        ].join(','));
+      });
+      var blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Laporan-Pelanggan-Omset-NPP-' + new Date().toISOString().split('T')[0] + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+      addAuditLog('EXPORT_REVENUE_CSV', 'LAPORAN-OMSET', 'Mengekspor CSV Laporan Pelanggan & Omset (' + rows.length + ' baris)');
+      showToast('Laporan CSV (' + rows.length + ' baris) berhasil diunduh!');
+    }
+  };
+  var ArchiveController = CustomerRevenueController;
+
+  /* ==========================================================================
+     14C. MODUL GARANSI, SEGEL HISTORY & KLAIM GARANSI (internal/warranty.html)
+     ========================================================================== */
+  var WarrantyController = {
+    certTable: null,
+    claimsTable: null,
+    uploadedBoxPhotoDataUrl: '',
+    uploadedBoxPhotoName: '',
+
+    init: function () {
+      if (!document.getElementById('erpWarrantyPage')) return;
+      ensureDataSchema(window.NPP_ERP_DATA);
+      var self = this;
+
+      this.renderKPIs();
+      this.bindTabSwitching();
+      this.initCertificatesTable();
+      this.initClaimsTable();
+      this.bindModals();
+
+      RoleManager.onChange(function () {
+        self.renderKPIs();
+        if (self.certTable) self.certTable.render();
+        if (self.claimsTable) self.claimsTable.render();
+      });
+    },
+
+    renderKPIs: function () {
+      var db = window.NPP_ERP_DATA;
+      var wList = db.warranties || [];
+      var cList = db.warrantyClaims || [];
+      var activeCount = wList.filter(function (w) { return computeWarrantyStatus(w) === 'Aktif'; }).length;
+      var approvedCount = cList.filter(function (c) { return (c.status || '').indexOf('Disetujui') !== -1; }).length;
+
+      var elT = document.getElementById('kpiWarrantyTotal');
+      var elA = document.getElementById('kpiWarrantyActive');
+      var elC = document.getElementById('kpiWarrantyClaims');
+      var elAp = document.getElementById('kpiWarrantyApproved');
+      var tabW = document.getElementById('countTabWarranties');
+      var tabC = document.getElementById('countTabClaims');
+
+      if (elT) elT.textContent = wList.length + ' Dokumen';
+      if (elA) elA.textContent = activeCount + ' Aktif';
+      if (elC) elC.textContent = cList.length + ' Klaim';
+      if (elAp) elAp.textContent = approvedCount + ' Unit';
+      if (tabW) tabW.textContent = wList.length;
+      if (tabC) tabC.textContent = cList.length;
     },
 
     bindTabSwitching: function () {
-      var self = this;
-      var tabBtns = document.querySelectorAll('[data-archive-tab]');
-      var tabPanes = document.querySelectorAll('[data-archive-pane]');
-
+      var tabBtns = document.querySelectorAll('[data-warranty-tab]');
+      var tabPanes = document.querySelectorAll('[data-warranty-pane]');
       tabBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var target = btn.getAttribute('data-archive-tab');
+          var target = btn.getAttribute('data-warranty-tab');
           tabBtns.forEach(function (b) {
-            b.classList.toggle('erp-tab-btn-active', b.getAttribute('data-archive-tab') === target);
+            b.classList.toggle('erp-tab-btn-active', b.getAttribute('data-warranty-tab') === target);
           });
-          tabPanes.forEach(function (pane) {
-            pane.classList.toggle('tab-pane-active', pane.getAttribute('data-archive-pane') === target);
+          tabPanes.forEach(function (p) {
+            p.classList.toggle('tab-pane-active', p.getAttribute('data-warranty-pane') === target);
           });
         });
       });
     },
 
-    initArchiveTable: function () {
-      this.archiveTable = new TableEngine({
-        tbodyId: 'archiveTableBody',
-        paginationId: 'archivePagination',
-        searchInputId: 'archiveSearchInput',
-        pageSizeSelectId: 'archivePageSizeSelect',
+    initCertificatesTable: function () {
+      var self = this;
+      this.certTable = new TableEngine({
+        tbodyId: 'warrantyTableBody',
+        paginationId: 'warrantyPagination',
+        searchInputId: 'warrantySearchInput',
+        pageSizeSelectId: 'warrantyPageSize',
+        defaultPageSize: 5,
+        colSpan: 8,
+        getData: function () {
+          return window.NPP_ERP_DATA.warranties || [];
+        },
+        filters: [
+          {
+            selectId: 'warrantyFilterStatus',
+            match: function (w, val) { return computeWarrantyStatus(w) === val; }
+          }
+        ],
+        searchFn: function (w, q) {
+          var histText = (w.sealHistory || []).map(function (h) {
+            return [h.customerName, h.yearCode, h.sealNumber, h.event].join(' ');
+          }).join(' ');
+          return [w.id, w.customerName, w.refDeliveryId, w.orderId, w.sku, w.productName, w.yearCode, w.sealNumber, histText].join(' ').toLowerCase().indexOf(q) !== -1;
+        },
+        renderRow: function (w) {
+          var statusText = computeWarrantyStatus(w);
+          var badgeCls = statusText === 'Aktif' ? 'badge-success' : 'badge-danger';
+          var histCount = (w.sealHistory || []).length;
+
+          return (
+            '<tr>' +
+            '<td><span class="cell-code">' + escapeHtml(w.id) + '</span><span class="cell-subtext">' + (w.durationMonths || 12) + ' Bulan</span></td>' +
+            '<td><strong>' + escapeHtml(w.startDate) + '</strong><span class="cell-subtext">s/d ' + escapeHtml(w.endDate) + '</span></td>' +
+            '<td><span class="cell-client">' + escapeHtml(w.customerName) + '</span><span class="cell-subtext">SJ: ' + escapeHtml(w.refDeliveryId || '-') + '</span></td>' +
+            '<td><strong>' + escapeHtml(w.productName) + '</strong><span class="cell-subtext">' + escapeHtml(w.sku) + ' • ' + w.qty + ' ' + escapeHtml(w.unit || 'Unit') + '</span></td>' +
+            '<td><span class="cell-code">' + escapeHtml(w.yearCode || '-') + '</span></td>' +
+            '<td><span class="cell-code">' + escapeHtml(w.sealNumber || '-') + '</span><span class="cell-subtext">' + histCount + ' catatan segel</span></td>' +
+            '<td><span class="badge-status ' + badgeCls + '">' + escapeHtml(statusText) + '</span></td>' +
+            '<td><div class="erp-action-btns">' +
+              '<a href="warranty-print.html?id=' + encodeURIComponent(w.id) + '" class="btn-erp btn-erp-primary btn-erp-sm">Cetak Garansi</a>' +
+              '<button type="button" class="btn-erp btn-erp-secondary btn-erp-sm" data-seal-history="' + escapeHtml(w.id) + '">History</button>' +
+              '<button type="button" class="btn-erp btn-erp-secondary btn-erp-sm" data-open-claim-w="' + escapeHtml(w.id) + '">Klaim</button>' +
+            '</div></td>' +
+            '</tr>'
+          );
+        },
+        onAfterRender: function () {
+          var tbody = document.getElementById('warrantyTableBody');
+          if (!tbody) return;
+          tbody.querySelectorAll('[data-seal-history]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.openSealHistoryModal(btn.getAttribute('data-seal-history'));
+            });
+          });
+          tbody.querySelectorAll('[data-open-claim-w]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.openClaimModal(btn.getAttribute('data-open-claim-w'));
+            });
+          });
+        }
+      });
+      this.certTable.render();
+    },
+
+    initClaimsTable: function () {
+      var self = this;
+      this.claimsTable = new TableEngine({
+        tbodyId: 'claimsTableBody',
+        paginationId: 'claimsPagination',
+        searchInputId: 'claimSearchInput',
+        pageSizeSelectId: 'claimPageSize',
         defaultPageSize: 5,
         colSpan: 7,
+        getData: function () {
+          return window.NPP_ERP_DATA.warrantyClaims || [];
+        },
         filters: [
           {
-            selectId: 'archiveFilterDocType',
-            match: function (item, val) {
-              return !val || item.docType === val;
-            }
+            selectId: 'claimFilterStatus',
+            match: function (c, val) { return c.status === val; }
           }
         ],
-        searchFn: function (d, q) {
-          var text = [
-            d.id,
-            d.docType,
-            d.docNumber,
-            d.refId,
-            d.partner,
-            d.fileName,
-            d.uploadedBy,
-            d.date
-          ].join(' ').toLowerCase();
-          return text.indexOf(q.toLowerCase()) !== -1;
+        searchFn: function (c, q) {
+          return [c.id, c.warrantyId, c.customerName, c.sku, c.productName, c.yearCode, c.sealNumber, c.issueDesc].join(' ').toLowerCase().indexOf(q) !== -1;
         },
-        getData: function () {
-          return window.NPP_ERP_DATA.archives || [];
-        },
-        renderRow: function (d) {
-          var badgeClass = 'badge-neutral';
-          if ((d.docType || '').indexOf('PO') !== -1) badgeClass = 'badge-info';
-          else if ((d.docType || '').indexOf('Surat Jalan') !== -1 || (d.docType || '').indexOf('BAST') !== -1) badgeClass = 'badge-primary';
-          else if ((d.docType || '').indexOf('Invoice') !== -1) badgeClass = 'badge-warning';
+        renderRow: function (c) {
+          var badgeCls = 'badge-warning';
+          if ((c.status || '').indexOf('Disetujui') !== -1) badgeCls = 'badge-success';
+          else if ((c.status || '').indexOf('Ditolak') !== -1) badgeCls = 'badge-danger';
+
+          var thumbHtml = c.boxPhotoDataUrl
+            ? '<button type="button" class="btn-erp btn-erp-secondary btn-erp-sm" data-view-claim-photo="' + escapeHtml(c.id) + '">' +
+                '<img src="' + c.boxPhotoDataUrl + '" alt="Foto Kardus" class="erp-claim-thumb" />' +
+                '<span>Lihat Foto</span>' +
+              '</button>'
+            : '<span class="cell-subtext">' + escapeHtml(c.boxPhotoName || 'Tidak ada foto') + '</span>';
+
+          var actions = c.status === 'Menunggu Verifikasi'
+            ? '<button type="button" class="btn-erp btn-erp-success btn-erp-sm" data-approve-claim="' + escapeHtml(c.id) + '">Setujui</button>' +
+              '<button type="button" class="btn-erp btn-erp-danger btn-erp-sm" data-reject-claim="' + escapeHtml(c.id) + '">Tolak</button>'
+            : '<span class="cell-subtext">Terverifikasi</span>';
 
           return (
             '<tr>' +
-            '<td>' + escapeHtml(d.date || '-') + '</td>' +
-            '<td><span class="badge-status ' + badgeClass + '">' + escapeHtml(d.docType || 'Dokumen') + '</span></td>' +
-            '<td><span class="cell-code">' + escapeHtml(d.docNumber || d.id) + '</span></td>' +
-            '<td><span class="cell-code">' + escapeHtml(d.refId || '-') + '</span></td>' +
-            '<td><span class="cell-client">' + escapeHtml(d.partner || '-') + '</span></td>' +
-            '<td><span class="cell-subtext">' + escapeHtml(d.fileName || '-') + '</span></td>' +
-            '<td>' +
-            '<div class="erp-action-btns">' +
-            '<button type="button" class="btn-erp btn-erp-secondary btn-erp-sm" onclick="NPP_ERP.ArchiveController.openDocModal(\'' + d.id + '\')">' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>' +
-            '<span>Lihat / Unduh</span>' +
-            '</button>' +
-            '</div>' +
-            '</td>' +
+            '<td><span class="cell-code">' + escapeHtml(c.id) + '</span><span class="cell-subtext">' + escapeHtml(c.claimDate) + '</span></td>' +
+            '<td><span class="cell-code">' + escapeHtml(c.warrantyId) + '</span><span class="cell-client">' + escapeHtml(c.customerName) + '</span></td>' +
+            '<td><strong>' + escapeHtml(c.sku) + '</strong><span class="cell-subtext">Thn ' + escapeHtml(c.yearCode) + ' • Segel: ' + escapeHtml(c.sealNumber) + '</span></td>' +
+            '<td><span>' + escapeHtml(c.issueDesc) + '</span></td>' +
+            '<td>' + thumbHtml + '</td>' +
+            '<td><span class="badge-status ' + badgeCls + '">' + escapeHtml(c.status) + '</span></td>' +
+            '<td><div class="erp-action-btns">' + actions + '</div></td>' +
             '</tr>'
           );
+        },
+        onAfterRender: function () {
+          var tbody = document.getElementById('claimsTableBody');
+          if (!tbody) return;
+          tbody.querySelectorAll('[data-view-claim-photo]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.openClaimPhotoModal(btn.getAttribute('data-view-claim-photo'));
+            });
+          });
+          tbody.querySelectorAll('[data-approve-claim]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.updateClaimStatus(btn.getAttribute('data-approve-claim'), 'Disetujui / Tukar Segel');
+            });
+          });
+          tbody.querySelectorAll('[data-reject-claim]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              self.updateClaimStatus(btn.getAttribute('data-reject-claim'), 'Ditolak');
+            });
+          });
         }
       });
-      this.archiveTable.render();
+      this.claimsTable.render();
     },
 
-    initAuditTable: function () {
-      this.auditTable = new TableEngine({
-        tbodyId: 'auditTableBody',
-        paginationId: 'auditPagination',
-        searchInputId: 'auditSearchInput',
-        pageSizeSelectId: 'auditPageSizeSelect',
-        defaultPageSize: 5,
-        colSpan: 6,
-        filters: [
-          {
-            selectId: 'auditFilterRole',
-            match: function (item, val) {
-              return !val || item.role === val;
-            }
-          }
-        ],
-        searchFn: function (log, q) {
-          var text = [
-            log.id,
-            log.timestamp,
-            log.user,
-            log.role,
-            log.action,
-            log.target,
-            log.detail
-          ].join(' ').toLowerCase();
-          return text.indexOf(q.toLowerCase()) !== -1;
-        },
-        getData: function () {
-          return window.NPP_ERP_DATA.auditLogs || [];
-        },
-        renderRow: function (log) {
-          var actionBadge = 'badge-info';
-          if ((log.action || '').indexOf('REJECT') !== -1) actionBadge = 'badge-danger';
-          else if ((log.action || '').indexOf('APPROVE') !== -1) actionBadge = 'badge-success';
-          else if ((log.action || '').indexOf('CREATE') !== -1 || (log.action || '').indexOf('INPUT') !== -1) actionBadge = 'badge-info';
-          else if ((log.action || '').indexOf('INVOICE') !== -1 || (log.action || '').indexOf('PAYMENT') !== -1) actionBadge = 'badge-warning';
+    bindModals: function () {
+      var self = this;
+      var modal = document.getElementById('modalWarrantyClaim');
+      var openBtn = document.getElementById('btnOpenWarrantyClaimModal');
+      var closeBtn = document.getElementById('btnCloseClaimModal');
+      var cancelBtn = document.getElementById('btnCancelClaimModal');
+      var form = document.getElementById('formWarrantyClaim');
+      var wSel = document.getElementById('claimWarrantySelect');
+      var dateInp = document.getElementById('claimDateInput');
+      var photoInp = document.getElementById('claimBoxPhotoInput');
 
-          return (
-            '<tr>' +
-            '<td><span class="cell-code" style="font-size:0.75rem;">' + escapeHtml(log.timestamp || '-') + '</span></td>' +
-            '<td><strong>' + escapeHtml(log.user || 'Sistem NPP') + '</strong></td>' +
-            '<td><span class="badge-status badge-neutral">' + escapeHtml(log.role || 'Sistem') + '</span></td>' +
-            '<td><span class="badge-status ' + actionBadge + '">' + escapeHtml(log.action || 'LOG') + '</span></td>' +
-            '<td><span class="cell-code">' + escapeHtml(log.target || '-') + '</span></td>' +
-            '<td><span>' + escapeHtml(log.detail || '-') + '</span></td>' +
-            '</tr>'
-          );
+      var validateDateRange = function () {
+        var infoBox = document.getElementById('claimRangeValidationInfo');
+        if (!wSel || !infoBox) return true;
+        var w = (window.NPP_ERP_DATA.warranties || []).find(function (item) { return item.id === wSel.value; });
+        if (!w) return false;
+        var cDate = dateInp ? dateInp.value : '';
+        var inRange = (!cDate) || (cDate >= w.startDate && cDate <= w.endDate);
+        if (inRange) {
+          infoBox.innerHTML = '<strong>Masa Garansi Valid:</strong> ' + escapeHtml(w.startDate) + ' s/d ' + escapeHtml(w.endDate) + ' (' + (w.durationMonths || 12) + ' Bulan dari Tanggal Surat Jalan). Klaim dapat diajukan.';
+        } else {
+          infoBox.innerHTML = '<strong style="color:var(--status-danger-text);">DILUAR MASA GARANSI:</strong> Masa garansi unit ini hanya berlaku <strong>' + escapeHtml(w.startDate) + ' s/d ' + escapeHtml(w.endDate) + '</strong>. Tanggal klaim (' + escapeHtml(cDate) + ') tidak memenuhi syarat.';
         }
-      });
-      this.auditTable.render();
-    },
-
-    bindPreviewModal: function () {
-      var modal = document.getElementById('archiveDocModal');
-      var closeBtn = document.getElementById('btnCloseArchiveModal');
-      var dismissBtn = document.getElementById('btnDismissArchiveModal');
-      var downloadBtn = document.getElementById('btnDownloadArchiveFile');
-
-      if (!modal) return;
-
-      var closeModal = function () {
-        modal.classList.remove('modal-open');
-        modal.setAttribute('aria-hidden', 'true');
+        return inRange;
       };
 
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (dismissBtn) dismissBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
+      if (modal) {
+        var closeModal = function () { modal.classList.remove('modal-open'); };
+        if (openBtn) openBtn.addEventListener('click', function () { self.openClaimModal(''); });
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
 
-      if (downloadBtn) {
-        downloadBtn.addEventListener('click', function () {
-          var fname = downloadBtn.getAttribute('data-filename') || 'Dokumen-NPP.pdf';
-          showToast('Mengunduh berkas arsip resmi: ' + fname);
-        });
+        if (wSel) wSel.addEventListener('change', validateDateRange);
+        if (dateInp) dateInp.addEventListener('change', validateDateRange);
+
+        if (photoInp) {
+          photoInp.addEventListener('change', function () {
+            var file = photoInp.files && photoInp.files[0];
+            var previewBox = document.getElementById('claimPhotoPreviewBox');
+            var previewImg = document.getElementById('claimPhotoPreviewImg');
+            var previewName = document.getElementById('claimPhotoFileName');
+            if (!file) {
+              self.uploadedBoxPhotoDataUrl = '';
+              self.uploadedBoxPhotoName = '';
+              if (previewBox) previewBox.classList.add('erp-hidden');
+              return;
+            }
+            self.uploadedBoxPhotoName = file.name;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              self.uploadedBoxPhotoDataUrl = ev.target.result;
+              if (previewImg) previewImg.src = self.uploadedBoxPhotoDataUrl;
+              if (previewName) previewName.textContent = 'Foto Kardus: ' + file.name;
+              if (previewBox) previewBox.classList.remove('erp-hidden');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var db = window.NPP_ERP_DATA;
+            var w = (db.warranties || []).find(function (item) { return item.id === wSel.value; });
+            if (!w) {
+              showToast('Pilih nomor garansi yang valid.');
+              return;
+            }
+
+            var claimDate = dateInp.value;
+            if (!claimDate || claimDate < w.startDate || claimDate > w.endDate) {
+              showToast('Klaim ditolak: Tanggal klaim berada di luar rentang garansi (' + w.startDate + ' s/d ' + w.endDate + ').');
+              validateDateRange();
+              return;
+            }
+
+            if (!photoInp.files || photoInp.files.length === 0 || !self.uploadedBoxPhotoDataUrl) {
+              showToast('WAJIB mengunggah foto kardus garansi sebagai bukti klaim!');
+              return;
+            }
+
+            var newSeal = (document.getElementById('claimNewSealInput').value || '').trim();
+            var issueDesc = (document.getElementById('claimIssueInput').value || '').trim();
+            var claimId = 'KLM-' + claimDate.replace(/-/g, '').slice(0, 6) + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+
+            db.warrantyClaims = db.warrantyClaims || [];
+            db.warrantyClaims.unshift({
+              id: claimId,
+              warrantyId: w.id,
+              customerName: w.customerName,
+              sku: w.sku,
+              productName: w.productName,
+              yearCode: w.yearCode,
+              sealNumber: w.sealNumber,
+              newSealNumber: newSeal || w.sealNumber,
+              claimDate: claimDate,
+              startDate: w.startDate,
+              endDate: w.endDate,
+              issueDesc: issueDesc,
+              boxPhotoName: self.uploadedBoxPhotoName,
+              boxPhotoDataUrl: self.uploadedBoxPhotoDataUrl,
+              status: 'Menunggu Verifikasi'
+            });
+
+            if (newSeal && newSeal !== w.sealNumber) {
+              w.sealHistory = w.sealHistory || [];
+              w.sealHistory.unshift({
+                date: claimDate,
+                event: 'Pengajuan Klaim Garansi ' + claimId,
+                customerName: w.customerName,
+                yearCode: w.yearCode,
+                sealNumber: newSeal,
+                note: 'Pergantian / update segel baru dari klaim (' + w.sealNumber + ' -> ' + newSeal + ')'
+              });
+              w.sealNumber = newSeal;
+            }
+
+            saveDatabase(db);
+            addAuditLog('WARRANTY_CLAIM_CREATE', claimId, 'Mengajukan klaim garansi ' + w.id + ' (' + w.customerName + ') dengan foto kardus: ' + self.uploadedBoxPhotoName);
+            self.renderKPIs();
+            if (self.certTable) self.certTable.render();
+            if (self.claimsTable) self.claimsTable.render();
+            form.reset();
+            self.uploadedBoxPhotoDataUrl = '';
+            self.uploadedBoxPhotoName = '';
+            var previewBox = document.getElementById('claimPhotoPreviewBox');
+            if (previewBox) previewBox.classList.add('erp-hidden');
+            closeModal();
+            showToast('Klaim garansi ' + claimId + ' berhasil diajukan & tervalidasi dalam masa garansi!');
+
+            var claimTab = document.querySelector('[data-warranty-tab="claims"]');
+            if (claimTab) claimTab.click();
+          });
+        }
+      }
+
+      // Modal History Segel & PT
+      var hModal = document.getElementById('modalSealHistory');
+      var hClose = document.getElementById('btnCloseSealHistoryModal');
+      var hDismiss = document.getElementById('btnDismissSealHistoryModal');
+      if (hModal) {
+        var closeH = function () { hModal.classList.remove('modal-open'); };
+        if (hClose) hClose.addEventListener('click', closeH);
+        if (hDismiss) hDismiss.addEventListener('click', closeH);
+        hModal.addEventListener('click', function (e) { if (e.target === hModal) closeH(); });
+      }
+
+      // Modal Photo Preview
+      var pModal = document.getElementById('modalClaimPhotoPreview');
+      var pClose = document.getElementById('btnCloseClaimPhotoModal');
+      var pDismiss = document.getElementById('btnDismissClaimPhotoModal');
+      if (pModal) {
+        var closeP = function () { pModal.classList.remove('modal-open'); };
+        if (pClose) pClose.addEventListener('click', closeP);
+        if (pDismiss) pDismiss.addEventListener('click', closeP);
+        pModal.addEventListener('click', function (e) { if (e.target === pModal) closeP(); });
       }
     },
 
-    openDocModal: function (id) {
-      var db = window.NPP_ERP_DATA;
-      var doc = (db.archives || []).find(function (a) { return a.id === id; });
-      if (!doc) return;
-
-      var modal = document.getElementById('archiveDocModal');
-      var titleEl = document.getElementById('archiveModalTitle');
-      var subtitleEl = document.getElementById('archiveModalSubtitle');
-      var metaGrid = document.getElementById('archiveModalMetaGrid');
-      var viewer = document.getElementById('archiveModalViewer');
-      var directLink = document.getElementById('btnArchiveDirectLink');
-      var downloadBtn = document.getElementById('btnDownloadArchiveFile');
-
+    openClaimModal: function (preWarrantyId) {
+      var modal = document.getElementById('modalWarrantyClaim');
       if (!modal) return;
+      var db = window.NPP_ERP_DATA;
+      var wSel = document.getElementById('claimWarrantySelect');
+      var dateInp = document.getElementById('claimDateInput');
 
-      if (titleEl) titleEl.textContent = 'Pratinjau Dokumen: ' + (doc.docNumber || doc.id);
-      if (subtitleEl) subtitleEl.textContent = doc.docType + ' • Diunggah oleh: ' + (doc.uploadedBy || 'Petugas');
-
-      if (metaGrid) {
-        metaGrid.innerHTML =
-          '<div class="erp-detail-item"><span class="erp-detail-label">Kategori Dokumen</span><span class="erp-detail-val">' + escapeHtml(doc.docType) + '</span></div>' +
-          '<div class="erp-detail-item"><span class="erp-detail-label">Nomor Dokumen</span><span class="erp-detail-val cell-code">' + escapeHtml(doc.docNumber || '-') + '</span></div>' +
-          '<div class="erp-detail-item"><span class="erp-detail-label">Referensi Pesanan</span><span class="erp-detail-val cell-code">' + escapeHtml(doc.refId || '-') + '</span></div>' +
-          '<div class="erp-detail-item"><span class="erp-detail-label">Partner / Mitra B2B</span><span class="erp-detail-val">' + escapeHtml(doc.partner || '-') + '</span></div>' +
-          '<div class="erp-detail-item"><span class="erp-detail-label">Tanggal Terbit</span><span class="erp-detail-val">' + escapeHtml(doc.date || '-') + '</span></div>' +
-          '<div class="erp-detail-item"><span class="erp-detail-label">Nama Berkas Digital</span><span class="erp-detail-val cell-code">' + escapeHtml(doc.fileName || '-') + '</span></div>';
+      if (wSel) {
+        wSel.innerHTML = (db.warranties || []).map(function (w) {
+          return '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.id + ' — ' + w.customerName + ' • ' + w.sku + ' (Thn ' + w.yearCode + ')') + '</option>';
+        }).join('');
+        if (preWarrantyId) wSel.value = preWarrantyId;
       }
 
-      if (viewer) {
-        viewer.innerHTML =
-          '<div style="text-align:center; padding:32px 20px; display:flex; flex-direction:column; align-items:center; gap:12px;">' +
-          '  <div class="erp-file-icon-box" style="width:56px; height:56px; border-radius:14px;">' +
-          '    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>' +
+      if (dateInp) {
+        dateInp.value = new Date().toISOString().split('T')[0];
+      }
+      if (wSel) wSel.dispatchEvent(new Event('change'));
+      modal.classList.add('modal-open');
+    },
+
+    openSealHistoryModal: function (warrantyId) {
+      var db = window.NPP_ERP_DATA;
+      var w = (db.warranties || []).find(function (item) { return item.id === warrantyId; });
+      if (!w) return;
+      var modal = document.getElementById('modalSealHistory');
+      var title = document.getElementById('sealHistoryModalTitle');
+      var body = document.getElementById('sealHistoryModalBody');
+      if (!modal || !body) return;
+
+      if (title) title.textContent = 'History PT, Kode Tahun & Segel — ' + w.id;
+
+      var historyHtml = (w.sealHistory || []).map(function (h) {
+        return (
+          '<div class="erp-seal-step">' +
+          '  <div class="erp-seal-step-head">' +
+          '    <span class="erp-seal-step-title">' + escapeHtml(h.event) + '</span>' +
+          '    <span class="badge-status badge-info">' + escapeHtml(h.date) + '</span>' +
           '  </div>' +
-          '  <div>' +
-          '    <strong style="font-size:0.95rem; color:var(--erp-heading);">' + escapeHtml(doc.fileName) + '</strong>' +
-          '    <div class="cell-subtext" style="margin-top:4px;">Dokumen Resmi PT Nusantara Puncak Perkasa • Terverifikasi Enkripsi Digital</div>' +
-          '  </div>' +
-          '</div>';
-      }
+          '  <div class="erp-seal-step-meta">PT: <strong>' + escapeHtml(h.customerName) + '</strong> • Kode Tahun: <span class="cell-code">' + escapeHtml(h.yearCode) + '</span> • Segel: <span class="cell-code">' + escapeHtml(h.sealNumber) + '</span></div>' +
+          '  <div class="erp-seal-step-meta">' + escapeHtml(h.note || '') + '</div>' +
+          '</div>'
+        );
+      }).join('');
 
-      if (directLink) {
-        var href = '#';
-        var label = 'Buka Dokumen Resmi';
-        if ((doc.docType || '').indexOf('Surat Jalan') !== -1) {
-          href = 'delivery-print.html?id=' + encodeURIComponent(doc.docNumber);
-          label = 'Cetak Surat Jalan';
-        } else if ((doc.docType || '').indexOf('Invoice') !== -1) {
-          href = 'billing-print.html?id=' + encodeURIComponent(doc.docNumber);
-          label = 'Cetak Faktur Penjualan';
-        } else if ((doc.refId || '').indexOf('SO-') !== -1) {
-          href = 'orders-detail.html?id=' + encodeURIComponent(doc.refId);
-          label = 'Buka Detail PO Pelanggan';
-        }
-
-        if (href !== '#') {
-          directLink.href = href;
-          directLink.style.display = 'inline-flex';
-          var spanEl = directLink.querySelector('span');
-          if (spanEl) spanEl.textContent = label;
-        } else {
-          directLink.style.display = 'none';
-        }
-      }
-
-      if (downloadBtn) {
-        downloadBtn.setAttribute('data-filename', doc.fileName || 'dokumen.pdf');
-      }
+      body.innerHTML =
+        '<div class="erp-detail-grid" style="margin-bottom:14px;">' +
+        '  <div class="erp-detail-item"><span class="erp-detail-label">History PT Terdaftar</span><span class="erp-detail-val">' + escapeHtml(w.customerName) + '</span></div>' +
+        '  <div class="erp-detail-item"><span class="erp-detail-label">Produk &amp; SKU</span><span class="erp-detail-val">' + escapeHtml(w.productName) + ' (' + escapeHtml(w.sku) + ')</span></div>' +
+        '  <div class="erp-detail-item"><span class="erp-detail-label">Masa Garansi (Dari Tgl SJ)</span><span class="erp-detail-val">' + escapeHtml(w.startDate) + ' s/d ' + escapeHtml(w.endDate) + '</span></div>' +
+        '  <div class="erp-detail-item"><span class="erp-detail-label">Kode Tahun &amp; Segel Aktif</span><span class="erp-detail-val cell-code">' + escapeHtml(w.yearCode) + ' • ' + escapeHtml(w.sealNumber) + '</span></div>' +
+        '</div>' +
+        '<div class="erp-seal-timeline">' + (historyHtml || '<p class="cell-subtext">Belum ada riwayat segel.</p>') + '</div>';
 
       modal.classList.add('modal-open');
-      modal.setAttribute('aria-hidden', 'false');
+    },
+
+    openClaimPhotoModal: function (claimId) {
+      var db = window.NPP_ERP_DATA;
+      var c = (db.warrantyClaims || []).find(function (item) { return item.id === claimId; });
+      if (!c) return;
+      var modal = document.getElementById('modalClaimPhotoPreview');
+      var title = document.getElementById('claimPhotoModalTitle');
+      var body = document.getElementById('claimPhotoModalBody');
+      if (!modal || !body) return;
+
+      if (title) title.textContent = 'Bukti Foto Kardus Garansi — ' + c.id;
+      body.innerHTML =
+        '<div class="erp-detail-grid" style="margin-bottom:12px;">' +
+        '  <div class="erp-detail-item"><span class="erp-detail-label">Pelanggan</span><span class="erp-detail-val">' + escapeHtml(c.customerName) + '</span></div>' +
+        '  <div class="erp-detail-item"><span class="erp-detail-label">Nama Berkas</span><span class="erp-detail-val cell-code">' + escapeHtml(c.boxPhotoName || '-') + '</span></div>' +
+        '</div>' +
+        '<div class="erp-photo-preview-box">' +
+        '  <img src="' + c.boxPhotoDataUrl + '" alt="Foto Kardus Garansi" class="erp-preview-img" style="max-height:360px;" />' +
+        '</div>';
+      modal.classList.add('modal-open');
+    },
+
+    updateClaimStatus: function (claimId, newStatus) {
+      var db = window.NPP_ERP_DATA;
+      var c = (db.warrantyClaims || []).find(function (item) { return item.id === claimId; });
+      if (!c) return;
+      c.status = newStatus;
+      saveDatabase(db);
+      addAuditLog('WARRANTY_CLAIM_UPDATE', claimId, 'Memperbarui status klaim garansi ' + claimId + ' menjadi: ' + newStatus);
+      this.renderKPIs();
+      if (this.claimsTable) this.claimsTable.render();
+      showToast('Status klaim ' + claimId + ' diperbarui menjadi: ' + newStatus);
+    }
+  };
+
+  /* ==========================================================================
+     14D. CETAK SURAT GARANSI RESMI (internal/warranty-print.html)
+     ========================================================================== */
+  var WarrantyPrintPageController = {
+    init: function () {
+      if (!document.getElementById('erpWarrantyPrintPage')) return;
+      ensureDataSchema(window.NPP_ERP_DATA);
+      var db = window.NPP_ERP_DATA;
+      var params = new URLSearchParams(window.location.search);
+      var wId = params.get('id');
+      var container = document.getElementById('warrantyPrintContainer');
+      if (!container) return;
+
+      var w = (db.warranties || []).find(function (item) { return item.id === wId; });
+      if (!w) {
+        container.innerHTML = '<p>Dokumen Surat Garansi tidak ditemukan.</p><a href="warranty.html" class="btn-erp btn-erp-primary">Kembali</a>';
+        return;
+      }
+
+      var cust = (db.customers || []).find(function (c) { return c.id === w.customerId || c.name === w.customerName; }) || {};
+      var prod = (db.inventory || []).find(function (p) { return p.sku === w.sku; }) || {};
+      var dimStr = prod.dimLength ? (prod.dimLength + ' × ' + prod.dimWidth + ' × ' + prod.dimHeight + ' mm') : '-';
+
+      container.innerHTML =
+        '<div class="erp-official-doc">' +
+        '  <div class="erp-doc-header">' +
+        '    <div class="erp-doc-brand">' +
+        '      <div>' +
+        '        <div class="erp-doc-company-name">PT NUSANTARA PUNCAK PERKASA</div>' +
+        '        <div class="erp-doc-company-info">Solusi Daya Industri B2B Terpadu: Battery, UPS, Stabilizer, Inverter &amp; Solar Panel</div>' +
+        '        <div class="erp-doc-company-info">' + escapeHtml(db.meta.address) + ' • NPWP: ' + escapeHtml(db.meta.npwp) + '</div>' +
+        '      </div>' +
+        '    </div>' +
+        '    <div class="erp-doc-title-block">' +
+        '      <div class="erp-doc-title">SURAT GARANSI RESMI</div>' +
+        '      <div class="erp-doc-number">' + escapeHtml(w.id) + '</div>' +
+        '      <div class="cell-subtext">Berlaku: ' + escapeHtml(w.startDate) + ' s/d ' + escapeHtml(w.endDate) + '</div>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div class="erp-doc-meta-grid">' +
+        '    <div class="erp-doc-meta-col">' +
+        '      <div class="erp-doc-meta-row"><span class="erp-doc-meta-label">Pemegang Garansi (PT):</span><strong class="erp-doc-meta-val">' + escapeHtml(w.customerName) + '</strong></div>' +
+        '      <div class="erp-doc-meta-row"><span class="erp-doc-meta-label">Alamat Pemasangan:</span><span class="erp-doc-meta-val">' + escapeHtml(cust.address || 'Kawasan Industri B2B') + '</span></div>' +
+        '      <div class="erp-doc-meta-row"><span class="erp-doc-meta-label">PIC Pelanggan:</span><span class="erp-doc-meta-val">' + escapeHtml(cust.pic || '-') + '</span></div>' +
+        '    </div>' +
+        '    <div class="erp-doc-meta-col">' +
+        '      <div class="erp-doc-meta-row"><span class="erp-doc-meta-label">Ref. Surat Jalan (Tgl Mulai):</span><span class="erp-doc-meta-val cell-code">' + escapeHtml(w.refDeliveryId) + ' (' + escapeHtml(w.startDate) + ')</span></div>' +
+        '      <div class="erp-doc-meta-row"><span class="erp-doc-meta-label">Ref. PO Pelanggan (SO):</span><span class="erp-doc-meta-val cell-code">' + escapeHtml(w.orderId) + '</span></div>' +
+        '      <div class="erp-doc-meta-row"><span class="erp-doc-meta-label">Masa Perlindungan:</span><strong>' + (w.durationMonths || 12) + ' Bulan</strong></div>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div class="erp-doc-table-wrap">' +
+        '    <table class="erp-doc-table">' +
+        '      <thead>' +
+        '        <tr>' +
+        '          <th style="width:130px;">Kode SKU</th>' +
+        '          <th>Nama Produk &amp; Spesifikasi</th>' +
+        '          <th style="width:90px; text-align:center;">Qty</th>' +
+        '          <th style="width:100px; text-align:center;">Kode Tahun</th>' +
+        '          <th style="width:180px;">Nomor Segel Resmi</th>' +
+        '        </tr>' +
+        '      </thead>' +
+        '      <tbody>' +
+        '        <tr>' +
+        '          <td><strong>' + escapeHtml(w.sku) + '</strong></td>' +
+        '          <td><strong>' + escapeHtml(w.productName) + '</strong><br><span class="cell-subtext-sm">Dimensi: ' + escapeHtml(dimStr) + ' • ' + (prod.voltageVolt || '-') + 'V / ' + (prod.capacityAh || '-') + 'Ah</span></td>' +
+        '          <td style="text-align:center; font-weight:700;">' + w.qty + ' ' + escapeHtml(w.unit || 'Unit') + '</td>' +
+        '          <td style="text-align:center; font-weight:700;">' + escapeHtml(w.yearCode) + '</td>' +
+        '          <td><span class="cell-code">' + escapeHtml(w.sealNumber) + '</span></td>' +
+        '        </tr>' +
+        '      </tbody>' +
+        '    </table>' +
+        '  </div>' +
+        '  <div class="erp-warranty-terms">' +
+        '    <strong>Ketentuan Klaim Garansi Resmi PT Nusantara Puncak Perkasa:</strong>' +
+        '    <ol>' +
+        '      <li>Masa garansi berlaku efektif terhitung sejak tanggal penerbitan Surat Jalan resmi (' + escapeHtml(w.startDate) + ') hingga ' + escapeHtml(w.endDate) + '.</li>' +
+        '      <li>Pengajuan klaim WAJIB menyertakan foto jelas kardus kemasan asli unit &amp; label Nomor Segel / Kode Tahun yang masih utuh.</li>' +
+        '      <li>Garansi tidak berlaku apabila segel rusak/dibongkar sepihak, kesalahan instalasi kelistrikan di luar spesifikasi, atau bencana alam.</li>' +
+        '    </ol>' +
+        '  </div>' +
+        '  <div class="erp-doc-signatures-2">' +
+        '    <div class="erp-signature-box"><div class="erp-signature-role">Diterima Oleh (Pelanggan B2B)</div><div class="erp-signature-space"></div><div class="erp-signature-signer">' + escapeHtml(w.customerName) + '<br><span class="cell-subtext-sm">(Tanda Tangan &amp; Cap Perusahaan)</span></div></div>' +
+        '    <div class="erp-signature-box"><div class="erp-signature-role">Penanggung Jawab Garansi PT NPP</div><div class="erp-signature-space"><div class="erp-doc-digital-stamp">PT NPP<br>WARRANTY<br>OFFICIAL</div></div><div class="erp-signature-signer">Raja Daffa / Budi Santoso<br><span class="cell-subtext-sm">Technical &amp; Warehouse Assurance</span></div></div>' +
+        '  </div>' +
+        '</div>';
     }
   };
 
@@ -8565,6 +9452,872 @@ var OrderCreatePageController = {
   };
 
   /* ==========================================================================
+     14B. KELOLA WEB PUBLIK (CMS COMPANY PROFILE) CONTROLLER
+     ========================================================================== */
+  var CmsWebController = {
+    data: null,
+    prodTable: null,
+
+    init: function () {
+      var page = document.getElementById('erpCmsWebPage');
+      if (!page) return;
+      var self = this;
+
+      this.data = this.loadStore();
+      this.syncRBAC();
+      RoleManager.onChange(function () {
+        self.syncRBAC();
+        if (self.prodTable) self.prodTable.render();
+      });
+
+      this.initTabs();
+      this.populateCategoryOptions();
+      this.populateMasterPullOptions();
+      this.initProductsTable();
+      this.bindProductModal();
+      this.populateHeroAboutForm();
+      this.bindHeroAboutForm();
+      this.renderTestimonialsTable();
+      this.bindTestimonialModal();
+      this.populateContactForm();
+      this.bindContactForm();
+      this.bindResetDefault();
+      this.updateKPIs();
+    },
+
+    loadStore: function () {
+      if (window.NPP_CMS_STORE && typeof window.NPP_CMS_STORE.load === 'function') {
+        return window.NPP_CMS_STORE.load();
+      }
+      return { hero: {}, stats: [], about: {}, testimonials: [], contact: {}, products: [] };
+    },
+
+    saveStore: function (data) {
+      if (window.NPP_CMS_STORE && typeof window.NPP_CMS_STORE.save === 'function') {
+        var ok = window.NPP_CMS_STORE.save(data);
+        if (!ok) {
+          showToast('Penyimpanan browser penuh. Gunakan gambar yang lebih kecil atau URL gambar.');
+          return false;
+        }
+      }
+      this.data = data;
+      this.updateKPIs();
+      return true;
+    },
+
+    isSuperAdmin: function () {
+      var roleCfg = RoleManager.getCurrentRoleConfig();
+      return Boolean(roleCfg.canManageRoles || roleCfg.code === 'Super Admin' || roleCfg.code === 'Administrator');
+    },
+
+    syncRBAC: function () {
+      var allowed = this.isSuperAdmin();
+      var lockCard = document.getElementById('cmsRbacLockCard');
+      var mainContent = document.getElementById('cmsMainContent');
+      if (lockCard) lockCard.classList.toggle('erp-hidden', allowed);
+      if (mainContent) mainContent.classList.toggle('erp-hidden', !allowed);
+    },
+
+    resolvePreviewImg: function (src) {
+      var val = String(src || '').trim();
+      if (!val) return '../assets/product/RITAR.webp';
+      if (/^(https?:|data:|\/|\.\.\/)/i.test(val)) return val;
+      return '../' + val.replace(/^\.\//, '');
+    },
+
+    getCategoryNames: function () {
+      var seen = {};
+      var list = [];
+      var addCat = function (name) {
+        var c = String(name || '').trim();
+        if (c && !seen[c]) {
+          seen[c] = true;
+          list.push(c);
+        }
+      };
+      ['Battery', 'UPS', 'Stabilizer', 'Inverter', 'Solar Panel', 'Genset'].forEach(addCat);
+      var erpCats = (window.NPP_ERP_DATA && window.NPP_ERP_DATA.categories) || [];
+      erpCats.forEach(function (c) { addCat(c.name); });
+      ((this.data && this.data.products) || []).forEach(function (p) { addCat(p.category); });
+      return list;
+    },
+
+    populateCategoryOptions: function () {
+      var cats = this.getCategoryNames();
+      var filterEl = document.getElementById('cmsProductCatFilter');
+      var modalCatEl = document.getElementById('cmsProdCategory');
+      if (filterEl) {
+        var curFilter = filterEl.value || 'ALL';
+        filterEl.innerHTML = '<option value="ALL">Semua Kategori</option>' + cats.map(function (c) {
+          return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+        }).join('');
+        filterEl.value = curFilter;
+      }
+      if (modalCatEl) {
+        var curModal = modalCatEl.value;
+        modalCatEl.innerHTML = cats.map(function (c) {
+          return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+        }).join('');
+        if (curModal && cats.indexOf(curModal) !== -1) modalCatEl.value = curModal;
+      }
+    },
+
+    populateMasterPullOptions: function () {
+      var sel = document.getElementById('cmsProdMasterPull');
+      if (!sel) return;
+      var inv = (window.NPP_ERP_DATA && window.NPP_ERP_DATA.inventory) || [];
+      sel.innerHTML = '<option value="">-- Input Manual / Pilih dari Master Gudang ERP --</option>' + inv.map(function (item) {
+        return '<option value="' + escapeHtml(item.sku) + '">' +
+          escapeHtml(item.sku + ' — ' + item.name + ' (' + (item.category || 'Produk') + ')') +
+          '</option>';
+      }).join('');
+    },
+
+    updateKPIs: function () {
+      var products = (this.data && this.data.products) || [];
+      var visibleCount = products.filter(function (p) { return p.visible !== false; }).length;
+      var testimonials = (this.data && this.data.testimonials) || [];
+      var catSet = {};
+      products.forEach(function (p) { if (p.visible !== false && p.category) catSet[p.category] = true; });
+
+      var elVis = document.getElementById('kpiCmsVisibleProducts');
+      var elCat = document.getElementById('kpiCmsCategories');
+      var elTesti = document.getElementById('kpiCmsTestimonials');
+      var elSync = document.getElementById('kpiCmsSyncStatus');
+      var elTabProd = document.getElementById('countTabCmsProducts');
+      var elTabTesti = document.getElementById('countTabCmsTesti');
+
+      if (elVis) elVis.textContent = visibleCount + ' Produk';
+      if (elCat) elCat.textContent = Object.keys(catSet).length + ' Kategori';
+      if (elTesti) elTesti.textContent = testimonials.length + ' Testimoni';
+      if (elTabProd) elTabProd.textContent = String(products.length);
+      if (elTabTesti) elTabTesti.textContent = String(testimonials.length);
+      if (elSync) {
+        var hasCustom = false;
+        try {
+          hasCustom = Boolean(window.NPP_CMS_STORE && localStorage.getItem(window.NPP_CMS_STORE.STORAGE_KEY));
+        } catch (e) {}
+        elSync.textContent = hasCustom ? 'Tersinkron Live' : 'Standar Default';
+      }
+    },
+
+    initTabs: function () {
+      var tabBtns = document.querySelectorAll('[data-cms-tab]');
+      var panes = document.querySelectorAll('[data-cms-pane]');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-cms-tab');
+          tabBtns.forEach(function (b) {
+            b.classList.toggle('erp-tab-btn-active', b.getAttribute('data-cms-tab') === target);
+          });
+          panes.forEach(function (pane) {
+            pane.classList.toggle('tab-pane-active', pane.getAttribute('data-cms-pane') === target);
+          });
+        });
+      });
+    },
+
+    initProductsTable: function () {
+      var self = this;
+      this.prodTable = new TableEngine({
+        tbodyId: 'cmsProductsTbody',
+        paginationId: 'cmsProductsPagination',
+        searchInputId: 'cmsProductSearch',
+        pageSizeSelectId: 'cmsProductPageSize',
+        defaultPageSize: 5,
+        colSpan: 6,
+        filters: [
+          {
+            selectId: 'cmsProductCatFilter',
+            match: function (item, val) {
+              return !val || val === 'ALL' || item.category === val;
+            }
+          }
+        ],
+        searchFn: function (item, q) {
+          var hay = [item.name, item.subtitle, item.category, item.badge, item.price, item.sku].join(' ').toLowerCase();
+          return hay.indexOf(q.toLowerCase()) !== -1;
+        },
+        getData: function () {
+          return (self.data && self.data.products) || [];
+        },
+        renderRow: function (p) {
+          var isVisible = p.visible !== false;
+          var badgeStatus = isVisible
+            ? '<span class="erp-badge badge-success">Tayang</span>'
+            : '<span class="erp-badge badge-neutral">Disembunyikan</span>';
+          var toggleLabel = isVisible ? 'Sembunyikan' : 'Tampilkan';
+          var imgUrl = self.resolvePreviewImg(p.image);
+          var idEsc = escapeHtml(String(p.id));
+
+          return '<tr>' +
+            '<td><img class="erp-claim-thumb" src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(p.name) + '" /></td>' +
+            '<td>' +
+              '<div class="cell-primary">' + escapeHtml(p.name) + '</div>' +
+              '<div class="cell-subtext">' + escapeHtml(p.subtitle) + '</div>' +
+            '</td>' +
+            '<td><span class="erp-badge badge-info">' + escapeHtml(p.category) + '</span></td>' +
+            '<td>' +
+              '<div class="cell-primary">' + escapeHtml(p.price) + '</div>' +
+              '<div class="cell-subtext">' + escapeHtml(p.badge) + '</div>' +
+            '</td>' +
+            '<td>' + badgeStatus + '</td>' +
+            '<td>' +
+              '<div class="erp-action-btns">' +
+                '<button type="button" class="btn-erp btn-erp-secondary btn-erp-sm" data-cms-edit-prod="' + idEsc + '">Edit</button>' +
+                '<button type="button" class="btn-erp btn-erp-secondary btn-erp-sm" data-cms-toggle-prod="' + idEsc + '">' + toggleLabel + '</button>' +
+                '<button type="button" class="btn-erp btn-erp-danger btn-erp-sm" data-cms-del-prod="' + idEsc + '">Hapus</button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }
+      });
+
+      var tbody = document.getElementById('cmsProductsTbody');
+      if (tbody) {
+        tbody.addEventListener('click', function (e) {
+          var editBtn = e.target.closest('[data-cms-edit-prod]');
+          if (editBtn) {
+            self.openProductModal(editBtn.getAttribute('data-cms-edit-prod'));
+            return;
+          }
+          var toggleBtn = e.target.closest('[data-cms-toggle-prod]');
+          if (toggleBtn) {
+            self.toggleProductVisibility(toggleBtn.getAttribute('data-cms-toggle-prod'));
+            return;
+          }
+          var delBtn = e.target.closest('[data-cms-del-prod]');
+          if (delBtn) {
+            self.deleteProduct(delBtn.getAttribute('data-cms-del-prod'));
+          }
+        });
+      }
+    },
+
+    openProductModal: function (prodId) {
+      var modal = document.getElementById('modalCmsProduct');
+      var titleEl = document.getElementById('cmsProductModalTitle');
+      var form = document.getElementById('formCmsProduct');
+      if (!modal || !form) return;
+
+      this.populateCategoryOptions();
+      form.reset();
+      var fileEl = document.getElementById('cmsProdImageFile');
+      if (fileEl) fileEl.value = '';
+
+      if (prodId) {
+        var prod = (this.data.products || []).find(function (p) { return String(p.id) === String(prodId); });
+        if (!prod) return;
+        if (titleEl) titleEl.textContent = 'Edit Produk Katalog Web';
+        document.getElementById('cmsProdEditId').value = String(prod.id);
+        document.getElementById('cmsProdName').value = prod.name || '';
+        document.getElementById('cmsProdCategory').value = prod.category || 'Battery';
+        document.getElementById('cmsProdSubtitle').value = prod.subtitle || '';
+        document.getElementById('cmsProdPrice').value = prod.price || '';
+        document.getElementById('cmsProdBadge').value = prod.badge || '';
+        document.getElementById('cmsProdImage').value = prod.image || '';
+        document.getElementById('cmsProdDesc').value = prod.description || '';
+        document.getElementById('cmsProdMetric1Val').value = prod.metric1Value || '';
+        document.getElementById('cmsProdMetric3Val').value = prod.metric3Value || '';
+      } else {
+        if (titleEl) titleEl.textContent = 'Tambah Produk Web Baru';
+        document.getElementById('cmsProdEditId').value = '';
+        document.getElementById('cmsProdImage').value = 'assets/product/RITAR.webp';
+        document.getElementById('cmsProdPrice').value = 'Hubungi Sales';
+        document.getElementById('cmsProdBadge').value = 'Ready Stock';
+        document.getElementById('cmsProdMetric3Val').value = '12 Bulan Resmi NPP';
+      }
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    },
+
+    closeProductModal: function () {
+      var modal = document.getElementById('modalCmsProduct');
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    },
+
+    bindProductModal: function () {
+      var self = this;
+      var openBtn = document.getElementById('btnOpenAddCmsProduct');
+      var closeBtn = document.getElementById('btnCloseCmsProdModal');
+      var cancelBtn = document.getElementById('btnCancelCmsProdModal');
+      var modal = document.getElementById('modalCmsProduct');
+      var pullEl = document.getElementById('cmsProdMasterPull');
+      var fileEl = document.getElementById('cmsProdImageFile');
+      var form = document.getElementById('formCmsProduct');
+
+      if (openBtn) openBtn.addEventListener('click', function () { self.openProductModal(null); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { self.closeProductModal(); });
+      if (cancelBtn) cancelBtn.addEventListener('click', function () { self.closeProductModal(); });
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) self.closeProductModal();
+        });
+      }
+
+      if (pullEl) {
+        pullEl.addEventListener('change', function () {
+          var sku = pullEl.value;
+          if (!sku) return;
+          var inv = ((window.NPP_ERP_DATA && window.NPP_ERP_DATA.inventory) || []).find(function (item) {
+            return item.sku === sku;
+          });
+          if (!inv) return;
+          document.getElementById('cmsProdName').value = inv.name || '';
+          var catSel = document.getElementById('cmsProdCategory');
+          if (catSel && inv.category) {
+            var exists = Array.prototype.some.call(catSel.options, function (opt) { return opt.value === inv.category; });
+            if (!exists) {
+              var opt = document.createElement('option');
+              opt.value = inv.category;
+              opt.textContent = inv.category;
+              catSel.appendChild(opt);
+            }
+            catSel.value = inv.category;
+          }
+          document.getElementById('cmsProdSubtitle').value = (inv.subCategory ? inv.subCategory + ' • ' : '') + 'Solusi Daya B2B Resmi PT NPP';
+          document.getElementById('cmsProdPrice').value = inv.sellPrice > 0 ? formatRupiah(inv.sellPrice) : 'Hubungi Sales';
+          document.getElementById('cmsProdBadge').value = inv.subCategory || inv.category || 'Ready Stock';
+
+          var specsParts = [];
+          if (inv.specVolt) specsParts.push(inv.specVolt + 'V');
+          if (inv.specAh) specsParts.push(inv.specAh + 'Ah');
+          if (inv.specKva) specsParts.push(inv.specKva + ' kVA');
+          document.getElementById('cmsProdMetric1Val').value = specsParts.length ? specsParts.join(' / ') : 'Standar Industri';
+          document.getElementById('cmsProdMetric3Val').value = '12 Bulan Resmi NPP';
+
+          var dimText = (inv.dimP && inv.dimL && inv.dimT)
+            ? ' Dimensi unit ' + inv.dimP + ' x ' + inv.dimL + ' x ' + inv.dimT + ' mm.'
+            : '';
+          document.getElementById('cmsProdDesc').value = inv.name + ' kategori ' + (inv.category || 'Industri') +
+            ' dengan jaminan kualitas B2B dan dukungan purna jual resmi PT Nusantara Puncak Perkasa.' + dimText;
+        });
+      }
+
+      if (fileEl) {
+        fileEl.addEventListener('change', function () {
+          var file = fileEl.files && fileEl.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var dataUrl = ev.target && ev.target.result;
+            if (!dataUrl) return;
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var maxDim = 800;
+                var w = img.width;
+                var h = img.height;
+                if (w > maxDim || h > maxDim) {
+                  var ratio = Math.min(maxDim / w, maxDim / h);
+                  w = Math.round(w * ratio);
+                  h = Math.round(h * ratio);
+                }
+                var canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                var ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                var compressed = canvas.toDataURL('image/webp', 0.82);
+                document.getElementById('cmsProdImage').value = compressed;
+              } catch (err) {
+                document.getElementById('cmsProdImage').value = dataUrl;
+              }
+            };
+            img.onerror = function () {
+              document.getElementById('cmsProdImage').value = dataUrl;
+            };
+            img.src = dataUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!self.isSuperAdmin()) {
+            showToast('Akses ditolak: Hanya Super Admin yang dapat mengubah web publik.');
+            return;
+          }
+          var editId = document.getElementById('cmsProdEditId').value.trim();
+          var name = document.getElementById('cmsProdName').value.trim();
+          var category = document.getElementById('cmsProdCategory').value.trim() || 'Battery';
+          var subtitle = document.getElementById('cmsProdSubtitle').value.trim();
+          var price = document.getElementById('cmsProdPrice').value.trim() || 'Hubungi Sales';
+          var badge = document.getElementById('cmsProdBadge').value.trim() || 'NPP Official';
+          var image = document.getElementById('cmsProdImage').value.trim() || 'assets/product/RITAR.webp';
+          var description = document.getElementById('cmsProdDesc').value.trim();
+          var m1 = document.getElementById('cmsProdMetric1Val').value.trim() || '-';
+          var m3 = document.getElementById('cmsProdMetric3Val').value.trim() || '12 Bulan Resmi NPP';
+
+          if (!name || !subtitle || !description) {
+            showToast('Nama produk, subjudul, dan deskripsi wajib diisi.');
+            return;
+          }
+
+          var products = self.data.products || [];
+          if (editId) {
+            var idx = products.findIndex(function (p) { return String(p.id) === String(editId); });
+            if (idx !== -1) {
+              var existing = products[idx];
+              products[idx] = Object.assign({}, existing, {
+                name: name,
+                category: category,
+                subtitle: subtitle,
+                price: price,
+                badge: badge,
+                image: image,
+                gallery: existing.gallery && existing.gallery.length ? [image].concat(existing.gallery.slice(1)) : [image],
+                description: description,
+                metric1Value: m1,
+                metric3Value: m3
+              });
+              addAuditLog('CMS_UPDATE_PRODUCT', editId, 'Memperbarui produk web publik: ' + name);
+            }
+          } else {
+            var maxId = products.reduce(function (m, p) {
+              var num = parseInt(p.id, 10);
+              return (!isNaN(num) && num > m) ? num : m;
+            }, 0);
+            var newId = String(maxId + 1);
+            var pullSku = pullEl ? pullEl.value : '';
+            products.push({
+              id: newId,
+              sku: pullSku || ('WEB-PROD-' + newId),
+              name: name,
+              subtitle: subtitle,
+              category: category,
+              price: price,
+              priceNote: 'Penawaran Formal B2B',
+              badge: badge,
+              detailBadge: 'Ready Stock • Gudang Pusat',
+              image: image,
+              gallery: [image],
+              description: description,
+              rating: '5.0',
+              reviewsCount: 18,
+              unitOverview: [
+                'Didistribusikan resmi oleh PT Nusantara Puncak Perkasa',
+                'Dukungan garansi & komisioning teknisi B2B bersertifikat'
+              ],
+              metric1Label: 'Tegangan / Kapasitas',
+              metric1Value: m1,
+              metric1Sub: 'Standar Industri',
+              metric2Label: 'Efisiensi Sistem',
+              metric2Value: 'High Reliability',
+              metric2Sub: 'Continuous Duty',
+              metric3Label: 'Garansi',
+              metric3Value: m3,
+              metric3Sub: 'Garansi Distributor Resmi',
+              metric4Label: 'Aplikasi',
+              metric4Value: 'Industri & B2B',
+              metric4Sub: 'Data Center / Pabrik / Telco',
+              modCategories: [],
+              specs: {
+                engine: [
+                  { label: 'Kategori Sistem', val: category },
+                  { label: 'Kapasitas / Rating', val: m1 },
+                  { label: 'Masa Garansi', val: m3 }
+                ],
+                chassis: [],
+                dimensions: []
+              },
+              visible: true
+            });
+            addAuditLog('CMS_ADD_PRODUCT', newId, 'Menambahkan produk baru ke web publik: ' + name);
+          }
+
+          self.data.products = products;
+          if (self.saveStore(self.data)) {
+            self.populateCategoryOptions();
+            if (self.prodTable) self.prodTable.render();
+            self.closeProductModal();
+            showToast('Produk katalog web berhasil disimpan dan disinkronkan!');
+          }
+        });
+      }
+    },
+
+    toggleProductVisibility: function (prodId) {
+      if (!this.isSuperAdmin()) {
+        showToast('Akses ditolak: Hanya Super Admin yang dapat mengubah web publik.');
+        return;
+      }
+      var target = (this.data.products || []).find(function (p) { return String(p.id) === String(prodId); });
+      if (!target) return;
+      target.visible = target.visible === false ? true : false;
+      if (this.saveStore(this.data)) {
+        if (this.prodTable) this.prodTable.render();
+        showToast((target.visible ? 'Menampilkan ' : 'Menyembunyikan ') + target.name + ' di web publik.');
+      }
+    },
+
+    deleteProduct: function (prodId) {
+      var self = this;
+      if (!this.isSuperAdmin()) {
+        showToast('Akses ditolak: Hanya Super Admin yang dapat mengubah web publik.');
+        return;
+      }
+      var target = (this.data.products || []).find(function (p) { return String(p.id) === String(prodId); });
+      if (!target) return;
+      showConfirmAlert({
+        type: 'danger',
+        title: 'Hapus Produk dari Web Publik?',
+        desc: 'Produk "' + target.name + '" akan dihapus dari katalog company profile publik (data SKU di Master Gudang ERP tetap aman).',
+        confirmLabel: 'Hapus Produk Web',
+        onConfirm: function () {
+          self.data.products = (self.data.products || []).filter(function (p) {
+            return String(p.id) !== String(prodId);
+          });
+          if (self.saveStore(self.data)) {
+            addAuditLog('CMS_DELETE_PRODUCT', prodId, 'Menghapus produk web publik: ' + target.name);
+            self.populateCategoryOptions();
+            if (self.prodTable) self.prodTable.render();
+            showToast('Produk berhasil dihapus dari web publik.');
+          }
+        }
+      });
+    },
+
+    populateHeroAboutForm: function () {
+      var h = (this.data && this.data.hero) || {};
+      var stats = (this.data && this.data.stats) || [];
+      var a = (this.data && this.data.about) || {};
+      var setVal = function (id, val) {
+        var el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+
+      setVal('cmsHeroLine1', h.titleLine1);
+      setVal('cmsHeroHighlight', h.titleHighlight);
+      setVal('cmsHeroLine2', h.titleLine2);
+      setVal('cmsHeroSubtitle', h.subtitle);
+      setVal('cmsHeroMainImg', h.mainImage);
+      setVal('cmsHeroSideImg', h.sideImage);
+      setVal('cmsHeroRatingTitle', h.ratingTitle);
+      setVal('cmsHeroRatingSub', h.ratingSub);
+      setVal('cmsHl1Title', h.highlight1Title);
+      setVal('cmsHl1Meta', h.highlight1Meta);
+      setVal('cmsHl2Title', h.highlight2Title);
+      setVal('cmsHl2Meta', h.highlight2Meta);
+
+      setVal('cmsStat1Num', stats[0] && stats[0].number);
+      setVal('cmsStat1Desc', stats[0] && stats[0].desc);
+      setVal('cmsStat2Num', stats[1] && stats[1].number);
+      setVal('cmsStat2Desc', stats[1] && stats[1].desc);
+      setVal('cmsStat3Num', stats[2] && stats[2].number);
+      setVal('cmsStat3Desc', stats[2] && stats[2].desc);
+
+      setVal('cmsAboutHeading', a.heading);
+      setVal('cmsAboutDesc', a.desc);
+      setVal('cmsAboutImg', a.mainImage);
+    },
+
+    bindHeroAboutForm: function () {
+      var self = this;
+      var form = document.getElementById('formCmsHeroAbout');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!self.isSuperAdmin()) {
+          showToast('Akses ditolak: Hanya Super Admin yang dapat mengubah web publik.');
+          return;
+        }
+        var getVal = function (id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        };
+
+        self.data.hero = Object.assign({}, self.data.hero || {}, {
+          titleLine1: getVal('cmsHeroLine1'),
+          titleHighlight: getVal('cmsHeroHighlight'),
+          titleLine2: getVal('cmsHeroLine2'),
+          subtitle: getVal('cmsHeroSubtitle'),
+          mainImage: getVal('cmsHeroMainImg'),
+          sideImage: getVal('cmsHeroSideImg'),
+          ratingTitle: getVal('cmsHeroRatingTitle'),
+          ratingSub: getVal('cmsHeroRatingSub'),
+          highlight1Title: getVal('cmsHl1Title'),
+          highlight1Meta: getVal('cmsHl1Meta'),
+          highlight2Title: getVal('cmsHl2Title'),
+          highlight2Meta: getVal('cmsHl2Meta')
+        });
+
+        self.data.stats = [
+          { number: getVal('cmsStat1Num') || '10.000+', desc: getVal('cmsStat1Desc') },
+          { number: getVal('cmsStat2Num') || '250+', desc: getVal('cmsStat2Desc') },
+          { number: getVal('cmsStat3Num') || '99.98%', desc: getVal('cmsStat3Desc') }
+        ];
+
+        self.data.about = Object.assign({}, self.data.about || {}, {
+          heading: getVal('cmsAboutHeading'),
+          desc: getVal('cmsAboutDesc'),
+          mainImage: getVal('cmsAboutImg')
+        });
+
+        if (self.saveStore(self.data)) {
+          addAuditLog('CMS_UPDATE_HERO_ABOUT', 'HERO_ABOUT', 'Memperbarui Hero, Statistik, & Profil pada web publik');
+          showToast('Konten Hero, Statistik & Profil berhasil diperbarui!');
+        }
+      });
+    },
+
+    renderTestimonialsTable: function () {
+      var tbody = document.getElementById('cmsTestimonialsTbody');
+      if (!tbody) return;
+      var list = (this.data && this.data.testimonials) || [];
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="erp-empty-cell">Belum ada testimoni klien.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(function (t) {
+        var avatar = t.avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&fm=webp&w=120&q=80';
+        var idEsc = escapeHtml(t.id);
+        return '<tr>' +
+          '<td><img class="erp-claim-thumb" src="' + escapeHtml(avatar) + '" alt="' + escapeHtml(t.name) + '" /></td>' +
+          '<td>' +
+            '<div class="cell-primary">' + escapeHtml(t.name) + '</div>' +
+            '<div class="cell-subtext">' + escapeHtml(t.role) + '</div>' +
+          '</td>' +
+          '<td><div class="cell-subtext">"' + escapeHtml(t.quote) + '"</div></td>' +
+          '<td>' +
+            '<div class="erp-action-btns">' +
+              '<button type="button" class="btn-erp btn-erp-secondary btn-erp-sm" data-cms-edit-testi="' + idEsc + '">Edit</button>' +
+              '<button type="button" class="btn-erp btn-erp-danger btn-erp-sm" data-cms-del-testi="' + idEsc + '">Hapus</button>' +
+            '</div>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+      syncResponsiveTableLabels(document);
+    },
+
+    openTestimonialModal: function (testiId) {
+      var modal = document.getElementById('modalCmsTestimonial');
+      var titleEl = document.getElementById('cmsTestiModalTitle');
+      var form = document.getElementById('formCmsTestimonial');
+      if (!modal || !form) return;
+
+      form.reset();
+      if (testiId) {
+        var target = (this.data.testimonials || []).find(function (t) { return t.id === testiId; });
+        if (!target) return;
+        if (titleEl) titleEl.textContent = 'Edit Testimoni Klien';
+        document.getElementById('cmsTestiEditId').value = target.id;
+        document.getElementById('cmsTestiName').value = target.name || '';
+        document.getElementById('cmsTestiRole').value = target.role || '';
+        document.getElementById('cmsTestiAvatar').value = target.avatar || '';
+        document.getElementById('cmsTestiQuote').value = target.quote || '';
+      } else {
+        if (titleEl) titleEl.textContent = 'Tambah Testimoni Klien';
+        document.getElementById('cmsTestiEditId').value = '';
+        document.getElementById('cmsTestiAvatar').value = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&fm=webp&w=120&q=80';
+      }
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    },
+
+    closeTestimonialModal: function () {
+      var modal = document.getElementById('modalCmsTestimonial');
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    },
+
+    bindTestimonialModal: function () {
+      var self = this;
+      var openBtn = document.getElementById('btnOpenAddCmsTesti');
+      var closeBtn = document.getElementById('btnCloseCmsTestiModal');
+      var cancelBtn = document.getElementById('btnCancelCmsTestiModal');
+      var modal = document.getElementById('modalCmsTestimonial');
+      var tbody = document.getElementById('cmsTestimonialsTbody');
+      var form = document.getElementById('formCmsTestimonial');
+
+      if (openBtn) openBtn.addEventListener('click', function () { self.openTestimonialModal(null); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { self.closeTestimonialModal(); });
+      if (cancelBtn) cancelBtn.addEventListener('click', function () { self.closeTestimonialModal(); });
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) self.closeTestimonialModal();
+        });
+      }
+
+      if (tbody) {
+        tbody.addEventListener('click', function (e) {
+          var editBtn = e.target.closest('[data-cms-edit-testi]');
+          if (editBtn) {
+            self.openTestimonialModal(editBtn.getAttribute('data-cms-edit-testi'));
+            return;
+          }
+          var delBtn = e.target.closest('[data-cms-del-testi]');
+          if (delBtn) {
+            self.deleteTestimonial(delBtn.getAttribute('data-cms-del-testi'));
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!self.isSuperAdmin()) {
+            showToast('Akses ditolak: Hanya Super Admin yang dapat mengubah web publik.');
+            return;
+          }
+          var editId = document.getElementById('cmsTestiEditId').value.trim();
+          var name = document.getElementById('cmsTestiName').value.trim();
+          var role = document.getElementById('cmsTestiRole').value.trim();
+          var avatar = document.getElementById('cmsTestiAvatar').value.trim() ||
+            'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&fm=webp&w=120&q=80';
+          var quote = document.getElementById('cmsTestiQuote').value.trim();
+
+          if (!name || !role || !quote) {
+            showToast('Nama, jabatan/PT, dan kutipan testimoni wajib diisi.');
+            return;
+          }
+
+          var list = self.data.testimonials || [];
+          if (editId) {
+            var idx = list.findIndex(function (t) { return t.id === editId; });
+            if (idx !== -1) {
+              list[idx] = { id: editId, name: name, role: role, avatar: avatar, quote: quote };
+              addAuditLog('CMS_UPDATE_TESTIMONIAL', editId, 'Memperbarui testimoni klien: ' + name);
+            }
+          } else {
+            var newId = 'TESTI-' + String(Date.now()).slice(-4);
+            list.push({ id: newId, name: name, role: role, avatar: avatar, quote: quote });
+            addAuditLog('CMS_ADD_TESTIMONIAL', newId, 'Menambahkan testimoni klien baru: ' + name);
+          }
+
+          self.data.testimonials = list;
+          if (self.saveStore(self.data)) {
+            self.renderTestimonialsTable();
+            self.closeTestimonialModal();
+            showToast('Testimoni klien berhasil disimpan!');
+          }
+        });
+      }
+    },
+
+    deleteTestimonial: function (testiId) {
+      var self = this;
+      if (!this.isSuperAdmin()) {
+        showToast('Akses ditolak: Hanya Super Admin yang dapat mengubah web publik.');
+        return;
+      }
+      var target = (this.data.testimonials || []).find(function (t) { return t.id === testiId; });
+      if (!target) return;
+      showConfirmAlert({
+        type: 'danger',
+        title: 'Hapus Testimoni Klien?',
+        desc: 'Testimoni dari "' + target.name + '" akan dihapus dari halaman company profile publik.',
+        confirmLabel: 'Hapus Testimoni',
+        onConfirm: function () {
+          self.data.testimonials = (self.data.testimonials || []).filter(function (t) { return t.id !== testiId; });
+          if (self.saveStore(self.data)) {
+            addAuditLog('CMS_DELETE_TESTIMONIAL', testiId, 'Menghapus testimoni klien: ' + target.name);
+            self.renderTestimonialsTable();
+            showToast('Testimoni klien berhasil dihapus.');
+          }
+        }
+      });
+    },
+
+    populateContactForm: function () {
+      var c = (this.data && this.data.contact) || {};
+      var setVal = function (id, val) {
+        var el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+      setVal('cmsWaNumber', c.waNumber);
+      setVal('cmsWaDisplay', c.waDisplay);
+      setVal('cmsContactEmail', c.email);
+      setVal('cmsMapsUrl', c.mapsUrl);
+      setVal('cmsWaDefaultText', c.waDefaultText);
+      setVal('cmsContactAddress', c.address);
+      setVal('cmsDockTitle', c.dockTitle);
+      setVal('cmsDockSub', c.dockSub);
+    },
+
+    bindContactForm: function () {
+      var self = this;
+      var form = document.getElementById('formCmsContact');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!self.isSuperAdmin()) {
+          showToast('Akses ditolak: Hanya Super Admin yang dapat mengubah web publik.');
+          return;
+        }
+        var getVal = function (id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        };
+        var rawWa = getVal('cmsWaNumber');
+        var waDigits = window.NPP_CMS_STORE && window.NPP_CMS_STORE.normalizeWaDigits
+          ? window.NPP_CMS_STORE.normalizeWaDigits(rawWa)
+          : rawWa.replace(/[^0-9]/g, '');
+
+        self.data.contact = {
+          waNumber: waDigits,
+          waDisplay: getVal('cmsWaDisplay') || waDigits,
+          email: getVal('cmsContactEmail'),
+          mapsUrl: getVal('cmsMapsUrl'),
+          waDefaultText: getVal('cmsWaDefaultText'),
+          address: getVal('cmsContactAddress'),
+          dockTitle: getVal('cmsDockTitle'),
+          dockSub: getVal('cmsDockSub')
+        };
+
+        var waEl = document.getElementById('cmsWaNumber');
+        if (waEl) waEl.value = waDigits;
+
+        if (self.saveStore(self.data)) {
+          addAuditLog('CMS_UPDATE_CONTACT', 'CONTACT_WA', 'Memperbarui kontak resmi & WhatsApp web publik (' + waDigits + ')');
+          showToast('Kontak resmi, alamat & link WhatsApp berhasil disinkronkan!');
+        }
+      });
+    },
+
+    bindResetDefault: function () {
+      var self = this;
+      var btn = document.getElementById('btnResetCmsDefault');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        if (!self.isSuperAdmin()) {
+          showToast('Akses ditolak: Hanya Super Admin yang dapat mereset web publik.');
+          return;
+        }
+        showConfirmAlert({
+          type: 'warning',
+          title: 'Reset Konten Web ke Standar Default?',
+          desc: 'Seluruh perubahan katalog, hero, testimoni, dan kontak di CMS akan dikembalikan ke konten bawaan PT NPP.',
+          confirmLabel: 'Ya, Reset Default',
+          onConfirm: function () {
+            if (window.NPP_CMS_STORE && typeof window.NPP_CMS_STORE.reset === 'function') {
+              self.data = window.NPP_CMS_STORE.reset();
+            }
+            self.populateCategoryOptions();
+            if (self.prodTable) self.prodTable.render();
+            self.populateHeroAboutForm();
+            self.renderTestimonialsTable();
+            self.populateContactForm();
+            self.updateKPIs();
+            addAuditLog('CMS_RESET_DEFAULT', 'PUBLIC_CMS', 'Mengembalikan seluruh konten web publik ke standar default');
+            showToast('Konten web publik dikembalikan ke standar default.');
+          }
+        });
+      });
+    }
+  };
+
+  /* ==========================================================================
      15. EKSPOR API GLOBAL & AUTO-INIT SAAT DOM READY
      ========================================================================== */
   window.NPP_ERP = {
@@ -8578,8 +10331,13 @@ var OrderCreatePageController = {
     ProcurementController: ProcurementController,
     DeliveryController: DeliveryController,
     BillingController: BillingController,
+    OpxIncomeController: OpxIncomeController,
+    CustomerRevenueController: CustomerRevenueController,
+    WarrantyController: WarrantyController,
+    WarrantyPrintPageController: WarrantyPrintPageController,
     ArchiveController: ArchiveController,
     UsersController: UsersController,
+    CmsWebController: CmsWebController,
     UsersCreatePageController: UsersCreatePageController,
     OrderCreatePageController: OrderCreatePageController,
     OrderDetailPageController: OrderDetailPageController,
@@ -8619,8 +10377,11 @@ var OrderCreatePageController = {
     ProcurementController.init();
     DeliveryController.init();
     BillingController.init();
+    WarrantyController.init();
+    WarrantyPrintPageController.init();
     ArchiveController.init();
     UsersController.init();
+    CmsWebController.init();
     UsersCreatePageController.init();
     OrderCreatePageController.init();
     OrderDetailPageController.init();

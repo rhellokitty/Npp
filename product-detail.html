@@ -268,6 +268,7 @@
 
   <!-- Master Data Produk (Ubah data produk langsung di file js ini) -->
   <script src="src/products-data.js"></script>
+  <script src="src/cms-sync.js"></script>
 
   <!-- Vanilla JavaScript Logic (Pure JS, Zero Framework) -->
   <script>
@@ -330,13 +331,14 @@
         detailDescription.textContent = p.description;
 
         // Tautan WhatsApp Otomatis Menyebutkan Nama Produk
+        var waNum = window.NPP_CMS_WA_DIGITS || '6287762994844';
         if (detailWaSalesBtn) {
           var salesMsg = encodeURIComponent('Halo PT Nusantara Puncak Perkasa, saya ingin konsultasi penawaran produk ' + p.name + '.');
-          detailWaSalesBtn.href = 'https://wa.me/6287762994844?text=' + salesMsg;
+          detailWaSalesBtn.href = 'https://wa.me/' + waNum + '?text=' + salesMsg;
         }
         if (detailWaTechBtn) {
           var techMsg = encodeURIComponent('Halo Tim Teknis PT NPP, saya ingin konsultasi spesifikasi teknis untuk ' + p.name + '.');
-          detailWaTechBtn.href = 'https://wa.me/6287762994844?text=' + techMsg;
+          detailWaTechBtn.href = 'https://wa.me/' + waNum + '?text=' + techMsg;
         }
 
         // Thumbs gallery (aktif bila > 1 gambar seperti UPS Ablerex) dengan transisi halus

@@ -779,13 +779,33 @@
               </div>
             </div>
 
-            <!-- Sisi Kanan: Google Maps Frame -->
+            <!-- Sisi Kanan: Clean Pin Map + Minimalist Dock -->
             <div class="contact-map-side">
               <div class="contact-map-frame">
                 <iframe class="contact-map-iframe"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15863.633907137576!2d107.0090!3d-6.2750!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698e136361a8ef%3A0x6b6c4e09cb054be7!2sPondok%20Timur%20Indah%2C%20Bekasi!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
                   loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                   title="Lokasi Kantor PT Nusantara Puncak Perkasa" aria-label="Google Maps Location"></iframe>
+
+                <div class="contact-map-pin" aria-hidden="true">
+                  <span class="contact-map-pin-pulse"></span>
+                  <span class="contact-map-pin-dot"></span>
+                </div>
+
+                <div class="contact-map-dock">
+                  <div class="contact-map-dock-info">
+                    <span class="contact-map-dock-title">Kantor Pusat PT NPP</span>
+                    <span class="contact-map-dock-sub">Pondok Timur Indah, Bekasi</span>
+                  </div>
+                  <a href="https://maps.google.com/?q=Jl.+Flamboyan+Raya+Pondok+Timur+Indah+Bekasi" target="_blank"
+                    rel="noopener noreferrer" class="contact-map-dock-btn">
+                    <span>Rute</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -1139,6 +1159,7 @@
 
   <!-- Master Data Produk (Ubah data produk langsung di file js ini) -->
   <script src="src/products-data.js"></script>
+  <script src="src/cms-sync.js"></script>
 
   <!-- Vanilla JavaScript Logic (Pure JS, Zero Framework) -->
   <script>
@@ -1282,13 +1303,14 @@
         if (detailDescription) detailDescription.textContent = p.description || '';
 
         // Tautan WhatsApp Otomatis
+        var waNum = window.NPP_CMS_WA_DIGITS || '6287762994844';
         if (detailWaSalesBtn) {
           var salesMsg = encodeURIComponent('Halo PT Nusantara Puncak Perkasa, saya ingin konsultasi penawaran produk ' + p.name + '.');
-          detailWaSalesBtn.href = 'https://wa.me/6287762994844?text=' + salesMsg;
+          detailWaSalesBtn.href = 'https://wa.me/' + waNum + '?text=' + salesMsg;
         }
         if (detailWaTechBtn) {
           var techMsg = encodeURIComponent('Halo Tim Teknis PT NPP, saya ingin konsultasi spesifikasi teknis untuk ' + p.name + '.');
-          detailWaTechBtn.href = 'https://wa.me/6287762994844?text=' + techMsg;
+          detailWaTechBtn.href = 'https://wa.me/' + waNum + '?text=' + techMsg;
         }
 
         // Galeri Thumbnail (aktif jika > 1 gambar seperti UPS Ablerex)

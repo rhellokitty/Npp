@@ -35,7 +35,7 @@
 
       <nav class="erp-sidebar-nav">
         <div class="erp-nav-group">
-          <span class="erp-nav-group-label">Utama & Eksekutif</span>
+          <span class="erp-nav-group-label">Utama &amp; Eksekutif</span>
           <a href="index.html" class="erp-nav-link">
             <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="9" rx="1.5" />
@@ -48,7 +48,7 @@
         </div>
 
         <div class="erp-nav-group">
-          <span class="erp-nav-group-label">Siklus Pengadaan & Stok</span>
+          <span class="erp-nav-group-label">Siklus Pengadaan &amp; Stok</span>
           <a href="orders.html" class="erp-nav-link">
             <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -59,15 +59,6 @@
             </svg>
             <span>PO Pelanggan</span>
             <span class="erp-nav-badge" id="navBadgeOrders">3 Pending</span>
-          </a>
-
-          <a href="procurement.html" class="erp-nav-link">
-            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="9" cy="21" r="1" />
-              <circle cx="20" cy="21" r="1" />
-              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-            </svg>
-            <span>Pengadaan Supplier</span>
           </a>
 
           <a href="inventory.html" class="erp-nav-link">
@@ -91,25 +82,41 @@
             <span>Pengiriman</span>
           </a>
 
+          <a href="warranty.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <span>Garansi &amp; Cetak</span>
+          </a>
+
           <a href="billing.html" class="erp-nav-link" data-nav-module="billing">
             <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="5" width="20" height="14" rx="2" />
               <line x1="2" y1="10" x2="22" y2="10" />
             </svg>
-            <span>Penagihan & Invoice</span>
+            <span>Penagihan &amp; Invoice</span>
             <span class="erp-nav-badge" id="navBadgeBilling">2 Overdue</span>
           </a>
         </div>
 
         <div class="erp-nav-group">
-          <span class="erp-nav-group-label">Tata Kelola & Referensi</span>
+          <span class="erp-nav-group-label">Keuangan &amp; Tata Kelola</span>
+          <a href="procurement.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <span>OPX &amp; Income</span>
+          </a>
+
           <a href="archive.html" class="erp-nav-link">
             <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="21 8 21 21 3 21 3 8" />
-              <rect x="1" y="3" width="22" height="5" />
-              <line x1="10" y1="12" x2="14" y2="12" />
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
             </svg>
-            <span>Arsip & Audit</span>
+            <span>Laporan Pelanggan &amp; Omset</span>
           </a>
 
           <a href="users.html" class="erp-nav-link">
@@ -129,6 +136,15 @@
               <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
             </svg>
             <span>Master Data</span>
+          </a>
+
+          <a href="cms-web.html" class="erp-nav-link">
+            <svg class="erp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>Kelola Web Publik</span>
           </a>
         </div>
       </nav>
@@ -207,12 +223,17 @@
             </button>
 
             <button type="button" class="erp-tab-btn" data-master-tab="products">
-              <span>Produk & SKU</span>
+              <span>Produk &amp; SKU</span>
               <span class="erp-tab-count" id="countTabProducts">10</span>
             </button>
 
+            <button type="button" class="erp-tab-btn" data-master-tab="categories">
+              <span>Kategori &amp; Sub-Kategori</span>
+              <span class="erp-tab-count" id="countTabCategories">6</span>
+            </button>
+
             <button type="button" class="erp-tab-btn" data-master-tab="racks">
-              <span>Gudang & Rak</span>
+              <span>Gudang &amp; Rak</span>
               <span class="erp-tab-count" id="countTabRacks">7</span>
             </button>
           </nav>
@@ -344,20 +365,29 @@
         <div class="erp-pagination erp-tab-pane" data-master-pane="suppliers" id="masterSuppliersPagination"></div>
 
         <!-- ==================================================================
-             TAB PANE C: MASTER PRODUK & SKU
+             TAB PANE C: MASTER PRODUK & SKU (+ TAMBAH STOK / PEMBELIAN LANGSUNG)
              ================================================================== -->
         <section class="erp-section-panel erp-tab-pane" data-master-pane="products" aria-label="Master Produk dan SKU">
           <div class="erp-section-header">
             <div class="erp-section-title-group">
-              <h2 class="section-heading">Master Produk & SKU</h2>
+              <h2 class="section-heading">Master Produk, Spesifikasi &amp; Pembelian Stok</h2>
             </div>
-            <a href="master-product-create.html" class="btn-erp btn-erp-primary" id="btnOpenAddProductModal">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-              <span>Tambah Produk</span>
-            </a>
+            <div class="erp-Filter-group">
+              <button type="button" class="btn-erp btn-erp-secondary" id="btnOpenStockPurchaseModal">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Tambah Stok / Pembelian</span>
+              </button>
+              <a href="master-product-create.html" class="btn-erp btn-erp-primary" id="btnOpenAddProductModal">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Tambah Produk</span>
+              </a>
+            </div>
           </div>
 
           <div class="erp-toolbar">
@@ -370,17 +400,12 @@
                 type="search"
                 id="masterProductsSearch"
                 class="erp-search-input"
-                placeholder="Cari Kode SKU, Nama Produk (RITAR, BSB, Ablerex), atau Kategori..." />
+                placeholder="Cari Kode SKU, Nama Produk, Kategori, atau Spesifikasi..." />
             </div>
 
             <div class="erp-Filter-group">
               <select id="filterMasterProdCategory" class="erp-filter-select" aria-label="Filter Kategori SKU">
                 <option value="ALL">Semua Kategori</option>
-                <option value="Baterai RITAR">Baterai RITAR</option>
-                <option value="Baterai BSB">Baterai BSB</option>
-                <option value="UPS Ablerex">UPS Ablerex</option>
-                <option value="Stabilizer">Stabilizer</option>
-                <option value="Inverter & Solar">Inverter & Solar</option>
               </select>
 
               <select id="masterProductsPageSize" class="erp-filter-select" aria-label="Jumlah Baris Produk">
@@ -395,13 +420,14 @@
             <table class="erp-table">
               <thead>
                 <tr>
-                  <th>Kode SKU & Rak</th>
-                  <th>Nama Produk</th>
-                  <th>Kategori</th>
-                  <th>Satuan</th>
-                  <th class="col-financial">Harga Jual B2B</th>
-                  <th>Minimum Stok</th>
-                  <th>Status Publikasi Web</th>
+                  <th>Kode SKU &amp; Rak</th>
+                  <th>Nama Produk &amp; Dimensi (mm)</th>
+                  <th>Kategori &amp; Sub-Kategori</th>
+                  <th>Spesifikasi Daya</th>
+                  <th>Stok Tersedia</th>
+                  <th class="col-financial">Harga Jual &amp; Beli</th>
+                  <th>Garansi &amp; Web</th>
+                  <th style="min-width: 155px;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="masterProductsTbody"></tbody>
@@ -410,6 +436,62 @@
         </section>
 
         <div class="erp-pagination erp-tab-pane" data-master-pane="products" id="masterProductsPagination"></div>
+
+        <!-- ==================================================================
+             TAB PANE C2: MANAJEMEN KATEGORI & SUB-KATEGORI DINAMIS
+             ================================================================== -->
+        <section class="erp-section-panel erp-tab-pane" data-master-pane="categories" aria-label="Manajemen Kategori dan Sub-Kategori">
+          <div class="erp-section-header">
+            <div class="erp-section-title-group">
+              <h2 class="section-heading">Manajemen Kategori &amp; Sub-Kategori Produk</h2>
+            </div>
+            <button type="button" class="btn-erp btn-erp-primary" id="btnOpenAddCategoryModal">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Tambah Kategori</span>
+            </button>
+          </div>
+
+          <div class="erp-toolbar">
+            <div class="erp-search-box">
+              <svg class="erp-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="masterCategoriesSearch"
+                class="erp-search-input"
+                placeholder="Cari Nama Kategori atau Sub-Kategori..." />
+            </div>
+
+            <div class="erp-Filter-group">
+              <select id="masterCategoriesPageSize" class="erp-filter-select" aria-label="Jumlah Baris Kategori">
+                <option value="10">10 baris</option>
+                <option value="20">20 baris</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="erp-table-wrap">
+            <table class="erp-table">
+              <thead>
+                <tr>
+                  <th>ID Kategori</th>
+                  <th>Nama Kategori Utama</th>
+                  <th>Daftar Sub-Kategori</th>
+                  <th>Jumlah SKU</th>
+                  <th style="min-width: 150px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="masterCategoriesTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="erp-pagination erp-tab-pane" data-master-pane="categories" id="masterCategoriesPagination"></div>
 
         <!-- ==================================================================
              TAB PANE D: MASTER GUDANG & RAK
@@ -470,6 +552,99 @@
       </main>
     </div>
 
+  </div>
+
+  <!-- MODAL: TAMBAH STOK / PEMBELIAN LANGSUNG DI MASTER PRODUK -->
+  <div class="erp-modal-overlay" id="modalAddStockPurchase" aria-hidden="true">
+    <div class="erp-modal-card">
+      <div class="erp-modal-header">
+        <h3 class="erp-modal-title">Tambah Stok / Pembelian Barang Masuk</h3>
+        <button type="button" class="erp-modal-close" id="btnCloseStockPurchaseModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="formStockPurchase">
+        <div class="erp-modal-body">
+          <div class="erp-form-grid">
+            <div class="erp-form-group erp-form-group-full">
+              <label class="erp-label" for="stkPurchaseSku">Pilih Produk / SKU *</label>
+              <select id="stkPurchaseSku" class="erp-select" required></select>
+            </div>
+
+            <div class="erp-form-group">
+              <label class="erp-label" for="stkPurchaseQty">Qty Stok Masuk *</label>
+              <input type="number" id="stkPurchaseQty" class="erp-input" min="1" placeholder="Contoh: 20" required />
+            </div>
+
+            <div class="erp-form-group">
+              <label class="erp-label" for="stkPurchaseYearCode">Kode Tahun / Batch Masuk *</label>
+              <input type="text" id="stkPurchaseYearCode" class="erp-input" placeholder="Contoh: 2026-B12" required />
+            </div>
+
+            <div class="erp-form-group">
+              <label class="erp-label" for="stkPurchaseSupplier">Nama Supplier / Prinsipal *</label>
+              <select id="stkPurchaseSupplier" class="erp-select" required></select>
+            </div>
+
+            <div class="erp-form-group col-financial">
+              <label class="erp-label" for="stkPurchaseCost">Harga Beli Satuan (Rp) *</label>
+              <input type="number" id="stkPurchaseCost" class="erp-input" min="0" placeholder="Contoh: 2450000" required />
+            </div>
+
+            <div class="erp-form-group">
+              <label class="erp-label" for="stkPurchaseDate">Tanggal Pembelian Masuk *</label>
+              <input type="date" id="stkPurchaseDate" class="erp-input" required />
+            </div>
+
+            <div class="erp-form-group">
+              <label class="erp-label" for="stkPurchaseNotes">Catatan Penerimaan / Referensi</label>
+              <input type="text" id="stkPurchaseNotes" class="erp-input" placeholder="Contoh: Barang masuk gudang Bekasi lolos cek fisik" />
+            </div>
+          </div>
+        </div>
+        <div class="erp-modal-footer">
+          <button type="button" class="btn-erp btn-erp-secondary" id="btnCancelStockPurchaseModal">Batal</button>
+          <button type="submit" class="btn-erp btn-erp-primary">Simpan &amp; Tambah Stok</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT KATEGORI & SUB-KATEGORI -->
+  <div class="erp-modal-overlay" id="modalCategoryForm" aria-hidden="true">
+    <div class="erp-modal-card">
+      <div class="erp-modal-header">
+        <h3 class="erp-modal-title" id="categoryModalTitle">Tambah Kategori &amp; Sub-Kategori</h3>
+        <button type="button" class="erp-modal-close" id="btnCloseCategoryModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="formCategoryMaster">
+        <input type="hidden" id="catEditId" value="" />
+        <div class="erp-modal-body">
+          <div class="erp-form-grid">
+            <div class="erp-form-group erp-form-group-full">
+              <label class="erp-label" for="catNameInput">Nama Kategori Utama *</label>
+              <input type="text" id="catNameInput" class="erp-input" placeholder="Contoh: Battery / UPS / Inverter" required />
+            </div>
+            <div class="erp-form-group erp-form-group-full">
+              <label class="erp-label" for="catSubCategoriesInput">Daftar Sub-Kategori (Pisahkan dengan koma) *</label>
+              <textarea id="catSubCategoriesInput" class="erp-textarea" rows="3" placeholder="Contoh: VRLA AGM, Deep Cycle, LiFePO4 Rack, OPzV Tubular Gel" required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="erp-modal-footer">
+          <button type="button" class="btn-erp btn-erp-secondary" id="btnCancelCategoryModal">Batal</button>
+          <button type="submit" class="btn-erp btn-erp-primary">Simpan Kategori</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Core ERP Engine -->
